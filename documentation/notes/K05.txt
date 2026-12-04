@@ -1,0 +1,139 @@
+K05 - WANG ET AL. 2026
+======================
+
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| Field                       | Value                          | Section            | Evidence (verbatim quote; "—"  |
+|                             |                                |                    | for obvious fields)            |
++=============================+================================+====================+================================+
+| tl_class_primary            | feature-repr                   | III.C, III.D       | "At deployment, the            |
+|                             |                                |                    | target-site history is used    |
+|                             |                                |                    | only through a lightweight     |
+|                             |                                |                    | shot-aware calibration         |
+|                             |                                |                    | module." (main implementation: |
+|                             |                                |                    | the source-trained prior is    |
+|                             |                                |                    | not retrained; a ridge-shrunk  |
+|                             |                                |                    | affine calibrator is fitted on |
+|                             |                                |                    | the K days); the neural        |
+|                             |                                |                    | variant freezes the encoder:   |
+|                             |                                |                    | "the encoder parameters" are   |
+|                             |                                |                    | frozen and only a small        |
+|                             |                                |                    | parameter set is updated.      |
+|                             |                                |                    | Judgment call versus           |
+|                             |                                |                    | fine-tuning                    |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| tl_class_secondary          | multi-task                     | III.B              | "learns a shared PV prior from |
+|                             |                                |                    | pooled non-target sites" (one  |
+|                             |                                |                    | model fitted jointly on many   |
+|                             |                                |                    | sites, conditioned by          |
+|                             |                                |                    | metadata; judgment call)       |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| tl_setting                  | inductive                      | III.C              | "the K days immediately        |
+|                             |                                |                    | preceding the test period      |
+|                             |                                |                    | estimate a lightweight         |
+|                             |                                |                    | horizon-wise calibration"      |
+|                             |                                |                    | (labelled target data used)    |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| adaptation_regime           | swept                          | I                  | "out evaluation, per-unit      |
+|                             |                                |                    | normalization, and             |
+|                             |                                |                    | 0/1/3/7/14-day target          |
+|                             |                                |                    | adaptation;"                   |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| target_data_days            | 0, 1, 3, 7, 14                 | IV.B               | "the target-site history       |
+|                             |                                |                    | immediately before November    |
+|                             |                                |                    | provides 0/1/3/7/14-" (day     |
+|                             |                                |                    | adaptation samples; unit is    |
+|                             |                                |                    | calendar days of 15-min data)  |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| target_data_fraction        | NR                             | IV.B               | — (the length of each target's |
+|                             |                                |                    | available history is not       |
+|                             |                                |                    | stated)                        |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| budget_varied               | yes                            | IV.B, Table II     | "Adaptation shots 0/1/3/7/14   |
+|                             |                                |                    | target-site days" (Table I)    |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| budget_range_tested         | 0 to 14 days, 5 points         | Table I            | "Adaptation shots 0/1/3/7/14   |
+|                             |                                |                    | target-site days"              |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| baseline_type               | zero-shot; local-only          | III.A, Table II    | "We use “zero-shot” to mean    |
+|                             |                                |                    | that no target-site samples    |
+|                             |                                |                    | update" (K = 0 column);        |
+|                             |                                |                    | local-only: Table II "Local    |
+|                             |                                |                    | LSTM", "Local PatchTST",       |
+|                             |                                |                    | "Local TimeMixer-lite" at      |
+|                             |                                |                    | 1/3/7/14 days; the abstract    |
+|                             |                                |                    | names "target-only PatchTST"   |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| perf_at_min_budget          | 15.56                          | Abstract, Table II | "reduces daylight nRMSE/nMAE   |
+|                             |                                |                    | from 15.56%/10.08% with zero   |
+|                             |                                |                    | target days"                   |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| perf_at_saturation          | 11.59                          | Abstract           | "11.59%/7.94% with 14 days"    |
+|                             |                                |                    | (largest budget; no plateau    |
+|                             |                                |                    | characterised, curve still     |
+|                             |                                |                    | falling)                       |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | V.A                | — (no statement of a           |
+|                             |                                |                    | sufficient number of days; the |
+|                             |                                |                    | paper only says error          |
+|                             |                                |                    | decreases monotonically)       |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| source_selection_method     | none/all-available             | III.A              | "learns a shared PV prior from |
+|                             |                                |                    | pooled non-target sites" (all  |
+|                             |                                |                    | other sites pooled; no         |
+|                             |                                |                    | selection step)                |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| similarity_metric           | none                           | III.B              | — (metadata vector conditions  |
+|                             |                                |                    | the model; it is not used to   |
+|                             |                                |                    | pick sources)                  |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| multi_source / source_count | yes / NR                       | III.A, IV.B        | "non-target sites from         |
+|                             |                                |                    | 2021-10-01 to 2021-10-24 form  |
+|                             |                                |                    | the source training set," (41  |
+|                             |                                |                    | sites in total, 6 held-out     |
+|                             |                                |                    | targets; how many sit in each  |
+|                             |                                |                    | source pool is not stated, and |
+|                             |                                |                    | the formula excludes only the  |
+|                             |                                |                    | one target q)                  |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| transfer_direction          | cross-site                     | III.A              | "We formulate PV cold start as |
+|                             |                                |                    | a cross-site adaptation        |
+|                             |                                |                    | problem." (the SKIPP'D check   |
+|                             |                                |                    | adds an external dataset; its  |
+|                             |                                |                    | location is not stated in the  |
+|                             |                                |                    | paper)                         |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| crossover_analyzed          | no                             | V.A                | — (curves of transfer and      |
+|                             |                                |                    | local-only models are shown    |
+|                             |                                |                    | across budgets but no          |
+|                             |                                |                    | break-even point or crossover  |
+|                             |                                |                    | statement is made)             |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| validation_scheme           | holdout                        | IV.B               | "day adaptation samples, and   |
+|                             |                                |                    | November is the test month."   |
+|                             |                                |                    | (fixed chronological split,    |
+|                             |                                |                    | leave-one-site-out)            |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| statistical_test            | no                             | —                  | — (single run, no significance |
+|                             |                                |                    | test)                          |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| code_available              | no                             | —                  | — (no code statement)          |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| data_available              | yes (public)                   | Ref. [11]          | "An open dataset of            |
+|                             |                                |                    | photovoltaic solar energy      |
+|                             |                                |                    | generation" (UNISOLAR; SKIPP'D |
+|                             |                                |                    | also a published dataset; the  |
+|                             |                                |                    | paper has no availability      |
+|                             |                                |                    | statement)                     |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| reporting_completeness      | high                           | III.D              | "The implemented source prior  |
+|                             |                                |                    | is a non-neural ensemble       |
+|                             |                                |                    | regressor trained on           |
+|                             |                                |                    | source-site windows." (the     |
+|                             |                                |                    | regressor, its                 |
+|                             |                                |                    | hyperparameters, seeds, number |
+|                             |                                |                    | of runs and the 6 target ids   |
+|                             |                                |                    | are not reported)              |
++-----------------------------+--------------------------------+--------------------+--------------------------------+
+| Obvious (section only)      | domain_type, forecast_target,  | IV.A, III.D        | —                              |
+|                             | year, backbone_model, horizon  |                    |                                |
++-----------------------------+--------------------------------+--------------------+--------------------------------+

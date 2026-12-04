@@ -1,0 +1,266 @@
+MVSM9C8S - GE & JI 2026
+=======================
+
++----+---------------------------+--------------------------------+--------------------------------+
+| #  | Field                     | Value                          | Verbatim evidence + page       |
++====+===========================+================================+================================+
+| 1  | zotero_key                | U066                           | packet key                     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 2  | ref                       | Ge & Ji                        | "Yantong Ge and Xunsheng Ji *" |
+|    |                           |                                | (p.1)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 3  | year                      | 2026                           | "Energies 2026, 19, 1410"      |
+|    |                           |                                | (p.1)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 4  | domain_type               | pv-power                       | "The forecasting target at     |
+|    |                           |                                | each station is the power      |
+|    |                           |                                | output sequence" (p.6)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 5  | forecast_target           | PV-power                       | "active power (kW)" (p.14)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 6  | horizon                   | intra-day (1–6h)               | "predict the next H = 24 steps |
+|    |                           |                                | (2 h)" (p.14); "Figure 6 shows |
+|    |                           |                                | the 2 h ahead forecasting      |
+|    |                           |                                | results" (p.20)                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 7  | backbone_model            | hybrid                         | "A dual-branch temporal        |
+|    |                           |                                | convolutional network (TCN)    |
+|    |                           |                                | architecture implements this   |
+|    |                           |                                | disentanglement" (p.5); "A     |
+|    |                           |                                | lightweight Transformer        |
+|    |                           |                                | prediction head then maps the  |
+|    |                           |                                | aligned causal representations |
+|    |                           |                                | to multi-step power            |
+|    |                           |                                | forecasts." (p.6)              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 8  | tl_class_primary          | domain-adapt                   | "a causal-subspace transfer    |
+|    |                           |                                | and prediction module that     |
+|    |                           |                                | performs maximum mean          |
+|    |                           |                                | discrepancy (MMD)-based domain |
+|    |                           |                                | alignment exclusively on the   |
+|    |                           |                                | causal subspace" (p.1)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 9  | tl_class_secondary        | none                           | causal-graph discovery and     |
+|    |                           |                                | disentanglement serve the DA;  |
+|    |                           |                                | no generative component        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 10 | tl_setting                | transductive                   | "one target station Dtgt with  |
+|    |                           |                                | limited or no labeled data"    |
+|    |                           |                                | (p.6); headline zero-label:    |
+|    |                           |                                | "no target-station labels are  |
+|    |                           |                                | available during training"     |
+|    |                           |                                | (p.13)                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 11 | feature_space             | homogeneous                    | "All baselines share the same  |
+|    |                           |                                | input features" (p.14); D = 7  |
+|    |                           |                                | identical variables at all     |
+|    |                           |                                | stations (p.14)                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 12 | source_domain             | 3 crystalline-Si DKASC         | Table 4 (p.13); "source        |
+|    |                           | stations, Alice Springs (Site  | stations use crystalline       |
+|    |                           | 1A mono-Si 5 kW, Site 1B       | silicon panels while target    |
+|    |                           | mono-Si 5 kW, Eco Saver        | stations use thin-film         |
+|    |                           | poly-Si 3 kW), 5-min,          | technologies" (p.14)           |
+|    |                           | 2020–2022                      |                                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 13 | target_domain             | 2 thin-film DKASC stations,    | Table 4 (p.13); "data from     |
+|    |                           | Alice Springs: Yulara (CdTe,   | 2023 are reserved for testing" |
+|    |                           | 10 kW) and Kaneka (a-Si, 3     | (p.14)                         |
+|    |                           | kW); test year 2023            |                                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 14 | headline_result           | CausalTransPV beats all        | "The relative MAE reductions   |
+|    |                           | baselines at every             | over CEDAN range from 6.9%     |
+|    |                           | target-label ratio (0–50%),    | (Kaneka," (p.14) ... "ρ = 50%: |
+|    |                           | with MAE 6.9–9.9% below CEDAN; | (0.204 −0.190)/0.204) to 9.9%  |
+|    |                           | zero-label R² 0.910 (Yulara)   | (Yulara, ρ = 0%: (0.553        |
+|    |                           | and 0.906 (Kaneka).            | −0.498)/0.553)" (p.15);        |
+|    |                           |                                | "CausalTransPV attains an R2   |
+|    |                           |                                | of 0.910 on Yulara (Table 5)   |
+|    |                           |                                | and 0.906 on Kaneka (Table 6)" |
+|    |                           |                                | (p.14)                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 15 | adaptation_regime         | swept                          | "Tables 5 and 6 present the    |
+|    |                           |                                | main results under the         |
+|    |                           |                                | multi-source transfer setting  |
+|    |                           |                                | with varying target label      |
+|    |                           |                                | ratios (ρ ∈{0%, 10%, 20%,      |
+|    |                           |                                | 50%})" (p.14)                  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 16 | target_data_days          | 26                             | ρ = 10% reference setting      |
+|    |                           |                                | (ablation, sensitivity, cost   |
+|    |                           |                                | all at ρ = 10% Yulara):        |
+|    |                           |                                | "approximately 113,000 source  |
+|    |                           |                                | samples and 3744 target        |
+|    |                           |                                | samples" (p.21). 3744 samples  |
+|    |                           |                                | ÷ 144 samples/day (5-min,      |
+|    |                           |                                | daylight 07:00–19:00 only,     |
+|    |                           |                                | p.14) ≈ 26 days. See judgement |
+|    |                           |                                | 2                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 17 | target_data_fraction      | 0.1                            | ρ = 10% of the target training |
+|    |                           |                                | set (3744 / 37,440 Yulara      |
+|    |                           |                                | train samples, Table 4 p.13)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 18 | target_data_unit_raw      | fraction                       | "target label ratios ρ ∈{0%,   |
+|    |                           |                                | 10%, 20%, 50%}" (p.13);        |
+|    |                           |                                | samples given only for 10%     |
+|    |                           |                                | (p.21)                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 19 | budget_varied             | yes                            | 4 ratios × 2 target stations   |
+|    |                           |                                | (Tables 5–6, pp.15–16)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 20 | budget_range_tested       | 0 (zero-shot) -> ~130 days (4  | derived: 50% × 37,440 samples  |
+|    |                           | points: 0/10/20/50% of target  | ÷ 144/day ≈ 130 days (Yulara); |
+|    |                           | training set)                  | 10% ≈ 26, 20% ≈ 52             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 21 | baseline_type             | local-only                     | "No-transfer baselines         |
+|    |                           |                                | (trained only on target        |
+|    |                           |                                | station data): (1) LSTM ...    |
+|    |                           |                                | (2) PatchTST" (p.14)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 22 | metric                    | MAE                            | "All MAE and RMSE values       |
+|    |                           |                                | reported hereafter are in      |
+|    |                           |                                | kilowatts (kW), computed on    |
+|    |                           |                                | the original (denormalized)    |
+|    |                           |                                | power output scale." (p.14)    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 23 | perf_at_min_budget        | MAE 0.498 kW (Yulara, ρ = 0%;  | Table 5 (p.15): "CausalTransPV |
+|    |                           | Kaneka 0.237 kW)               | 0.498 ± 0.011 ‡"; Table 6      |
+|    |                           |                                | (p.16): "CausalTransPV 0.237 ± |
+|    |                           |                                | 0.007 ‡"                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 24 | perf_at_saturation        | MAE 0.392 kW (Yulara, ρ = 50%, | Table 5 (p.15): "CausalTransPV |
+|    |                           | largest tested; Kaneka 0.190   | 0.392 ± 0.009 ‡"; Table 6      |
+|    |                           | kW); no plateau characterized  | (p.16): "CausalTransPV 0.190 ± |
+|    |                           |                                | 0.005 ‡"                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 25 | enough_threshold_reported | none-reported                  | only the qualitative remark    |
+|    |                           |                                | "With abundant target labels,  |
+|    |                           |                                | the direct supervision signal  |
+|    |                           |                                | becomes strong enough to       |
+|    |                           |                                | partially compensate for       |
+|    |                           |                                | indiscriminate alignment"      |
+|    |                           |                                | (p.15), which is about the     |
+|    |                           |                                | relative advantage, not data   |
+|    |                           |                                | sufficiency                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 26 | budget_evidence_quote     | "Tables 5 and 6 present the    | pp.14, 21                      |
+|    |                           | main results under the         |                                |
+|    |                           | multi-source transfer setting  |                                |
+|    |                           | with varying target label      |                                |
+|    |                           | ratios (ρ ∈{0%, 10%, 20%,      |                                |
+|    |                           | 50%}) for the two target       |                                |
+|    |                           | stations" (Sec. 3.3, p.14);    |                                |
+|    |                           | "approximately 113,000 source  |                                |
+|    |                           | samples and 3744 target        |                                |
+|    |                           | samples" (Sec. 3.9, p.21)      |                                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 27 | source_selection_method   | expert/manual                  | "We select five stations       |
+|    |                           |                                | spanning different PV          |
+|    |                           |                                | technologies and capacities to |
+|    |                           |                                | construct the transfer         |
+|    |                           |                                | scenarios" (p.14)              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 28 | similarity_metric         | none                           | sources are not chosen or      |
+|    |                           |                                | weighted by similarity; MMD is |
+|    |                           |                                | the alignment loss, not a      |
+|    |                           |                                | selection criterion; "The      |
+|    |                           |                                | sensitivity of transfer        |
+|    |                           |                                | performance to the number and  |
+|    |                           |                                | composition of source stations |
+|    |                           |                                | ... has not been               |
+|    |                           |                                | systematically ablated."       |
+|    |                           |                                | (p.23)                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 29 | multi_source              | yes                            | "multi-source transfer (3      |
+|    |                           |                                | source →1 target)" (Table 5    |
+|    |                           |                                | caption, p.15)                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 30 | source_count              | 3                              | as above                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 31 | transfer_direction        | cross-site | cross-technology  | "The transfer scenarios are    |
+|    |                           |                                | designed to evaluate           |
+|    |                           |                                | cross-technology               |
+|    |                           |                                | generalization" (p.14);        |
+|    |                           |                                | different stations (Table 4)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 32 | crossover_analyzed        | no                             | no break-even analysis;        |
+|    |                           |                                | local-only trails at all       |
+|    |                           |                                | ratios: "The no-transfer       |
+|    |                           |                                | baselines (LSTM, PatchTST)     |
+|    |                           |                                | consistently trail all         |
+|    |                           |                                | transfer methods by a          |
+|    |                           |                                | substantial margin" (p.15)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 33 | baselines_compared        | local-only | non-TL ML | other | LSTM and PatchTST trained on   |
+|    |                           |                                | target (local-only / non-TL    |
+|    |                           |                                | ML); TL baselines Fine-tune,   |
+|    |                           |                                | DANN, MMD-Transfer, DeepCORAL, |
+|    |                           |                                | CEDAN (other) (p.14); no       |
+|    |                           |                                | persistence                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 34 | validation_scheme         | holdout                        | "Data from 2020–2022 are used  |
+|    |                           |                                | for training and validation    |
+|    |                           |                                | (80%/20% split), and data from |
+|    |                           |                                | 2023 are reserved for          |
+|    |                           |                                | testing." (p.14)               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 35 | metrics                   | MAE | RMSE | MAPE | R²         | "four metrics are employed:    |
+|    |                           |                                | mean absolute error (MAE),     |
+|    |                           |                                | root mean squared error        |
+|    |                           |                                | (RMSE), mean absolute          |
+|    |                           |                                | percentage error (MAPE), and   |
+|    |                           |                                | the coefficient of             |
+|    |                           |                                | determination (R2)" (p.13)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 36 | statistical_test          | yes (paired t-test)            | "Statistical significance      |
+|    |                           |                                | between CausalTransPV and the  |
+|    |                           |                                | second-best baseline is        |
+|    |                           |                                | assessed using a paired t-test |
+|    |                           |                                | across the five runs." (p.14)  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 37 | code_available            | no                             | "The preprocessed dataset,     |
+|    |                           |                                | source code, and trained       |
+|    |                           |                                | models will be open-sourced    |
+|    |                           |                                | upon acceptance of the         |
+|    |                           |                                | manuscript." (p.24); no link   |
+|    |                           |                                | in the published version       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 38 | data_available            | yes (public)                   | "a publicly available          |
+|    |                           |                                | multi-station PV monitoring    |
+|    |                           |                                | dataset collected in Alice     |
+|    |                           |                                | Springs, Australia" (p.13)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 41 | reporting_completeness    | high                           | hyperparameters, loss weights, |
+|    |                           |                                | seeds count (5) and splits     |
+|    |                           |                                | reported, but: code not        |
+|    |                           |                                | released; announced settings   |
+|    |                           |                                | "(B) single-source pairwise    |
+|    |                           |                                | transfer across all station    |
+|    |                           |                                | combinations; and (C) few-shot |
+|    |                           |                                | transfer with one week to      |
+|    |                           |                                | three months of target data"   |
+|    |                           |                                | (p.13) have no reported        |
+|    |                           |                                | results; the "trained only on  |
+|    |                           |                                | target station data" baselines |
+|    |                           |                                | (p.14) get scores at ρ = 0%    |
+|    |                           |                                | (LSTM MAE 0.847, Table 5       |
+|    |                           |                                | p.15), when by definition no   |
+|    |                           |                                | target labels exist; the       |
+|    |                           |                                | contribution list says "MAE    |
+|    |                           |                                | reductions of 6.9–10.5%"       |
+|    |                           |                                | (p.5), the abstract says       |
+|    |                           |                                | "6.9–9.9%" (p.1); per-station  |
+|    |                           |                                | sample counts (~37k train      |
+|    |                           |                                | samples, Table 4) do not       |
+|    |                           |                                | square with three years of     |
+|    |                           |                                | 5-min daylight data            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 45 | qc_status                 | RULED by the first author      | —                              |
+|    |                           | 2026-10-27; opus-blind +       |                                |
+|    |                           | quotes verified                |                                |
++----+---------------------------+--------------------------------+--------------------------------+

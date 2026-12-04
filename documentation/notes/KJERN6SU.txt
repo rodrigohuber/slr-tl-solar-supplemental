@@ -1,0 +1,163 @@
+KJERN6SU - EREN ET AL. 2025
+===========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U016                           | packet key                          |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Eren et al.                    | "Sueda Eren" (p.1432)               |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2025                           | "2025 14th International Conference |
+|                           |                                | on Renewable Energy Research and    |
+|                           |                                | Applications" (p.1432)              |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | irradiance                     | "Accurate short-term solar          |
+|                           |                                | irradiance prediction" (p.1432)     |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | GHI                            | "five-step-ahead forecast of GHI"   |
+|                           |                                | (p.1433)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | intra-hour (<1h)               | "Horizon-1 forecasts the upcoming   |
+|                           |                                | 5-minute time interval" (p.1435)    |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | RNN/LSTM/GRU                   | "The backbone architecture consists |
+|                           |                                | of two stacked LSTM layers with 256 |
+|                           |                                | and 64 hidden units" (p.1434)       |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | "pre-trained with the Cross-model’s |
+|                           |                                | weights and then fine-tuned with    |
+|                           |                                | data from the Kathmandu station"    |
+|                           |                                | (p.1434)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | No frozen layers, alignment loss or |
+|                           |                                | generative step is described        |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Labelled target (Kathmandu) data    |
+|                           |                                | are used for fine-tuning (p.1434)   |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Same 18-feature vector at all       |
+|                           |                                | stations: "The input of the model   |
+|                           |                                | is an 18-dimensional feature        |
+|                           |                                | vector" (p.1434)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Three Nepal ground stations    | "data from three geographically     |
+|                           | pooled (Lumle, Jumla,          | varying stations— Nepalgunj, Lumle, |
+|                           | Nepalgunj), Nepal Solar        | and Jumla" (p.1434)                 |
+|                           | Radiation Measurement dataset  |                                     |
+|                           | (World Bank)                   |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Kathmandu station, Nepal       | "intentionally excluding Kathmandu" |
+|                           | (excluded from source          | (p.1434)                            |
+|                           | training)                      |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Cross-station LSTM fine-tuned  | "The best model obtained by         |
+|                           | on a subset of Kathmandu data  | optimizing the cross-station model  |
+|                           | was best (MAE 0.0075, R²       | with a limited dataset specific of  |
+|                           | 0.9578), ahead of the          | Kathmandu has the lowest error and  |
+|                           | zero-shot cross-station model  | highest predictability (MAE=0.0075; |
+|                           | (MAE 0.0082, R² 0.9538) and    | R²=0.9578)." (p.1432)               |
+|                           | the local-only base (MAE       |                                     |
+|                           | 0.0106, R² 0.8913). Errors are |                                     |
+|                           | in standardised units          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | few-shot                       | "with a limited dataset specific of |
+|                           |                                | Kathmandu" (p.1432); "further       |
+|                           |                                | adapted with a subset of Kathmandu  |
+|                           |                                | data" (p.1435)                      |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | NR                             | The size of the subset is never     |
+|                           |                                | stated                              |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | Not stated                          |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | Not stated                          |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | One fine-tuning budget, plus a      |
+|                           |                                | zero-shot arm (see judgement call   |
+|                           |                                | 2)                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot | local-only         | "This "zero-shot" setup" (p.1434);  |
+|                           |                                | "The Base model was built using     |
+|                           |                                | only data from Kathmandu station"   |
+|                           |                                | (p.1434)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | The abstract headlines MAE; Table   |
+|                           |                                | IV also gives MSE, RMSE and R²      |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MAE 0.0075 (standardised       | Table IV, "Fine- Tuned 0.0075       |
+|                           | units; RMSE 0.0251, R² 0.9578) | 0.0006 0.0251 0.9578" (p.1435)      |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | No budget sweep                     |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "Fine-Tuned model, which was   | same                                |
+|                           | initialized with pre-trained   |                                     |
+|                           | weights of the Cross-Station   |                                     |
+|                           | model and further adapted with |                                     |
+|                           | a subset of Kathmandu data,    |                                     |
+|                           | yielded the best result on all |                                     |
+|                           | the metrics (MAE=0.0075,       |                                     |
+|                           | R²=0.9578)" (Sec. III-A,       |                                     |
+|                           | p.1435)                        |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | All three non-target stations of    |
+|                           |                                | the four-station dataset were used  |
+|                           |                                | (p.1433–1434)                       |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | No similarity measure is used       |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | three stations pooled (p.1434)      |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 3                              | "Nepalgunj, Lumle, and Jumla"       |
+|                           |                                | (p.1434)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | "four meteorological stations:      |
+|                           |                                | Kathmandu, Lumle, Jumla, and        |
+|                           |                                | Nepalgunj" (p.1433)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | other             | Base = local-only. Cross =          |
+|                           |                                | source-only/zero-shot ("other").    |
+|                           |                                | BiLSTM-attention variants were      |
+|                           |                                | tested but no results are reported  |
+|                           |                                | (p.1433). No persistence baseline   |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | "the preprocessed data is divided   |
+|                           |                                | into training, validation, and test |
+|                           |                                | sets" (p.1435). Ratio, ordering and |
+|                           |                                | test station are not given          |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE | MAE | R² | other        | "four metrics: MAE, MSE, RMSE, and  |
+|                           |                                | the R²" (p.1435); MSE goes under    |
+|                           |                                | other                               |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | Only the unsupported remark "no     |
+|                           |                                | statistically significant increase  |
+|                           |                                | in accuracy was observed" (p.1433). |
+|                           |                                | No test is named                    |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | "is available through the World     |
+|                           |                                | Bank Energy Data platform [8]"      |
+|                           |                                | (p.1432)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | Hyperparameters are given (Table    |
+|                           |                                | III), but split ratios/ordering,    |
+|                           |                                | the size of the fine-tuning subset, |
+|                           |                                | which test set each model is scored |
+|                           |                                | on, and seeds are all missing       |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

@@ -1,0 +1,116 @@
+K14 - PENG ET AL. 2026
+======================
+
++-----------------------------+--------------------------------+----------+------------------------------------+
+| Field                       | Value                          | Section  | Evidence (verbatim quote; "—" for  |
+|                             |                                |          | obvious fields)                    |
++=============================+================================+==========+====================================+
+| tl_class_primary            | feature-repr                   | 4.3.5    | "The model trained on GOES-16 ABI  |
+|                             |                                |          | data was directly applied to the   |
+|                             |                                |          | Himawari-8 AHI data" (nothing      |
+|                             |                                |          | retrained; closest vocabulary      |
+|                             |                                |          | value to a frozen model, judgment  |
+|                             |                                |          | call)                              |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| tl_class_secondary          | none                           | 3        | —                                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| tl_setting                  | NR                             | 4.3.5    | Not stated; no target labels or    |
+|                             |                                |          | unlabeled target data are used in  |
+|                             |                                |          | training                           |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | 4.3.5    | "The model trained on GOES-16 ABI  |
+|                             |                                |          | data was directly applied to the   |
+|                             |                                |          | Himawari-8 AHI data"               |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| target_data_days            | 0                              | 3.3.2    | "These DL models were trained      |
+|                             |                                |          | using the COD and cloud mask data  |
+|                             |                                |          | from the ABI, extracted at 21      |
+|                             |                                |          | selected locations"                |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| target_data_fraction        | 0                              | 3.3.2    | same quote as above                |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| budget_varied               | no                             | 4.3.5    | — (single transfer condition)      |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| budget_range_tested         | NA                             | 4.3.5    | —                                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| baseline_type               | none                           | 3.5      | Reference models are persistence   |
+|                             |                                |          | (COD) and smart persistence (GHI); |
+|                             |                                |          | none of the listed baseline types  |
+|                             |                                |          | (no local-only AHI model, no       |
+|                             |                                |          | full-data model) applies. "This    |
+|                             |                                |          | study employed the widely used     |
+|                             |                                |          | persistence model [ 5 ] and the    |
+|                             |                                |          | smart persistence model (SPM) [ 94 |
+|                             |                                |          | ] as reference models."            |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| perf_at_min_budget          | 137.0-159.2 W/m2 RMSE          | 4.3.5    | "the RMSEs (nRMSE) ranged from     |
+|                             |                                |          | 137.0 to 159.2 W/m 2 (22.7–39.2 %) |
+|                             |                                |          | for AHI" (range over lead times;   |
+|                             |                                |          | the text does not name the model   |
+|                             |                                |          | for AHI, ConvLSTM assumed because  |
+|                             |                                |          | the paper says the analysis        |
+|                             |                                |          | "primarily focused on the results  |
+|                             |                                |          | obtained from ConvLSTM")           |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| perf_at_saturation          | NR                             | 4.3.5    | not characterized                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| enough_threshold_reported   | none-reported                  | 4.3.5    | —                                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| source_selection_method     | none/all-available             | 3.3.1    | "training samples were selected    |
+|                             |                                |          | from 21 locations relatively       |
+|                             |                                |          | evenly distributed across North    |
+|                             |                                |          | America" (a sampling design, no    |
+|                             |                                |          | source-selection procedure for the |
+|                             |                                |          | transfer)                          |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| similarity_metric           | none                           | 3.3.1    | —                                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| multi_source / source_count | yes / 21                       | 3.3.1    | "training samples were selected    |
+|                             |                                |          | from 21 locations relatively       |
+|                             |                                |          | evenly distributed across North    |
+|                             |                                |          | America" (21 pooled training       |
+|                             |                                |          | locations of one sensor; judgment  |
+|                             |                                |          | call, could be coded               |
+|                             |                                |          | single-source)                     |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| transfer_direction          | cross-region                   | 4.3.5    | "with the study area shifted from  |
+|                             |                                |          | the U.S. to East Asia" (also a     |
+|                             |                                |          | different sensor and a different   |
+|                             |                                |          | year, 2023 vs 2020, not coded as   |
+|                             |                                |          | separate axes)                     |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| crossover_analyzed          | no                             | 4        | —                                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| validation_scheme           | holdout                        | 3.3.1    | "Approximately 80 % of the samples |
+|                             |                                |          | were randomly selected for the     |
+|                             |                                |          | training dataset, while the        |
+|                             |                                |          | remaining samples were used as the |
+|                             |                                |          | validation dataset to prevent      |
+|                             |                                |          | model overfitting." Evaluation is  |
+|                             |                                |          | on separate stations: "Since the   |
+|                             |                                |          | data used in the training and      |
+|                             |                                |          | validation phases were from        |
+|                             |                                |          | different geographical locations,  |
+|                             |                                |          | the cross-regional applicability   |
+|                             |                                |          | of the model can be evaluated."    |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| statistical_test            | no                             | 4        | — (none reported)                  |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| code_available              | no                             | —        | No code statement; only OpenSTL    |
+|                             |                                |          | framework acknowledged             |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| data_available              | yes (public)                   | 2.1, 2.2 | "SURFRAD data are available for    |
+|                             |                                |          | download at                        |
+|                             |                                |          | https://gml.noaa.gov/grad/surfrad/ |
+|                             |                                |          | ." ; "BSRN data can be downloaded  |
+|                             |                                |          | from https://bsrn.awi.de/ ."       |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| reporting_completeness      | moderate                       | 3.3.2    | Hyperparameters "are listed in     |
+|                             |                                |          | Table 3" (table not in the text),  |
+|                             |                                |          | no seeds, no statistical test;     |
+|                             |                                |          | metrics and data sources fully     |
+|                             |                                |          | described                          |
++-----------------------------+--------------------------------+----------+------------------------------------+
+| Obvious (section only)      | domain_type, forecast_target,  | 3        | —                                  |
+|                             | year, backbone_model, horizon  |          |                                    |
++-----------------------------+--------------------------------+----------+------------------------------------+

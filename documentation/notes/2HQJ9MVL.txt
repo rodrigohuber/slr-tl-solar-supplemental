@@ -1,0 +1,159 @@
+2HQJ9MVL - YAO ET AL. 2026
+==========================
+
++---------------------------+--------------------------------+------------------------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page                             |
++===========================+================================+======================================================+
+| zotero_key                | U081                           | packet                                               |
++---------------------------+--------------------------------+------------------------------------------------------+
+| ref                       | Yao                            | «Bin Yao» p.19                                       |
++---------------------------+--------------------------------+------------------------------------------------------+
+| year                      | 2026                           | «International Journal of Intelligent Networks 7     |
+|                           |                                | (2026) 19–30» p.19                                   |
++---------------------------+--------------------------------+------------------------------------------------------+
+| domain_type               | irradiance                     | «Accurate prediction of solar radiation energy can   |
+|                           |                                | precisely assess the power generation capacity» p.19 |
++---------------------------+--------------------------------+------------------------------------------------------+
+| forecast_target           | other                          | daily solar radiation at a meteorological station;   |
+|                           |                                | the component (global/direct/diffuse) is never       |
+|                           |                                | named: «to predict the solar radiation at the target |
+|                           |                                | site.» p.25                                          |
++---------------------------+--------------------------------+------------------------------------------------------+
+| horizon                   | multi-day (>24h)               | «three highly representative time series lengths: 30 |
+|                           |                                | days (one month), 91 days (one quarter), and 365     |
+|                           |                                | days (one year).» p.28; «with a one-day time         |
+|                           |                                | interval.» p.25                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| backbone_model            | hybrid                         | TimesNet-style FFT + Inception CNN encoder, MLP      |
+|                           |                                | decoders and a vector-quantised memory: «DRCNet      |
+|                           |                                | first use Frequency-Encoder (FE)» p.22; «employing a |
+|                           |                                | multi-layer perceptron (MLP) with two hidden         |
+|                           |                                | layers.» p.23                                        |
++---------------------------+--------------------------------+------------------------------------------------------+
+| tl_class_primary          | feature-repr                   | domain-invariant temporal representation plus a      |
+|                           |                                | learned memory codebook reused on an unseen site,    |
+|                           |                                | with no target update: «This model separates the     |
+|                           |                                | domain-invariant temporal patterns from the          |
+|                           |                                | spatial-specific deviations through a dual-path      |
+|                           |                                | parallel architecture» p.20                          |
++---------------------------+--------------------------------+------------------------------------------------------+
+| tl_class_secondary        | none                           | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| tl_setting                | NR                             | zero-shot, no target data; not described in          |
+|                           |                                | inductive/transductive terms                         |
++---------------------------+--------------------------------+------------------------------------------------------+
+| adaptation_regime         | zero-shot                      | «achieving zero-shot spatial extrapolation for new   |
+|                           |                                | spatial nodes without the need for further           |
+|                           |                                | training.» p.20                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| feature_space             | homogeneous                    | same variable set at all Xinjiang stations: «The     |
+|                           |                                | reconstructed private dataset contained the          |
+|                           |                                | following features:» p.25                            |
++---------------------------+--------------------------------+------------------------------------------------------+
+| source_domain             | 11 Xinjiang (China)            | «spatial spans ranging from 75.98◦ to 95.13◦ east    |
+|                           | meteorological stations, daily | longitude and 37.13◦ to 47.73◦ north latitude» p.25  |
+|                           | data 2020-12-31 to 2024-02-28  |                                                      |
+|                           | (75.98–95.13°E, 37.13–47.73°N, |                                                      |
+|                           | 34.5–1930 m)                   |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| target_domain             | 1 unseen Xinjiang station      | «the spatial nodes are located at 93.5167◦ east      |
+|                           | (93.5167°E, 42.8167°N, 737.2   | longitude, 42.8167◦ north latitude, and an altitude  |
+|                           | m), daily data 1961-01-01 to   | of 737.2 m.» p.25                                    |
+|                           | 2024-03-31                     |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| headline_result           | Zero-shot on the unseen        | Table 1 «DRCNet» row (0.091 / 0.015), p.27; Table 5  |
+|                           | Xinjiang station,              | Test 365 days «0.091» p.28; «reduces the forecasting |
+|                           | 365-day-ahead daily radiation: | error by at least 53% compared with baseline         |
+|                           | MAE 0.091 / MSE 0.015          | models.» p.27                                        |
+|                           | (normalised), against          |                                                      |
+|                           | 0.328–0.458 MAE for 8 deep     |                                                      |
+|                           | baselines                      |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| target_data_days          | 0                              | zero-shot                                            |
++---------------------------+--------------------------------+------------------------------------------------------+
+| target_data_fraction      | 0                              | zero-shot                                            |
++---------------------------+--------------------------------+------------------------------------------------------+
+| target_data_unit_raw      | NR                             | no target budget unit (zero target data)             |
++---------------------------+--------------------------------+------------------------------------------------------+
+| budget_varied             | no                             | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| budget_range_tested       | NA                             | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| baseline_type             | none                           | baselines are other architectures, not data-budget   |
+|                           |                                | arms (no local-only/full-data/source-only            |
+|                           |                                | comparison)                                          |
++---------------------------+--------------------------------+------------------------------------------------------+
+| metric                    | MAE                            | «MAE and MSE quantify distinct error                 |
+|                           |                                | characteristics» p.26                                |
++---------------------------+--------------------------------+------------------------------------------------------+
+| perf_at_min_budget        | MAE 0.091 (normalised units;   | Table 5 Test 365 days, p.28 (30 days: MAE 0.112; 91  |
+|                           | MSE 0.015; RMS 0.122), 365-day | days: 0.093)                                         |
+|                           | horizon, unseen station        |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| perf_at_saturation        | NR                             | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| budget_evidence_quote     | "a brand-new set of            | «a brand-new set of meteorological station datasets  |
+|                           | meteorological station         | that were not involved at all during the training    |
+|                           | datasets that were not         | phase as an independent out-of-space test set» p.28  |
+|                           | involved at all during the     |                                                      |
+|                           | training phase as an           |                                                      |
+|                           | independent out-of-space test  |                                                      |
+|                           | set" (Sec. 5.6, p.28)          |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| source_selection_method   | none/all-available             | all 11 stations                                      |
++---------------------------+--------------------------------+------------------------------------------------------+
+| similarity_metric         | learned-embedding              | the Memory-Recall codebook matches target residual   |
+|                           |                                | features to stored source patterns: «the model will  |
+|                           |                                | match the remaining features of the new space node   |
+|                           |                                | data with the empirical features extracted from the  |
+|                           |                                | old space node data to identify spatial similarity.» |
+|                           |                                | p.23                                                 |
++---------------------------+--------------------------------+------------------------------------------------------+
+| multi_source              | yes                            | 11 stations pooled                                   |
++---------------------------+--------------------------------+------------------------------------------------------+
+| source_count              | 11                             | «data from 12 sites (11 source domains and 1 target  |
+|                           |                                | domain).» p.19                                       |
++---------------------------+--------------------------------+------------------------------------------------------+
+| transfer_direction        | cross-site | cross-time        | an unseen station, and a test period (1961–2024)     |
+|                           |                                | extending far outside the training span: «the        |
+|                           |                                | extension effect of DRCNet in terms of time and      |
+|                           |                                | space can be verified» p.25                          |
++---------------------------+--------------------------------+------------------------------------------------------+
+| crossover_analyzed        | no                             | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| baselines_compared        | non-TL ML                      | «TSMixer [39], DyGraphformer [40], TimeXer [16],     |
+|                           |                                | MSGNet [41], iTransformer [42], TimesNet [5], Cross- |
+|                           |                                | former [43], MultiPatchFormer [44].» p.26            |
++---------------------------+--------------------------------+------------------------------------------------------+
+| validation_scheme         | holdout                        | a site holdout as test, with a 4:1 train/validation  |
+|                           |                                | split on the source stations                         |
++---------------------------+--------------------------------+------------------------------------------------------+
+| metrics                   | RMSE | MAE | other             | MAE and MSE (Tables 1–2), "RMS" (Tables 3–5); other  |
+|                           |                                | = MSE                                                |
++---------------------------+--------------------------------+------------------------------------------------------+
+| statistical_test          | no                             | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| code_available            | yes (link)                     | promise only: «Our codes will be released at         |
+|                           |                                | https://github.com/Phoenix-Snow/lab-explore-DRCNet.» |
+|                           |                                | p.19 (see JC5)                                       |
++---------------------------+--------------------------------+------------------------------------------------------+
+| data_available            | proprietary                    | «Our private dataset comes from the Xinjiang         |
+|                           |                                | Meteorological Bu- reau’s multivariate time series   |
+|                           |                                | dataset» p.25 (the GSOD sets are public but not      |
+|                           |                                | solar targets)                                       |
++---------------------------+--------------------------------+------------------------------------------------------+
+| reporting_completeness    | high                           | no seeds, no normalisation or units for the errors,  |
+|                           |                                | no test sample count, baseline hyperparameters not   |
+|                           |                                | given; partial DRCNet settings only (210 epochs,     |
+|                           |                                | batch 300, clip 0.1)                                 |
++---------------------------+--------------------------------+------------------------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                                    |
++---------------------------+--------------------------------+------------------------------------------------------+
+| qc_status                 | RULED by the first author      | —                                                    |
+|                           | 2026-10-27; opus-blind +       |                                                      |
+|                           | quotes verified                |                                                      |
++---------------------------+--------------------------------+------------------------------------------------------+

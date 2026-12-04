@@ -1,0 +1,64 @@
+K7C9X85F — DESPOTOVIĆ ET AL. 2024
+=================================
+
++--------------------------------+--------------------------------+--------------------------------+
+| Field                          | Value                          | Evidence                       |
++================================+================================+================================+
+| domain_type / forecast_target  | irradiance / GHI               | §1.4.1, p. 5                   |
++--------------------------------+--------------------------------+--------------------------------+
+| horizon                        | intra-hour | hourly |          | 30–360 min in 30-min steps,    |
+|                                | intra-day                      | §1.6 p. 8                      |
++--------------------------------+--------------------------------+--------------------------------+
+| backbone_model                 | MLP                            | "Because ELM was shown to be   |
+|                                |                                | better predictor, in our       |
+|                                |                                | further analysis we used only  |
+|                                |                                | ELM" (§1.7.1, p. 10). ELM is a |
+|                                |                                | single-hidden-layer            |
+|                                |                                | feedforward network → MLP in   |
+|                                |                                | the frozen vocabulary          |
++--------------------------------+--------------------------------+--------------------------------+
+| tl_class_primary               | domain-adapt                   | "we deployed transductive      |
+|                                |                                | transfer learning, when the    |
+|                                |                                | source and the target domains  |
+|                                |                                | are different either in terms  |
+|                                |                                | of data or marginal            |
+|                                |                                | probability distributions"     |
+|                                |                                | (§1.2, p. 3) — the kt          |
+|                                |                                | rescaling is the               |
+|                                |                                | distribution-reconciling step  |
++--------------------------------+--------------------------------+--------------------------------+
+| adaptation_regime /            | zero-shot / 0                  | no target data trains the      |
+| target_data_days               |                                | model; see §4 below            |
++--------------------------------+--------------------------------+--------------------------------+
+| budget_varied                  | no                             | 4,830 source–target pairs at   |
+|                                |                                | one target budget. ⛔ A pair    |
+|                                |                                | sweep is not a budget sweep —  |
+|                                |                                | this paper does NOT feed       |
+|                                |                                | Figure 2                       |
++--------------------------------+--------------------------------+--------------------------------+
+| baseline_type                  | local-only | full-data         | DL trains on 3 of the target's |
+|                                |                                | own 4 years                    |
++--------------------------------+--------------------------------+--------------------------------+
+| headline_result                | see below                      | Table 4, p. 13 (verified       |
+|                                |                                | against the PDF table          |
+|                                |                                | directly)                      |
++--------------------------------+--------------------------------+--------------------------------+
+| source_selection_method /      | similarity-metric /            | 4 clustering methods over      |
+| similarity_metric              | climate-zone | other           | (mean GHI, Hurst exponent,     |
+|                                |                                | forecastability) plus Köppen   |
+|                                |                                | classes, §1.4.2 p. 6           |
++--------------------------------+--------------------------------+--------------------------------+
+| statistical_test               | yes (Mann-Whitney U)           | "The mean p-values … equal     |
+|                                |                                | 0.0039 for nRMSE and 0.0098    |
+|                                |                                | for nMAE" (§1.7.1, p. 10)      |
++--------------------------------+--------------------------------+--------------------------------+
+| data_available /               | on request / no                | "Data will be made available   |
+| code_available                 |                                | on request." (p. 14)           |
++--------------------------------+--------------------------------+--------------------------------+
+| reporting_completeness         | moderate                       | "the optimized number of       |
+|                                |                                | neurons and inputs will not be |
+|                                |                                | given for each station" (§1.6, |
+|                                |                                | p. 9) — one example station    |
+|                                |                                | only; no seeds for ELM's       |
+|                                |                                | random initialisation          |
++--------------------------------+--------------------------------+--------------------------------+

@@ -1,0 +1,169 @@
+JCR87DTR - SHTAYAT & AL-BATAH 2026
+==================================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U074                           | packet                              |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Shtayat                        | «Asma'a Mnawer Shtayat» p.213       |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | «©2026 IEEE» p.213                  |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | «We study day-ahead PV energy       |
+|                           |                                | forecasting» p.213                  |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | «station-level daily energy output  |
+|                           |                                | measured in kilowatt-hours per day  |
+|                           |                                | (kWh/day)» p.214 (daily energy,     |
+|                           |                                | kWh/day)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | «Accurate day-ahead forecasts for   |
+|                           |                                | photovoltaic (PV) stations» p.213   |
+|                           |                                | (text layer has a double space; the |
+|                           |                                | check uses normalised whitespace)   |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | tree-ensemble                  | «ET achieved the best average WAPE  |
+|                           |                                | and was therefore used for the main |
+|                           |                                | reported results.» p.215            |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | feature-repr                   | The source-trained ET is frozen and |
+|                           |                                | only an aggregation layer (Hedge    |
+|                           |                                | weights over ET + persistence) is   |
+|                           |                                | fitted on the target: «Rather than  |
+|                           |                                | fully retraining a large model, we  |
+|                           |                                | use a lightweight online expert     |
+|                           |                                | aggregation (Hedge) scheme          |
+|                           |                                | combining the ET predictor and the  |
+|                           |                                | persistence baseline.» p.215        |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | target labels used in adaptation:   |
+|                           |                                | «Sunways data are split into an     |
+|                           |                                | adaptation set» p.215               |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | few-shot                       | «we used an adaptation period from  |
+|                           |                                | 1 Dec. 2025 to 14 Dec. 2025, and    |
+|                           |                                | then tested from 15 Dec. 2025       |
+|                           |                                | onward» p.216                       |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | «the same preprocessing pipeline is |
+|                           |                                | applied across all evaluation       |
+|                           |                                | protocols.» p.214                   |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | 53 Huawei-monitored PV         | «comprising 53 Huawei and 5 Sunways |
+|                           | stations, Irbid, Jordan (daily | stations» p.214                     |
+|                           | energy, Sep–Nov 2025)          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | 5 Sunways-monitored PV         | «we trained on Huawei stations and  |
+|                           | stations, Irbid, Jordan (adapt | evaluated on Sunways stations.»     |
+|                           | 1–14 Dec 2025; test 15–30 Dec  | p.216                               |
+|                           | 2025)                          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Huawei→Sunways with a 14-day   | «ET achieves a very similar WAPE to |
+|                           | Hedge adaptation: ET matches   | persistence (0.258 vs. 0.259) while |
+|                           | persistence on WAPE (0.258 vs  | reducing RMSE from 10.81 to         |
+|                           | 0.259) and cuts RMSE from      | 9.78±0.04 (≈9.5%)» p.216            |
+|                           | 10.81 to 9.78 kWh/day; 90%     |                                     |
+|                           | conformal coverage 0.887       |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 14                             | adaptation window 1–14 Dec 2025,    |
+|                           |                                | «N_adapt = 70» station-days (5      |
+|                           |                                | stations × 14 days) p.216           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | how much Sunways history existed is |
+|                           |                                | not reported per station; not       |
+|                           |                                | derivable                           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | days                           | given as a date window:             |
+|                           |                                | «𝒟adapt(2025-12-01 to 2025-12-14)»  |
+|                           |                                | (check run on «2025-12-01 to        |
+|                           |                                | 2025-12-14») p.215                  |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | one adaptation window only          |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | none                           | no zero-shot (unadapted ET),        |
+|                           |                                | local-only or full-data arm is      |
+|                           |                                | reported for the cross-vendor       |
+|                           |                                | protocol; the only comparator is    |
+|                           |                                | persistence                         |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | RMSE                           | the paper's headline transfer claim |
+|                           |                                | rests on RMSE: «the reduction in    |
+|                           |                                | RMSE indicates fewer large          |
+|                           |                                | prediction errors» p.216            |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | RMSE 9.777 kWh/day (±0.042);   | Table I row «Cross- Vendor (H→S)»,  |
+|                           | WAPE 0.258; MAE 6.774          | p.216 (table values checked in the  |
+|                           |                                | text layer: «9.777», «6.774±»)      |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "we used an adaptation period  | «we used an adaptation period from  |
+|                           | from 1 Dec. 2025 to 14 Dec.    | 1 Dec. 2025 to 14 Dec. 2025, and    |
+|                           | 2025, and then tested from 15  | then tested from 15 Dec. 2025       |
+|                           | Dec. 2025 onward (N_train =    | onward (N_train = 2306, N_adapt =   |
+|                           | 2306, N_adapt = 70, N_test =   | 70, N_test = 60).» p.216            |
+|                           | 60)" (Sec. V-A, p.216)         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | all Huawei stations used            |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | one source vendor domain (53        |
+|                           |                                | stations pooled inside it); see JC3 |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | one source vendor (53 stations)     |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | new stations under another vendor   |
+|                           |                                | platform, same city. The vocabulary |
+|                           |                                | has no "cross-vendor" token         |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | persistence                    | «we compare a baseline which        |
+|                           |                                | persists with a previous value»     |
+|                           |                                | p.215; RF and GBR were run but not  |
+|                           |                                | reported for the cross-vendor       |
+|                           |                                | protocol: «Across all protocols, ET |
+|                           |                                | outperformed RF and GBR on average  |
+|                           |                                | WAPE» p.216                         |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | «All splits were fixed in advance»  |
+|                           |                                | p.216 (temporal, date-based)        |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | RMSE | other             | «Point accuracy is evaluated using  |
+|                           |                                | MAE, RMSE, and WAPE» p.215 (other = |
+|                           |                                | WAPE; also Coverage@90%, Width@90%) |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | mean±std over five seeds only:      |
+|                           |                                | «results are reported as mean±std   |
+|                           |                                | over five random seeds.» p.215      |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | «The data used in this study are    |
+|                           |                                | publicly available on Zenodo (DOI:  |
+|                           |                                | 10.5281/zenodo.18112076)» p.218     |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | splits, N, seeds and the eta grid   |
+|                           |                                | are reported, but the ET/RF         |
+|                           |                                | hyperparameters and the chosen      |
+|                           |                                | alpha and eta are not; table        |
+|                           |                                | numbering is confused (Discussion   |
+|                           |                                | cites Table II for RMSE and Table I |
+|                           |                                | for coverage)                       |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

@@ -1,0 +1,208 @@
+SZ6XMSV7 - XIAO ET AL. 2027
+===========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page / note     |
++===========================+================================+=====================================+
+| zotero_key                | U191                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Xiao et al.                    | Wuyou Xiao, first author (p.1)      |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2027                           | "Applied Energy 427 (2027) 128863"  |
+|                           |                                | (p.1). Online 22 Sep 2026.          |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | "Predict hourly PV power output of  |
+|                           |                                | the target day from 06:00 to 18:00  |
+|                           |                                | (13 steps)." (p.9)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "robust day-ahead PV forecasting"   |
+|                           |                                | (p.1); 13 hourly steps of the next  |
+|                           |                                | day (p.9)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | Transformer                    | Phi-2 decoder-only Transformer LLM  |
+|                           |                                | (p.6)                               |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | LoRA adapters inside the attention  |
+|                           |                                | layers are trained on target data,  |
+|                           |                                | with an embedding layer and a head: |
+|                           |                                | "Within each block, the adaptation  |
+|                           |                                | is applied to the query and value   |
+|                           |                                | projection matrices" (p.8); "This   |
+|                           |                                | process involves continuing the     |
+|                           |                                | training of the pre-trained model   |
+|                           |                                | on a smaller, task-specific         |
+|                           |                                | dataset." (p.7)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | TokenGrow / learnable prompt is     |
+|                           |                                | part of the adaptation, not a       |
+|                           |                                | separate class                      |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Labelled target data are used for   |
+|                           |                                | fine-tuning                         |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | heterogeneous                  | Source = natural-language/code      |
+|                           |                                | pretraining; target = numerical PV  |
+|                           |                                | time series + text, through a new   |
+|                           |                                | numerical embedding layer (Eq. 3)   |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Generic pretrained LLM         | p.6                                 |
+|                           | Microsoft Phi-2 (2.7B;         |                                     |
+|                           | textbooks/code/synthetic       |                                     |
+|                           | reasoning corpus); no solar    |                                     |
+|                           | source site                    |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Plants A and B: two            | "Operational data from two          |
+|                           | utility-scale PV plants in     | utility-scale PV plants located in  |
+|                           | distinct provinces of mainland | geographically distinct provinces   |
+|                           | China (hourly, 1 Jun-30 Aug    | of China, covering the period from  |
+|                           | 2019); Dataset C: 3.34 kW      | June 1, 2019 to August 30, 2019     |
+|                           | rooftop PV, PolyU Hong Kong    | with hourly resolution." (p.8); "To |
+|                           | (hourly, 2025, per-season      | test cross-regional and             |
+|                           | subsets)                       | cross-seasonal generalization, we   |
+|                           |                                | additionally introduce a new        |
+|                           |                                | dataset collected from a 3.34 kW    |
+|                           |                                | rooftop PV installation at The Hong |
+|                           |                                | Kong Polytechnic University         |
+|                           |                                | (PolyU)." (p.8)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | LoRA-tuned Phi-2 with text     | Tables 4-6 (p.10)                   |
+|                           | weather forecasts and          |                                     |
+|                           | TokenGrow prompts beats 8      |                                     |
+|                           | baselines (incl. GPT4TS,       |                                     |
+|                           | Time-LLM) at full, 20% and 2%  |                                     |
+|                           | training data. Plant A RMSE    |                                     |
+|                           | 57.51 MW (full) vs 100.23 MW   |                                     |
+|                           | (2%); Plant B 52.59 vs 53.53   |                                     |
+|                           | MW.                            |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | swept                          | Full / 20% / 2% of the training set |
+|                           |                                | (p.9)                               |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 1.46                           | Minimum arm. Derived: Plants A/B    |
+|                           |                                | span 1 Jun-30 Aug 2019 = 91 days;   |
+|                           |                                | training split 8/10 = 72.8 d; 2% →  |
+|                           |                                | 1.46 d (20% → 14.6 d; full 72.8 d). |
+|                           |                                | Dataset C seasons (~90 d) give the  |
+|                           |                                | same order.                         |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0.02                           | "We consider two specific cases:    |
+|                           |                                | 20% (moderate scarcity) and 2%      |
+|                           |                                | (extreme scarcity) of the training  |
+|                           |                                | set." (p.9). This is a fraction of  |
+|                           |                                | the training split; of the whole    |
+|                           |                                | history it is 0.016.                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | fraction                       | as above                            |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | Three budgets                       |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | 1.46 -> 72.8 days (3 points:   | p.8-9                               |
+|                           | 2%, 20%, 100% of training set; |                                     |
+|                           | Plants A/B, derived from 91 d  |                                     |
+|                           | x 0.8)                         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only | full-data         | Baselines are trained from scratch  |
+|                           |                                | on the same target budget;          |
+|                           |                                | "Full-Data Setting: The model is    |
+|                           |                                | trained with all of the available   |
+|                           |                                | training data. This scenario serves |
+|                           |                                | as the performance upper bound."    |
+|                           |                                | (p.9)                               |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | RMSE                           | Tables 4-6 lead with RMSE (MW)      |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | RMSE 100.23 MW (Plant A, 2%);  | Table 6: "Ours 100.23 56.41 27.70   |
+|                           | 53.53 MW (Plant B, 2%)         | 0.927"; "Ours 53.53 28.75 15.11     |
+|                           |                                | 0.948" (p.10)                       |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | RMSE 57.51 MW (Plant A, full); | Table 4: "Ours 57.51 30.80 14.13    |
+|                           | 52.59 MW (Plant B, full).      | 0.976"; "Ours 52.59 27.89 15.72     |
+|                           | Largest budget; no plateau     | 0.950" (p.10). The 20% arm (Table   |
+|                           | characterised.                 | 5): "Ours 68.40 42.59 26.29 0.966"; |
+|                           |                                | "Ours 57.06 31.36 17.43 0.941".     |
+|                           |                                | Plant B is non-monotone: 2% (53.53) |
+|                           |                                | beats 20% (57.06).                  |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | Only "These findings demonstrate    |
+|                           |                                | that even with minimal training     |
+|                           |                                | data, our method effectively        |
+|                           |                                | leverages the LLM’s pre-trained     |
+|                           |                                | knowledge to maintain low           |
+|                           |                                | forecasting error." (p.10). That is |
+|                           |                                | a robustness claim, not a           |
+|                           |                                | threshold.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "To simulate data scarcity     | —                                   |
+|                           | scenarios, the model is        |                                     |
+|                           | trained with a small fraction  |                                     |
+|                           | of the data. We consider two   |                                     |
+|                           | specific cases: 20% (moderate  |                                     |
+|                           | scarcity) and 2% (extreme      |                                     |
+|                           | scarcity) of the training      |                                     |
+|                           | set." (p.9); "We split each    |                                     |
+|                           | dataset chronologically into   |                                     |
+|                           | training, validation, and test |                                     |
+|                           | sets using an 8:1:1 ratio."    |                                     |
+|                           | (p.9)                          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | "Phi-2 is selected for three        |
+|                           |                                | task-specific reasons." (p.6)       |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | One backbone                        |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | Phi-2                               |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-variable                 | Language-model pretraining → PV     |
+|                           |                                | power time series. No cross-site,   |
+|                           |                                | cross-region or cross-time transfer |
+|                           |                                | is tested; each dataset is trained  |
+|                           |                                | on its own data.                    |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | non-TL ML |       | SVR, CNN, LSTM, Transformer,        |
+|                           | full-data | other              | Autoformer and PatchTST are trained |
+|                           |                                | on the same target data; other =    |
+|                           |                                | GPT4TS, Time-LLM (other             |
+|                           |                                | LLM-transfer methods); full-data =  |
+|                           |                                | own Full arm. No persistence or     |
+|                           |                                | climatology.                        |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | Chronological 8:1:1 (p.9, p.8)      |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE | MAE | MAPE | R² | other | Eqs. (34)-(38); other = WMAPE       |
+|                           |                                | (Dataset C)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | proprietary                    | "The data that have been used are   |
+|                           |                                | confidential." (p.14)               |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | Given: splits, LoRA settings,       |
+|                           |                                | learning rate, epochs, batch size,  |
+|                           |                                | baseline hyperparameters. Missing:  |
+|                           |                                | seeds, repeated runs, how the       |
+|                           |                                | 2%/20% subsets are drawn            |
+|                           |                                | (contiguous or random, most recent  |
+|                           |                                | or earliest), plant locations and   |
+|                           |                                | capacities for A/B, A/B covariate   |
+|                           |                                | provenance. Dataset C results       |
+|                           |                                | appear only in figures. "As         |
+|                           |                                | training data is further reduced to |
+|                           |                                | 2% in Table 5" (p.10) means Table   |
+|                           |                                | 6.                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

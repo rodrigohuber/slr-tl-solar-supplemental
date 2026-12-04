@@ -1,0 +1,97 @@
+46ZNC77E — MA ET AL. (2024)
+===========================
+
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| Field                       | Value                          | Section       | Evidence                        |
++=============================+================================+===============+=================================+
+| tl_class_primary            | domain-adapt                   | §V.C, §VII    | teacher-student NN minimizing   |
+|                             |                                |               | MSE + MMD between source/target |
+|                             |                                |               | feature distributions; "use     |
+|                             |                                |               | domain adaptation to address    |
+|                             |                                |               | the domain discrepancy issue"   |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| tl_class_secondary          | none                           | §V.C          | teacher-student distillation is |
+|                             |                                |               | the DA mechanism; no separate   |
+|                             |                                |               | secondary class                 |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| tl_setting                  | inductive                      | §V.C, §VI     | few labelled local target       |
+|                             |                                |               | samples (power readings) used → |
+|                             |                                |               | supervised DA (inductive)       |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| adaptation_regime           | few-shot (small/limited target | §VI.A         | DA method uses "only two days   |
+|                             | budget)                        |               | of local measurements" + 720    |
+|                             |                                |               | days web                        |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| target_data_days            | 2                              | §VI.A         | "two days of temperature,       |
+|                             |                                |               | humidity, and power generation  |
+|                             |                                |               | measurements collected by our   |
+|                             |                                |               | end device (D_l)" for the DA    |
+|                             |                                |               | model                           |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| target_data_fraction        | NR                             | §VI           | not expressed as a fraction of  |
+|                             |                                |               | target history                  |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| budget_varied               | yes                            | §VI.A, Fig 5  | local-only MLP swept 1→7 days   |
+|                             |                                |               | of local data                   |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| budget_range_tested         | 1 → 7 days local (Fig 5,       | §VI.A         | "using one to seven days of     |
+|                             | local-only); DA uses 2 local + |               | local measurements to train the |
+|                             | 720 web                        |               | model"                          |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| baseline_type               | local-only | source-only       | §VI.A         | baselines = MLP on D_l only     |
+|                             |                                |               | (local-only) and MLP on D_w     |
+|                             |                                |               | only (source/web-only)          |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| perf_at_min_budget          | local-only MAE 1.28 (1 day);   | Fig 5 / Fig 9 | "MAE ... 1.28 ... one ... day"; |
+|                             | DA MAE 0.85 (Day1, 2 local     |               | "MAE value offered by our       |
+|                             | days)                          |               | method is 0.85 on Day 1"        |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| perf_at_saturation          | local-only MAE 0.55 (7 days)   | Fig 5         | "to 0.55 ... seven days"        |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| enough_threshold_reported   | qualitative                    | §VI.A         | "a week of measurements can     |
+|                             |                                |               | effectively train a good solar  |
+|                             |                                |               | power generation forecasting    |
+|                             |                                |               | model"                          |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| source_selection_method     | none/all-available             | §VI.A         | single regional NSRDB web       |
+|                             |                                |               | source; no selection among      |
+|                             |                                |               | sources                         |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| similarity_metric           | distribution-distance (MMD/KL) | §V.C          | MMD measures source-target      |
+|                             |                                |               | discrepancy and drives the      |
+|                             |                                |               | alignment                       |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| multi_source / source_count | no / 1                         | §VI.A         | one source: NSRDB regional web  |
+|                             |                                |               | data (D_w)                      |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| transfer_direction          | cross-site                     | §VI.A         | regional web data → local       |
+|                             |                                |               | device location                 |
+|                             |                                |               | ("location-specified gap")      |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| crossover_analyzed          | no                             | §VI.A         | compares DA vs local-only vs    |
+|                             |                                |               | web-only, but no explicit       |
+|                             |                                |               | break-even curve vs growing     |
+|                             |                                |               | target data                     |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| validation_scheme           | holdout                        | §VI.A         | separate test sets D_tl, D_tw   |
+|                             |                                |               | ("another two days of           |
+|                             |                                |               | measurements")                  |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| statistical_test            | no                             | §VI           | none reported                   |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| code_available              | no                             | —             | no code link                    |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| data_available              | proprietary                    | §VI.A         | local device data not shared    |
+|                             |                                |               | (NSRDB source is public, but    |
+|                             |                                |               | the study's collected data is   |
+|                             |                                |               | not released)                   |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| reporting_completeness      | moderate                       | §V-VI         | architecture/loss/σ-sensitivity |
+|                             |                                |               | + data sizes reported; seeds    |
+|                             |                                |               | absent; tiny datasets           |
++-----------------------------+--------------------------------+---------------+---------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | §V-VI         | —                               |
+|                             | forecast_target=PV-power,      |               |                                 |
+|                             | year=2024, backbone_model=MLP, |               |                                 |
+|                             | horizon=intra-day|day-ahead    |               |                                 |
++-----------------------------+--------------------------------+---------------+---------------------------------+

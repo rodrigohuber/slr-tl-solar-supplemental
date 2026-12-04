@@ -1,0 +1,191 @@
+FXAP4NFL - LIU ET AL. 2026
+==========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U137                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Liu et al.                     | "Zhendong Liu" (p.1)                |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Applied Energy 426 (2026) 128585"  |
+|                           |                                | (p.1)                               |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "Accurate ultra-short-term          |
+|                           |                                | photovoltaic (PV) forecasting is    |
+|                           |                                | pivotal for grid stability" (p.1)   |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | "The dataset includes the active    |
+|                           |                                | power output (Target)" (p.8)        |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | intra-hour (<1h) | hourly      | "forecast horizons 𝑇∈{1, 2, 4, 8}"  |
+|                           | (~1h) | intra-day (1-6h)       | (p.10); 15-min steps: "The          |
+|                           |                                | ground-based data is sampled at a   |
+|                           |                                | 15-minute resolution" (p.7); "T = 8 |
+|                           |                                | steps, i.e., 2 hours" (p.14). So 15 |
+|                           |                                | min, 30 min, 1 h, 2 h.              |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | "processed by a Channel-Independent |
+|                           |                                | PatchTST [25] Backbone" (p.5) plus  |
+|                           |                                | "a lightweight convolutional        |
+|                           |                                | network" (p.5) for imagery          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | parameter transfer without update:  |
+|                           |                                | "directly to two unseen target      |
+|                           |                                | stations (ZX and XH) without any    |
+|                           |                                | fine-tuning" (p.16). See JC1.       |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | transductive                   | labelled source, no target labels   |
+|                           |                                | used for the transferred model. See |
+|                           |                                | JC2.                                |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | same variables and FY-4B channels   |
+|                           |                                | at every station (Table 2 lists the |
+|                           |                                | same variables for all four         |
+|                           |                                | stations, p.9)                      |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | FS (inland, 80 MW, Laibin) or  | "Case 1: The first study case is    |
+|                           | JY (coastal, about 246.33 MW,  | the Fengshou Photovoltaic Station   |
+|                           | Fangchenggang) PV station,     | (FS)" (p.7); "Case 2: The second    |
+|                           | Guangxi, China, 2023, 15-min   | study case is the Jiaoyang          |
+|                           | SCADA + on-site meteorology +  | Photovoltaic Station (JY)" (p.7)    |
+|                           | FY-4B AGRI imagery; one model  |                                     |
+|                           | per source                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | ZX (59.76 MW, Baise) and XH    | "The first is the Zhexian           |
+|                           | (89.5 MW, Hezhou) PV stations, | Photovoltaic Station (ZX), located  |
+|                           | Guangxi; unseen                | in Baise City with an installed     |
+|                           | out-of-distribution testbeds   | capacity of 59.76 MW. The second is |
+|                           |                                | the Xuhui Photovoltaic Station      |
+|                           |                                | (XH), situated in Hezhou City with  |
+|                           |                                | a capacity of 89.5 MW." (p.7)       |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Zero-shot PA-VPNet trained on  | "with the model transferred to      |
+|                           | FS or JY matches locally       | Station XH even outperforming its   |
+|                           | trained PA-VPNet on unseen     | locally trained counterpart (MSE    |
+|                           | ZX/XH (XH 8-step MSE 0.1940    | 0.1940 vs. 0.2022)" (p.16);         |
+|                           | FS-trained vs 0.2022 local)    | "reducing the average mean squared  |
+|                           | and beats local PatchTST;      | error (MSE) and mean absolute error |
+|                           | in-domain, PA-VPNet cuts       | (MAE) by 17.15% and 11.06%,         |
+|                           | average MSE/MAE by 17.15       | respectively" (p.1)                 |
+|                           | %/11.06 % against PatchTST     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | zero-shot (0 target data)      | "without any fine-tuning" (p.16)    |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 0                              | zero-shot arm uses no target data   |
+|                           |                                | for training                        |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0                              | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | no target budget is reported (none  |
+|                           |                                | is used)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | only zero-shot vs a locally trained |
+|                           |                                | model; no TL arm at two or more     |
+|                           |                                | target budgets                      |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | Table 10 rows Local / Ours and      |
+|                           |                                | Local / PatchTST (p.16);            |
+|                           |                                | "Performance of zero-shot transfer  |
+|                           |                                | vs. local training." (p.16)         |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | other                          | MSE (on scaled power; scaling not   |
+|                           |                                | described). Table 10 reports MSE    |
+|                           |                                | and R² only.                        |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MSE zero-shot FS->ZX 0.0873    | Table 10 (p.16), values read from   |
+|                           | (1-step) / 0.1831 (8-step);    | the table text                      |
+|                           | JY->ZX 0.0919 / 0.2013; FS->XH |                                     |
+|                           | 0.086 / 0.194; JY->XH 0.0893 / |                                     |
+|                           | 0.2054. Local PA-VPNet: ZX     |                                     |
+|                           | 0.0878 / 0.1827, XH 0.09 /     |                                     |
+|                           | 0.2022; local PatchTST: ZX     |                                     |
+|                           | 0.098 / 0.2156, XH 0.0958 /    |                                     |
+|                           | 0.2231                         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | budget not varied                   |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "we deployed the PA-VPNet      | as cited                            |
+|                           | models trained on source       |                                     |
+|                           | stations (FS and JY) directly  |                                     |
+|                           | to two unseen target stations  |                                     |
+|                           | (ZX and XH) without any        |                                     |
+|                           | fine-tuning" (Sec. 4.7, p.16)  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | the two sources are the authors'    |
+|                           |                                | two main case-study stations        |
+|                           |                                | (inland and coastal)                |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | MMD² is computed only after the     |
+|                           |                                | fact to describe the shift, not to  |
+|                           |                                | guide transfer: "multivariate MMD2  |
+|                           |                                | values of 0.063 for ZX and 0.031    |
+|                           |                                | for XH" (p.16). See JC3.            |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | each transfer model has a single    |
+|                           |                                | source station (Table 10, Training  |
+|                           |                                | Source = FS or JY, p.16)            |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 2                              | FS and JY, each used separately.    |
+|                           |                                | See JC4.                            |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | "Robust cross-station transfer and  |
+|                           |                                | forecasting stability are           |
+|                           |                                | demonstrated under different        |
+|                           |                                | intra-regional meteorological       |
+|                           |                                | conditions." (p.4)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | non-TL ML         | Table 10 local PA-VPNet and local   |
+|                           |                                | PatchTST (p.16); for the main       |
+|                           |                                | results, ten non-TL baselines:      |
+|                           |                                | "against ten representative         |
+|                           |                                | baseline models" (p.9). No          |
+|                           |                                | persistence.                        |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | "the dataset was chronologically    |
+|                           |                                | split into training, validation,    |
+|                           |                                | and testing sets with a ratio of    |
+|                           |                                | 7:1:2" (p.8)                        |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | R² | other               | "Mean Squared Error (MSE), Mean     |
+|                           |                                | Absolute Error (MAE), and the       |
+|                           |                                | Coefficient of Determination (𝑅2)"  |
+|                           |                                | (p.9). MSE goes under other.        |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (named)                    | "two-sided paired 𝑡-tests were      |
+|                           |                                | performed on the seed-level         |
+|                           |                                | differences" (p.12); "After         |
+|                           |                                | applying the Holm–Bonferroni        |
+|                           |                                | correction" (p.12). Applied to      |
+|                           |                                | in-domain results only, not to the  |
+|                           |                                | zero-shot table.                    |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement in the paper      |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | proprietary                    | "The authors do not have permission |
+|                           |                                | to share the data." (p.17)          |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | split ratio, baseline               |
+|                           |                                | hyperparameters (Table 4) and 5     |
+|                           |                                | seeds are reported, but PA-VPNet's  |
+|                           |                                | own training settings (learning     |
+|                           |                                | rate, epochs, batch size), the      |
+|                           |                                | normalisation and the zero-shot     |
+|                           |                                | test window are missing             |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

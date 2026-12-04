@@ -1,0 +1,120 @@
+K35 - CHEN ET AL. 2025
+======================
+
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| Field                       | Value                          | Section           | Evidence (verbatim quote; "—"  |
+|                             |                                |                   | for obvious fields)            |
++=============================+================================+===================+================================+
+| tl_class_primary            | domain-adapt                   | 2.3, 5            | "IRM partitions the training   |
+|                             |                                |                   | data into multiple             |
+|                             |                                |                   | environments, such as εtrain,  |
+|                             |                                |                   | based on the locations of PV   |
+|                             |                                |                   | plants and optimizes the model |
+|                             |                                |                   | to ensure consistent           |
+|                             |                                |                   | performance across all these   |
+|                             |                                |                   | environments." ; "combining    |
+|                             |                                |                   | advanced deep learning         |
+|                             |                                |                   | techniques with domain         |
+|                             |                                |                   | adaptation methods"            |
+|                             |                                |                   | (invariance across             |
+|                             |                                |                   | environments, no explicit      |
+|                             |                                |                   | distribution-alignment term;   |
+|                             |                                |                   | judgment call, domain          |
+|                             |                                |                   | generalization rather than     |
+|                             |                                |                   | adaptation)                    |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| tl_class_secondary          | fine-tuning                    | 2.4               | "their training begins by      |
+|                             |                                |                   | loading the pre-trained        |
+|                             |                                |                   | parameters of the Vanilla-TCN  |
+|                             |                                |                   | model, and the results         |
+|                             |                                |                   | reported are obtained after an |
+|                             |                                |                   | additional 15 training epochs" |
+|                             |                                |                   | (ERM pre-train then IRM        |
+|                             |                                |                   | continue-training, both on     |
+|                             |                                |                   | source plants)                 |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| tl_setting                  | NR                             | 2.3               | Not stated                     |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | 4.2               | "history data of PV #3 is only |
+|                             |                                |                   | used for testing"              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| target_data_days            | 0                              | 4.2               | same quote as above            |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| target_data_fraction        | 0                              | 4.2               | same quote as above            |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| budget_varied               | no                             | 4                 | — (no target-data budget       |
+|                             |                                |                   | varied; only                   |
+|                             |                                |                   | forecast-deviation severity    |
+|                             |                                |                   | 30% vs 50% and 0% vs 20%       |
+|                             |                                |                   | missing data are varied)       |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| budget_range_tested         | NA                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| baseline_type               | source-only                    | 4.3               | Vanilla-TCN trained by ERM on  |
+|                             |                                |                   | the source plants and applied  |
+|                             |                                |                   | to PV #3: "PV power output     |
+|                             |                                |                   | models trained within the ERM  |
+|                             |                                |                   | framework often capture        |
+|                             |                                |                   | patterns specific to the       |
+|                             |                                |                   | training data domain, which    |
+|                             |                                |                   | fail to generalize effectively |
+|                             |                                |                   | to PV plants lacking           |
+|                             |                                |                   | historical records."           |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| perf_at_min_budget          | 3.14 (MAE, MW)                 | 4.3               | Table 3, PHIRM-TCN row: RMSE   |
+|                             |                                |                   | 4.08, MAE 3.14, error rate     |
+|                             |                                |                   | 8.97 (30 % deviation). Error   |
+|                             |                                |                   | rates equal MAE/35 MW (3.14/35 |
+|                             |                                |                   | = 8.97 %), which indicates the |
+|                             |                                |                   | tables refer to PV #3          |
+|                             |                                |                   | (derived, not stated)          |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| perf_at_saturation          | NR                             | 4.3               | not characterized              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| source_selection_method     | none/all-available             | 4.2               | "The history data of PV #1 and |
+|                             |                                |                   | PV #2 are used for training"   |
+|                             |                                |                   | (all available plants; no      |
+|                             |                                |                   | selection procedure)           |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| similarity_metric           | none                           | 4.2               | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| multi_source / source_count | yes / 2                        | 4.1               | "the dataset from PV stations  |
+|                             |                                |                   | #1 and #2 are split into       |
+|                             |                                |                   | training and validation sets   |
+|                             |                                |                   | with a 4:1 ratio"              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| transfer_direction          | cross-site                     | 4.2               | "history data of PV #3 is only |
+|                             |                                |                   | used for testing" (the paper   |
+|                             |                                |                   | frames the shift as            |
+|                             |                                |                   | regional/forecast-error        |
+|                             |                                |                   | differences; locations are not |
+|                             |                                |                   | given)                         |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| crossover_analyzed          | no                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| validation_scheme           | holdout                        | 4.1, 4.2          | "the dataset from PV stations  |
+|                             |                                |                   | #1 and #2 are split into       |
+|                             |                                |                   | training and validation sets   |
+|                             |                                |                   | with a 4:1 ratio" ; PV #3 as   |
+|                             |                                |                   | held-out test plant            |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| statistical_test            | no                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| code_available              | no                             | —                 | No code statement              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| data_available              | on-request                     | Data availability | "Data will be made available   |
+|                             |                                |                   | on request."                   |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| reporting_completeness      | moderate                       | 4.1, 4.2          | Architecture (Table 2), batch  |
+|                             |                                |                   | size 32, Adam lr 0.001 and     |
+|                             |                                |                   | epochs reported; no seeds, no  |
+|                             |                                |                   | forecast lead time stated,     |
+|                             |                                |                   | plant locations not given, no  |
+|                             |                                |                   | statement of which set Tables  |
+|                             |                                |                   | 3-5 refer to                   |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| Obvious (section only)      | domain_type, forecast_target,  | 2, 4              | —                              |
+|                             | year, backbone_model, horizon  |                   |                                |
++-----------------------------+--------------------------------+-------------------+--------------------------------+

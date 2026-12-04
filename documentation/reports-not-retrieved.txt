@@ -1,0 +1,56 @@
+REPORTS NOT RETRIEVED — SUPPLEMENTARY RECORD
+============================================
+
+The 3 reports below were judged eligible at title and abstract but could not be obtained in full
+text, despite institutional access through the university library and open-access sweeps across
+preprint servers, institutional repositories and publisher records. Following PRISMA 2020 they are
+reported in their own flow-diagram box instead of being folded into the exclusions, because not
+retrieved and assessed and found ineligible are different claims and only the second is a finding.
+
+Every DOI was checked against the OpenAlex API, which aggregates preprint servers, institutional
+repositories and publisher open-access records. None of the 3 has an open-access copy anywhere. Web
+searches were run in addition, per report.
+
+On author contact. No request was sent to the authors or to a library for these reports.
+
+Not retrieved here means that no copy could be obtained through the routes available to the authors;
+it is not a claim that the papers are unobtainable in principle.
+
+Bound on the effect: at most 3 studies could have been added, against the included total reported in
+Figure 1. All were judged eligible on their titles and abstracts, and the manuscript's Limitations
+section assesses them on that evidence. The one returned only by Web of Science (Kanphakdee et al.)
+describes in its abstract a transfer-learning irradiance forecast with a stated horizon and reported
+error, and would most likely have been included; its abstract does not report varying the volume of
+target-domain training data. Of the two returned by Scopus, one (Yu et al.) proposes cross-station
+transfer by fine-tuning for a newly built photovoltaic station and would most likely have been
+included; the other (Tan et al.) compares irradiance models across three climatic zones and reports
+a cross-region test whose transfer result its abstract does not quantify. Neither abstract reports
+varying the target-data volume.
+
+Returned by Scopus — 2 reports
+------------------------------
+
+1. Tan, W.F.; Nisar, H.; Yeap, K.H.; Lee, Y.J. (2026). Solar Irradiance Forecasting across Climatic
+Zones Using Machine Learning for Smart Energy Systems.
+
+  - Venue: Lecture Notes in Electrical Engineering 1643, 232–248 (Springer)
+  - Identifier: DOI 10.1007/978-981-92-2875-1_17
+
+2. Yu, Y.; Yan, Z.; Song, K.; Ma, F.; Zhang, T. (2027). Transfer Learning-Enabled Cross-Station
+Photovoltaic Power Forecasting via Dendritic Neural Network.
+
+  - Venue: Lecture Notes in Computer Science 16756, 238–251 (Springer)
+  - Identifier: DOI 10.1007/978-981-92-2497-5_14
+
+Returned only by Web of Science — 1 report
+------------------------------------------
+
+1. Kanphakdee, N.; Panichkitkosolkul, W.; Volodin, A.; Chinnavornrungsee, P.; Sriprapha, K.;
+Witayakiattilerd, W. (2026). Transfer Learning-Enhanced Transformer for Robust Solar Irradiance
+Forecasting in Tropical Renewable Energy Integration.
+
+  - Venue: Lobachevskii Journal of Mathematics 47(1) 396–416 (Pleiades / Springer)
+  - Identifier: WOS-001768398000025 · DOI 10.1134/S1995080225615401
+
+Citation search — 0 reports
+---------------------------

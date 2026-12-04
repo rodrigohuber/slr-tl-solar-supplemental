@@ -1,0 +1,107 @@
+8AQ7J7RB — BOUSSIF ET AL. (2023)
+================================
+
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| Field                       | Value                                 | Section      | Evidence                                 |
++=============================+=======================================+==============+==========================================+
+| domain_type                 | irradiance                            | §4           | BSRN irradiance stations; GHI target     |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| forecast_target             | GHI                                   | Abstract     | "particular emphasis on forecasting      |
+|                             |                                       |              | Global Horizontal Irradiance (GHI)"      |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| horizon                     | day-ahead (~24h)                      | Abstract, §5 | day-ahead forecasting, 24 h history → 24 |
+|                             |                                       |              | h ahead                                  |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| backbone_model              | Transformer                           | Fig 1        | ViT context encoder + time-series        |
+|                             |                                       |              | transformer + L cross-transformer layers |
+|                             |                                       |              | + transformer decoder                    |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| tl_class_primary            | multi-task                            | §5           | Coding decision. One model trained       |
+|                             |                                       |              | jointly on 3 stations with shared        |
+|                             |                                       |              | parameters, transfer implicit via the    |
+|                             |                                       |              | shared representation, then applied to   |
+|                             |                                       |              | unseen stations — matches protocol class |
+|                             |                                       |              | 5's cue. Corpus codes the other two      |
+|                             |                                       |              | DG-to-unseen-site papers (UK4DL6WZ,      |
+|                             |                                       |              | ZSRFXA4D) as domain-adapt, but those use |
+|                             |                                       |              | explicit distribution alignment and this |
+|                             |                                       |              | one does not. See Flags.                 |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| tl_class_secondary          | none                                  | —            | no second mechanism                      |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| tl_setting                  | inductive                             | §5           | same task; source-trained model applied  |
+|                             |                                       |              | to target stations                       |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| adaptation_regime           | zero-shot (0 target data)             | §5.4         | "To evaluate the zero-shot capabilities  |
+|                             |                                       |              | of CrossViViT in terms of performance on |
+|                             |                                       |              | unseen stations, we maintain the same    |
+|                             |                                       |              | time period as the training data"        |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| target_data_days            | 0                                     | §5, §5.4     | target stations never appear in training |
+|                             |                                       |              | at any point                             |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| target_data_fraction        | 0                                     | §5           | —                                        |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| target_data_unit_raw        | NR                                    | —            | no target budget is reported because     |
+|                             |                                       |              | none is used                             |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| budget_varied               | no                                    | §5           | target budget is 0 in every run; nothing |
+|                             |                                       |              | swept                                    |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| budget_range_tested         | NA                                    | —            | —                                        |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| baseline_type               | zero-shot                             | §5.4         | every model, TL and non-TL alike, is     |
+|                             |                                       |              | evaluated zero-shot at the target        |
+|                             |                                       |              | stations                                 |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| metric                      | MAE                                   | Table 1      | MAE reported first; RMSE alongside       |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| perf_at_min_budget          | MAE 50.35 / RMSE 99.18 (CrossViViT,   | Table 1      | ✅ QC-verified by Opus against the source |
+|                             | CAB, "All", 2020–2022)                |              | table. Persistence at the same cell =    |
+|                             |                                       |              | MAE 63.57                                |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| perf_at_saturation          | NR                                    | —            | target budget never varied               |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| enough_threshold_reported   | none-reported                         | —            | no sufficiency claim; the paper never    |
+|                             |                                       |              | adapts on target data                    |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| source_selection_method     | none/all-available                    | §5           | all three available training stations    |
+|                             |                                       |              | pooled; no selection procedure           |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| similarity_metric           | none                                  | —            | no source↔target similarity score        |
+|                             |                                       |              | computed                                 |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| multi_source / source_count | yes / 3                               | §5           | IZA, CNR, PAL                            |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| transfer_direction          | cross-site, cross-region,             | §4, §5.4     | stations span Izana (ES, high-altitude), |
+|                             | cross-climate                         |              | Cener (ES), Palaiseau (FR) → Cabauw      |
+|                             |                                       |              | (NL), Tamanrasset (DZ, Saharan)          |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| crossover_analyzed          | no                                    | —            | no TL-vs-local break-even (no local      |
+|                             |                                       |              | model exists)                            |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| baselines_compared          | persistence, non-TL ML, naive         | §5, Table 1  | persistence + clear-sky + Fourier + 9    |
+|                             |                                       |              | SOTA transformers (Informer, Autoformer, |
+|                             |                                       |              | FEDformer, PatchTST, Crossformer,        |
+|                             |                                       |              | LighTS, DLinear, ReFormer, FiLM)         |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| validation_scheme           | holdout                               | §5           | fixed temporal + spatial holdout (PAY    |
+|                             |                                       |              | val, CAB/TAM test)                       |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| statistical_test            | no                                    | —            | none reported                            |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| code_available              | yes (link) —                          | p.1          | ✅ Recovered by Opus from the PDF's link  |
+|                             | https://github.com/gitbooo/CrossViVit |              | annotations. The MD conversion rendered  |
+|                             |                                       |              | only the bare label "Code & dataset:"    |
+|                             |                                       |              | and dropped the URL. Corrected from the  |
+|                             |                                       |              | worker's NR, which is not in the         |
+|                             |                                       |              | vocabulary.                              |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| data_available              | yes (public)                          | §4           | new multi-modal dataset "shared          |
+|                             |                                       |              | publicly"                                |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+
+| reporting_completeness      | moderate                              | Appendix     | extensive                                |
+|                             |                                       |              | hyperparameter/GPU/optimizer/LR-schedule |
+|                             |                                       |              | reporting per baseline (TSlib + Orion),  |
+|                             |                                       |              | but no random seeds anywhere             |
++-----------------------------+---------------------------------------+--------------+------------------------------------------+

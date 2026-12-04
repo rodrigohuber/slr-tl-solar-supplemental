@@ -1,0 +1,124 @@
+K61 - YAO ET AL. 2026
+=====================
+
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| Field                       | Value                          | Section           | Evidence (verbatim quote; "—"  |
+|                             |                                |                   | for obvious fields)            |
++=============================+================================+===================+================================+
+| tl_class_primary            | fine-tuning                    | 3.1.3             | "The parameters of the first   |
+|                             |                                |                   | four layers of the multi-head  |
+|                             |                                |                   | attention mechanism (MHA) and  |
+|                             |                                |                   | feedforward network (FFN) are  |
+|                             |                                |                   | frozen to retain the general   |
+|                             |                                |                   | temporal modeling capability   |
+|                             |                                |                   | of the pre-trained model. The  |
+|                             |                                |                   | last two MHA layers are        |
+|                             |                                |                   | unfrozen"                      |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| tl_class_secondary          | none                           | 3.1.3             | — (partial freezing is part of |
+|                             |                                |                   | the same fine-tuning scheme)   |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| tl_setting                  | NR                             | 3                 | Not stated                     |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| adaptation_regime           | few-shot (small/limited target | 3.1.2             | "we adopt a monthly sampling   |
+|                             | budget)                        |                   | strategy. Four random days per |
+|                             |                                |                   | month were selected to         |
+|                             |                                |                   | construct the dataset." (48    |
+|                             |                                |                   | days derived; the subsampling  |
+|                             |                                |                   | is justified by redundancy and |
+|                             |                                |                   | compute, not by data scarcity, |
+|                             |                                |                   | so this is a judgment call     |
+|                             |                                |                   | between few-shot and full)     |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| target_data_days            | 48                             | 3.1.2, 2.1        | "Four random days per month    |
+|                             |                                |                   | were selected to construct the |
+|                             |                                |                   | dataset." with "The data from  |
+|                             |                                |                   | 2020 is used to train the deep |
+|                             |                                |                   | learning models" (4 days x 12  |
+|                             |                                |                   | months of 2020 = 48 derived;   |
+|                             |                                |                   | the paper never states the     |
+|                             |                                |                   | total)                         |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| target_data_fraction        | 0.13                           | 2.1, 3.1.2        | 48 of 366 days of 2020         |
+|                             |                                |                   | (derived)                      |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| budget_varied               | no                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| budget_range_tested         | NA                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| baseline_type               | local-only                     | 3.3               | UNet trained on the same 2020  |
+|                             |                                |                   | data without pretraining: "The |
+|                             |                                |                   | dataset, stored in NPZ format, |
+|                             |                                |                   | maintains a consistent sample  |
+|                             |                                |                   | size with that employed in the |
+|                             |                                |                   | STARGPT model."                |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| perf_at_min_budget          | 86.00 (MAE W/m2, 60 min)       | 4.3               | Table 4 October, STARGPT 60    |
+|                             |                                |                   | min MAE 86.00 (240 min         |
+|                             |                                |                   | 148.12); one value chosen out  |
+|                             |                                |                   | of 8 month-horizon cells,      |
+|                             |                                |                   | October being the month the    |
+|                             |                                |                   | paper uses for Fig. 7 and      |
+|                             |                                |                   | Table 5                        |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| perf_at_saturation          | NR                             | 4                 | not characterized              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| source_selection_method     | none/all-available             | 1, 3.1.1          | "Building upon OpenAI's GPT-2  |
+|                             |                                |                   | architecture" (single          |
+|                             |                                |                   | backbone, no selection)        |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| similarity_metric           | none                           | 3                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| multi_source / source_count | no / 1                         | 3.1.1             | "Building upon OpenAI's GPT-2  |
+|                             |                                |                   | architecture"                  |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| transfer_direction          | cross-variable                 | 1                 | "STARGPT is not a traditional  |
+|                             |                                |                   | Large Language Model           |
+|                             |                                |                   | processing discrete linguistic |
+|                             |                                |                   | tokens, but rather a           |
+|                             |                                |                   | pretrained transformer         |
+|                             |                                |                   | foundation model adapted for   |
+|                             |                                |                   | continuous spatiotemporal      |
+|                             |                                |                   | time-series forecasting."      |
+|                             |                                |                   | (text-pretrained backbone to   |
+|                             |                                |                   | satellite irradiance; the axis |
+|                             |                                |                   | choice is a judgment call)     |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| crossover_analyzed          | no                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| validation_scheme           | holdout                        | 2.1, 3.1.2        | "The data from 2020 is used to |
+|                             |                                |                   | train the deep learning        |
+|                             |                                |                   | models, while the data from    |
+|                             |                                |                   | 2021 is used for validation    |
+|                             |                                |                   | and evaluation." ; "Then the   |
+|                             |                                |                   | data is split into training    |
+|                             |                                |                   | (80%) and validation (20%)     |
+|                             |                                |                   | subsets."                      |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| statistical_test            | no                             | 4                 | —                              |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| code_available              | on-request                     | Data availability | "The source code as well as    |
+|                             |                                |                   | data used in this research     |
+|                             |                                |                   | will be made available upon    |
+|                             |                                |                   | request."                      |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| data_available              | on-request                     | Data availability | same quote as above (FY-4A     |
+|                             |                                |                   | Level-1 is public at           |
+|                             |                                |                   | satellite.nsmc.org.cn, the     |
+|                             |                                |                   | retrieved GHI product is not   |
+|                             |                                |                   | stated to be)                  |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| reporting_completeness      | moderate                       | 3.1.4             | AdamW, cosine schedule, 50     |
+|                             |                                |                   | epochs and freezing depths     |
+|                             |                                |                   | reported; batch size, seeds    |
+|                             |                                |                   | and GPT-2 variant not          |
+|                             |                                |                   | reported; learning rate        |
+|                             |                                |                   | printed as "1 × 103";          |
+|                             |                                |                   | early-stopping window of 100   |
+|                             |                                |                   | epochs exceeds the 50 epochs   |
++-----------------------------+--------------------------------+-------------------+--------------------------------+
+| Obvious (section only)      | domain_type, forecast_target,  | 1, 3.1.2          | —                              |
+|                             | year, backbone_model, horizon  |                   |                                |
++-----------------------------+--------------------------------+-------------------+--------------------------------+

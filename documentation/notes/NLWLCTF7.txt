@@ -1,0 +1,219 @@
+NLWLCTF7 - GU ET AL. 2026
+=========================
+
++----+---------------------------+--------------------------------+--------------------------------+
+| #  | Field                     | Value                          | Evidence (verbatim, page)      |
++====+===========================+================================+================================+
+| 1  | zotero_key                | U180                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 2  | ref                       | Gu 2026                        | Title page, Xuchen Gu first    |
+|    |                           |                                | author                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 3  | year                      | 2026                           | "DOI 10.1109/TCE.2026.3725054" |
+|    |                           |                                | (footer, every page)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 4  | domain_type               | pv-power                       | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 5  | forecast_target           | PV-power                       | "the objective is to predict   |
+|    |                           |                                | future PV power output" (p. 3) |
++----+---------------------------+--------------------------------+--------------------------------+
+| 6  | horizon                   | intra-hour (<1h) | intra-day   | (T, Hpred) = (16,1), (96,16),  |
+|    |                           | (1-6h) | day-ahead (~24h) |    | (336,96), (512,192) at 15 min  |
+|    |                           | multi-day (>24h)               | = 15 min, 4 h, 24 h, 48 h (p.  |
+|    |                           |                                | 7); "the two-day, 192-step     |
+|    |                           |                                | prediction horizon" (p. 9)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 7  | backbone_model            | Transformer                    | Frozen DeepSeek transformer    |
+|    |                           |                                | layer in a dual-stream design; |
+|    |                           |                                | a 3-layer CNN encodes the sky  |
+|    |                           |                                | images (Table II, p. 8)        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 8  | tl_class_primary          | fine-tuning                    | Pretrained weights frozen but  |
+|    |                           |                                | LoRA adapters inside the       |
+|    |                           |                                | attention projections are      |
+|    |                           |                                | trained on target data,        |
+|    |                           |                                | together with embeddings, mask |
+|    |                           |                                | generators and head: "only     |
+|    |                           |                                | low-rank adapter matrices are  |
+|    |                           |                                | trained via low-rank           |
+|    |                           |                                | adaptation (LoRA)." (p. 2)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 9  | tl_class_secondary        | none                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 10 | tl_setting                | inductive                      | Labelled target data used for  |
+|    |                           |                                | adaptation (Pan and Yang       |
+|    |                           |                                | definition; the paper does not |
+|    |                           |                                | use the term)                  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 11 | feature_space             | heterogeneous                  | Text-token LLM source vs       |
+|    |                           |                                | multivariate time series plus  |
+|    |                           |                                | images in the target           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 12 | source_domain             | DeepSeek-R1-Distill-1.5B LLM,  | "Last 1 layer (from 28         |
+|    |                           | last of 28 layers, frozen      | layers)" (Table II, p. 8);     |
+|    |                           |                                | "the released                  |
+|    |                           |                                | DeepSeek-R1-Distill-1.5B       |
+|    |                           |                                | checkpoint contains 1.5B       |
+|    |                           |                                | nominal parameters." (p. 6)    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 13 | target_domain             | SKIPP'D 30.1-kW PV, Stanford,  | "captured for the Stanford     |
+|    |                           | California, USA, May 2017-Oct  | University region located at   |
+|    |                           | 2019, plus NSRDB meteorology   | the center of the San          |
+|    |                           | and sky images, 15 min         | Francisco Peninsula in         |
+|    |                           |                                | California, USA from May 2017  |
+|    |                           |                                | to October 2019." (p. 7); "All |
+|    |                           |                                | data were resampled to a       |
+|    |                           |                                | 15-min resolution to align     |
+|    |                           |                                | with typical power system      |
+|    |                           |                                | scheduling intervals." (p. 7)  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 14 | headline_result           | WMAPE 8.38% at 4 h vs best     | "In standard short-term        |
+|    |                           | baseline 11.47% (Time-MoE);    | forecasting, the proposed      |
+|    |                           | random backbone +39.45% WMAPE; | framework achieved a WMAPE of  |
+|    |                           | single site                    | 8.38% and attained an average  |
+|    |                           |                                | improvement of 23.03% over     |
+|    |                           |                                | PatchTST and 24.72% over the   |
+|    |                           |                                | multimodal CNN-PatchTST across |
+|    |                           |                                | all three evaluation metrics." |
+|    |                           |                                | (p. 11); Table IV (p. 8)       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 15 | adaptation_regime         | full                           | The whole 70% training split   |
+|    |                           |                                | of the target site             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 16 | target_data_days          | 361                            | Derived: 49,536 samples x 15   |
+|    |                           |                                | min = 516.0 days; 70% = 361.2  |
+|    |                           |                                | days. The calendar span of the |
+|    |                           |                                | training period is longer      |
+|    |                           |                                | because of gaps ("the temporal |
+|    |                           |                                | coverage was only 57.46% of    |
+|    |                           |                                | the total possible data        |
+|    |                           |                                | points", p. 7). 516 days over  |
+|    |                           |                                | May 2017-Oct 2019 (about 914   |
+|    |                           |                                | days) is about 56%, consistent |
+|    |                           |                                | with the stated coverage,      |
+|    |                           |                                | which supports reading a       |
+|    |                           |                                | "sample" as one 15-min step    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 17 | target_data_fraction      | 0.7                            | "with proportions of 70%, 10%, |
+|    |                           |                                | and 20%, respectively." (p. 7) |
++----+---------------------------+--------------------------------+--------------------------------+
+| 18 | target_data_unit_raw      | fraction                       | Same (the paper reports the    |
+|    |                           |                                | split as percentages of 49,536 |
+|    |                           |                                | samples)                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 19 | budget_varied             | no                             | Only look-back length/horizon  |
+|    |                           |                                | pairs and LoRA rank vary; the  |
+|    |                           |                                | amount of training data is     |
+|    |                           |                                | never varied                   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 20 | budget_range_tested       | NA                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 21 | baseline_type             | local-only                     | All 12 baselines and the       |
+|    |                           |                                | "Random Initial Backbone"      |
+|    |                           |                                | ablation are trained on the    |
+|    |                           |                                | same target split: "all        |
+|    |                           |                                | baselines and the proposed     |
+|    |                           |                                | model were trained on the same |
+|    |                           |                                | temporal split with identical  |
+|    |                           |                                | input scaler" (p. 7)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 22 | metric                    | other                          | WMAPE (%), the paper's         |
+|    |                           |                                | headline metric. MAE/RMSE      |
+|    |                           |                                | appear to be on a normalised   |
+|    |                           |                                | scale (MAE 0.07 against a      |
+|    |                           |                                | 30.1-kW system; units not      |
+|    |                           |                                | stated)                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 23 | perf_at_min_budget        | 8.38 (WMAPE %, 4 h ahead,      | Table IV, Proposed row         |
+|    |                           | 5-seed mean; MAE 0.0706, RMSE  | "0.0706±0.0008 / 0.1995±0.0026 |
+|    |                           | 0.1995)                        | / 8.38±0.09" (p. 8); "the      |
+|    |                           |                                | three performance metrics in   |
+|    |                           |                                | Table IV are reported as       |
+|    |                           |                                | mean±standard deviation across |
+|    |                           |                                | the five seeds." (p. 8)        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 24 | perf_at_saturation        | NR                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 25 | enough_threshold_reported | none-reported                  | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 26 | budget_evidence_quote     | see row CSV                    | "The complete dataset          |
+|    |                           |                                | comprised 49,536 samples       |
+|    |                           |                                | spanning the multi-year        |
+|    |                           |                                | collection period." / "The     |
+|    |                           |                                | dataset was partitioned        |
+|    |                           |                                | temporally into training,      |
+|    |                           |                                | validation, and testing        |
+|    |                           |                                | datasets with proportions of   |
+|    |                           |                                | 70%, 10%, and 20%,             |
+|    |                           |                                | respectively." (p. 7)          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 27 | source_selection_method   | expert/manual                  | DeepSeek chosen by the         |
+|    |                           |                                | authors; alternatives compared |
+|    |                           |                                | only afterwards in ablation    |
+|    |                           |                                | (Table V-A, p. 10)             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 28 | similarity_metric         | none                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 29 | multi_source              | no                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 30 | source_count              | 1                              | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 31 | transfer_direction        | cross-variable                 | Text-pretrained LLM -> PV time |
+|    |                           |                                | series. No site, region or     |
+|    |                           |                                | time boundary is crossed       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 32 | crossover_analyzed        | no                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 33 | baselines_compared        | local-only | non-TL ML | other | LSTM, BiLSTM, GRU, BiGRU,      |
+|    |                           |                                | Autoformer, PatchTST,          |
+|    |                           |                                | iTransformer, SUNSET,          |
+|    |                           |                                | CNN-PatchTST, Vis-iTransformer |
+|    |                           |                                | (local, non-TL); Chronos and   |
+|    |                           |                                | Time-MoE (pretrained TSFMs,    |
+|    |                           |                                | trained on the same split);    |
+|    |                           |                                | alternative LLM backbones in   |
+|    |                           |                                | ablation (p. 7, p. 10). No     |
+|    |                           |                                | persistence or climatology     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 34 | validation_scheme         | holdout                        | "The dataset was partitioned   |
+|    |                           |                                | temporally into training,      |
+|    |                           |                                | validation, and testing        |
+|    |                           |                                | datasets..." (p. 7)            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 35 | metrics                   | MAE | RMSE | other             | MAE, RMSE, WMAPE, eqs.         |
+|    |                           |                                | (29)-(31) (p. 7-8)             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 36 | statistical_test          | no                             | Five seeds with mean±sd, no    |
+|    |                           |                                | named test: "the T = 96, Hpred |
+|    |                           |                                | = 16 horizon was repeated      |
+|    |                           |                                | across five matched random     |
+|    |                           |                                | seeds for the proposed         |
+|    |                           |                                | VT-DeepSeek approach and every |
+|    |                           |                                | baseline" (p. 8)               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 37 | code_available            | no                             | No code statement              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 38 | data_available            | yes (public)                   | SKIPP'D benchmark [28] and     |
+|    |                           |                                | NSRDB [30] are public; the     |
+|    |                           |                                | merged dataset itself is not   |
+|    |                           |                                | released                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 41 | reporting_completeness    | low                            | Split ratios, full             |
+|    |                           |                                | hyperparameters (Table         |
+|    |                           |                                | II-III), seeds ("identical     |
+|    |                           |                                | random seeds were utilized     |
+|    |                           |                                | across all competing methods   |
+|    |                           |                                | and experimental conditions to |
+|    |                           |                                | ensure fair comparison.", p.   |
+|    |                           |                                | 8) and metrics reported. Minor |
+|    |                           |                                | gaps: scaler, resampling,      |
+|    |                           |                                | MAE/RMSE units, split dates    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 45 | qc_status                 | RULED by the first author      | —                              |
+|    |                           | 2026-10-27; opus-blind +       |                                |
+|    |                           | quotes verified                |                                |
++----+---------------------------+--------------------------------+--------------------------------+

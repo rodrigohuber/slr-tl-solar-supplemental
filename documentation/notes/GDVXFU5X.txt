@@ -1,0 +1,84 @@
+GDVXFU5X — SONG ET AL. (2024)
+=============================
+
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| Field                       | Value                          | Section       | Evidence (verbatim quote; "—"  |
+|                             |                                |               | for obvious fields)            |
++=============================+================================+===============+================================+
+| tl_class_primary            | multi-task                     | §I, §III.B    | "inter-model knowledge         |
+|                             |                                |               | transfer is performed among    |
+|                             |                                |               | different groups of PV         |
+|                             |                                |               | customers"                     |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_class_secondary          | none                           | —             | No second TL mechanism         |
+|                             |                                |               | described                      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_setting                  | inductive                      | §IV.A         | Each cluster has labeled       |
+|                             |                                |               | training and testing sets      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| adaptation_regime           | full                           | §IV.A         | Full training data used;       |
+|                             |                                |               | "training and testing datasets |
+|                             |                                |               | occupying 80% and 20%"         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_days            | full                           | §IV.A         | "The total number of samples   |
+|                             |                                |               | (days/instances) in the whole  |
+|                             |                                |               | dataset is 26,870, with the    |
+|                             |                                |               | training and testing datasets  |
+|                             |                                |               | occupying 80% and 20%,         |
+|                             |                                |               | respectively."                 |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_fraction        | NR                             | §IV.A         | Fraction within cluster vs     |
+|                             |                                |               | total not stated               |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_varied               | no                             | §IV           | Only one budget regime tested  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_range_tested         | NA                             | —             | —                              |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| baseline_type               | local-only                     | §IV.A         | "The data over all customers   |
+|                             |                                |               | are regarded as a whole for    |
+|                             |                                |               | modeling with one predictor"   |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_min_budget          | CM-GRU RMSE 0.1938             | §IV, Table II | Table II values                |
+|                             | (residential); CM-LSTM 0.4156  |               |                                |
+|                             | (agricultural); CM-LSTM 3.1862 |               |                                |
+|                             | (industrial); CM-RNN 9.2927    |               |                                |
+|                             | (commercial)                   |               |                                |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_saturation          | NR                             | —             | Budget not varied              |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —             | No saturation analysis         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| source_selection_method     | data-driven/learned            | §III.B        | "PSO is employed to obtain the |
+|                             |                                |               | optimal subset of source tasks |
+|                             |                                |               | and coefficients"              |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| similarity_metric           | none                           | §III.B.2      | Selection via PSO on RMSE, not |
+|                             |                                |               | an explicit similarity metric  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| multi_source / source_count | yes / 3                        | §II           | n=4 customer types; for each   |
+|                             |                                |               | target the other 3 are         |
+|                             |                                |               | potential sources              |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| transfer_direction          | cross-site                     | §I, §IV.A     | Across customer-type clusters  |
+|                             |                                |               | (no cross-segment vocab        |
+|                             |                                |               | option; cross-site closest)    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| crossover_analyzed          | no                             | §IV           | No break-even analysis         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| validation_scheme           | holdout                        | §IV.A         | "80% and 20%" single fixed     |
+|                             |                                |               | split                          |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| statistical_test            | no                             | §IV           | Mean±std over 10 runs, no      |
+|                             |                                |               | named test                     |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| code_available              | no                             | —             | None mentioned                 |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| data_available              | proprietary                    | §IV.A         | CitiPower/Powercor smart-meter |
+|                             |                                |               | data                           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| reporting_completeness      | moderate                       | §IV.A         | Hyperparams + 10 runs, but no  |
+|                             |                                |               | seeds/temporal-split detail    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| Obvious (section only)      | pv-power, PV-power, 2024,      | §I, §IV.A     | —                              |
+|                             | RNN/LSTM/GRU+hybrid, intra-day |               |                                |
++-----------------------------+--------------------------------+---------------+--------------------------------+

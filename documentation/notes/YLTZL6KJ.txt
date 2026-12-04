@@ -1,0 +1,212 @@
+YLTZL6KJ - HU ET AL. 2025
+=========================
+
++----+---------------------------+--------------------------------+--------------------------------+
+| #  | Field                     | Value                          | Evidence (verbatim, page)      |
++====+===========================+================================+================================+
+| 1  | zotero_key                | U015                           | packet key                     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 2  | ref                       | Hu                             | first author p.175 (equal      |
+|    |                           |                                | contribution with Cai)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 3  | year                      | 2025                           | "2025 International Conference |
+|    |                           |                                | on Advances in Electrical      |
+|    |                           |                                | Engineering and Computer       |
+|    |                           |                                | Applications (AEECA)" (p.175)  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 4  | domain_type               | pv-power                       | title                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 5  | forecast_target           | PV-power                       | Table I "pv_power Measured     |
+|    |                           |                                | Actual PV power output of the  |
+|    |                           |                                | station MW" (p.177)            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 6  | horizon                   | day-ahead (~24h)               | "forecasting the next 24 hours |
+|    |                           |                                | of PV output." (p.177);        |
+|    |                           |                                | "day-ahead photovoltaic power  |
+|    |                           |                                | forecasting" (p.176). Eq. (1)  |
+|    |                           |                                | speaks of the "next time       |
+|    |                           |                                | step"; see JC5                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 7  | backbone_model            | RNN/LSTM/GRU                   | "the model backbone structure  |
+|    |                           |                                | adopts a combination of        |
+|    |                           |                                | two-layer LSTM + fully         |
+|    |                           |                                | connected network (FC)"        |
+|    |                           |                                | (p.177)                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 8  | tl_class_primary          | domain-adapt                   | DANN with GRL; it is the best  |
+|    |                           |                                | model in Table II and the      |
+|    |                           |                                | paper's main claim; see JC1    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 9  | tl_class_secondary        | feature-repr                   | its "fine-tuning" freezes the  |
+|    |                           |                                | LSTM and retrains only the FC  |
+|    |                           |                                | head (p.178), which is class 2 |
+|    |                           |                                | by the coding cue              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 10 | tl_setting                | inductive                      | target labels are used in both |
+|    |                           |                                | strategies (1/3/7 labelled     |
+|    |                           |                                | days)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 11 | feature_space             | homogeneous                    | "all source and target sites   |
+|    |                           |                                | share a unified input feature  |
+|    |                           |                                | structure" (p.177)             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 12 | source_domain             | one data-rich station S1/S2/S3 | "three data-rich photovoltaic  |
+|    |                           | (>1 yr, 15-min, power + ERA5)  | stations (e.g., S1, S2, S3)    |
+|    |                           |                                | are selected as source         |
+|    |                           |                                | stations, each having over one |
+|    |                           |                                | year of complete historical    |
+|    |                           |                                | data." (p.177)                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 13 | target_domain             | stations T1-T4 cut to 1/3/7    | "several target stations       |
+|    |                           | days                           | (e.g., T1–T4) are configured   |
+|    |                           |                                | with limited historical data   |
+|    |                           |                                | availability—ranging from just |
+|    |                           |                                | 1 day, 3 days, to 7 days—to    |
+|    |                           |                                | simulate the real-world        |
+|    |                           |                                | deployment scenario of newly   |
+|    |                           |                                | built PV sites facing a        |
+|    |                           |                                | cold-start problem." (p.177)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 14 | headline_result           | see CSV                        | Table II (p.179): RMSE         |
+|    |                           |                                | baseline/FT/DANN: T1           |
+|    |                           |                                | 0.452/0.366/0.332; T2          |
+|    |                           |                                | 0.489/0.402/0.374; T3          |
+|    |                           |                                | 0.512/0.421/0.396; T4          |
+|    |                           |                                | 0.547/0.468/0.443              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 15 | adaptation_regime         | swept                          | "we artificially limited its   |
+|    |                           |                                | training data to only retain   |
+|    |                           |                                | three scales of 1 day, 3 days, |
+|    |                           |                                | and 7 days" (p.179)            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 16 | target_data_days          | 3                              | the budget of the only numeric |
+|    |                           |                                | table: "TABLE II. PERFORMANCE  |
+|    |                           |                                | COMPARISON OF MODELS ON TARGET |
+|    |                           |                                | SITES (3-DAY TRAINING DATA)"   |
+|    |                           |                                | (p.179); see JC2               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 17 | target_data_fraction      | 0.008                          | derived: 3 / 365 (one-year     |
+|    |                           |                                | record per site, "The final    |
+|    |                           |                                | dataset includes 10 PV         |
+|    |                           |                                | stations over one year of      |
+|    |                           |                                | data, with a 15-minute time    |
+|    |                           |                                | resolution.", p.177)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 18 | target_data_unit_raw      | days                           | p.177 / p.179 quotes           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 19 | budget_varied             | yes                            | 1, 3, 7 days (p.179)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 20 | budget_range_tested       | 1 -> 7 days (3 points: 1, 3,   | same. The sweep is shown only  |
+|    |                           | 7)                             | for T2 (Fig. 4) and for        |
+|    |                           |                                | fine-tuning (Fig. 6)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 21 | baseline_type             | local-only                     | "Baseline model: independently |
+|    |                           |                                | trained on a limited number of |
+|    |                           |                                | samples from the target site   |
+|    |                           |                                | without any transfer;" (p.179) |
++----+---------------------------+--------------------------------+--------------------------------+
+| 22 | metric                    | RMSE                           | "Fig. 4 shows the RMSE change  |
+|    |                           |                                | trend of the three types of    |
+|    |                           |                                | models under the T2 target     |
+|    |                           |                                | site as the data amount        |
+|    |                           |                                | increases from 1 day to 7      |
+|    |                           |                                | days." (p.179)                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 23 | perf_at_min_budget        | NR                             | 1-day values appear only in    |
+|    |                           |                                | plots (Fig. 4, Fig. 6). Not    |
+|    |                           |                                | read off the plot              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 24 | perf_at_saturation        | NR                             | 7-day values appear only in    |
+|    |                           |                                | plots; no plateau stated       |
+|    |                           |                                | numerically                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 25 | enough_threshold_reported | qualitative                    | "Fine-tuning begins to         |
+|    |                           |                                | approach DANN performance      |
+|    |                           |                                | after the data amount is       |
+|    |                           |                                | slightly sufficient (>3 days)" |
+|    |                           |                                | (p.179); "The results show     |
+|    |                           |                                | that when the data volume      |
+|    |                           |                                | increases from 1 day to 3      |
+|    |                           |                                | days, the model performance    |
+|    |                           |                                | improves significantly."       |
+|    |                           |                                | (p.180); see JC3               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 26 | budget_evidence_quote     | see CSV                        | p.179 quotes                   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 27 | source_selection_method   | none/all-available             | "we randomly selected three    |
+|    |                           |                                | power stations ..." (p.179);   |
+|    |                           |                                | see JC4                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 28 | similarity_metric         | none                           | no similarity measure; climate |
+|    |                           |                                | gap is mentioned only after    |
+|    |                           |                                | the fact ("when the climate    |
+|    |                           |                                | difference between the source  |
+|    |                           |                                | and target stations is large   |
+|    |                           |                                | (such as S1→T4)", p.179)       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 29 | multi_source              | no                             | single-source pairings         |
+|    |                           |                                | ("source–target station        |
+|    |                           |                                | pairing strategy", p.177;      |
+|    |                           |                                | "S1→T4", p.179)                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 30 | source_count              | 3                              | three source stations, each    |
+|    |                           |                                | used singly                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 31 | transfer_direction        | cross-site | cross-region      | "cross-regional" framing;      |
+|    |                           |                                | stations "covering multiple    |
+|    |                           |                                | geographical regions" (p.178). |
+|    |                           |                                | No climate classes given, so   |
+|    |                           |                                | not cross-climate              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 32 | crossover_analyzed        | no                             | the baseline is always worst;  |
+|    |                           |                                | no break-even analysis         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 33 | baselines_compared        | local-only                     | p.179 quote                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 34 | validation_scheme         | holdout                        | "this paper sets the last week |
+|    |                           |                                | of February, May, August and   |
+|    |                           |                                | November of each year as the   |
+|    |                           |                                | test set, and the rest of the  |
+|    |                           |                                | time period as the training    |
+|    |                           |                                | and validation set." (p.178)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 35 | metrics                   | MAE | RMSE | R²                | "Mean Absolute Error (MAE),    |
+|    |                           |                                | Root Mean Square Error (RMSE), |
+|    |                           |                                | and the Coefficient of         |
+|    |                           |                                | Determination" (p.179)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 36 | statistical_test          | no                             | none                           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 37 | code_available            | no                             | none                           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 38 | data_available            | yes (public)                   | "we utilized multiple publicly |
+|    |                           |                                | available photovoltaic         |
+|    |                           |                                | datasets" (p.176): Kaggle,     |
+|    |                           |                                | PVOD, ERA5. The specific       |
+|    |                           |                                | stations are not identified,   |
+|    |                           |                                | so it cannot be reproduced     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 41 | reporting_completeness    | high                           | no numeric hyperparameters     |
+|    |                           |                                | ("The main hyperparameters     |
+|    |                           |                                | such as learning rate, batch   |
+|    |                           |                                | size, optimizer (Adam), and    |
+|    |                           |                                | early stopping strategy were   |
+|    |                           |                                | kept consistent.", p.179), no  |
+|    |                           |                                | seeds; stations given only as  |
+|    |                           |                                | "e.g." (10 stations, but 3     |
+|    |                           |                                | sources + 4 targets); which    |
+|    |                           |                                | target days form the 1/3/7-day |
+|    |                           |                                | windows is not stated; the     |
+|    |                           |                                | ablation, R² gains and         |
+|    |                           |                                | deployment claims carry no     |
+|    |                           |                                | numbers; units of MAE/RMSE     |
+|    |                           |                                | unstated                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 45 | qc_status                 | RULED by the first author      | -                              |
+|    |                           | 2026-10-27; opus-blind +       |                                |
+|    |                           | quotes verified                |                                |
++----+---------------------------+--------------------------------+--------------------------------+

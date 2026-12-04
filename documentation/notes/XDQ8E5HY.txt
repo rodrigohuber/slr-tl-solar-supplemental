@@ -1,0 +1,188 @@
+XDQ8E5HY - ADUAMA ET AL. 2025
+=============================
+
++----+---------------------------+--------------------------------+--------------------------------+
+| #  | Field                     | Value                          | Evidence (verbatim, page)      |
++====+===========================+================================+================================+
+| 1  | zotero_key                | U006                           | packet key                     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 2  | ref                       | Aduama                         | author line p.1                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 3  | year                      | 2025                           | "2025 IEEE International       |
+|    |                           |                                | Conference on Energy           |
+|    |                           |                                | Technologies for Future Grids" |
+|    |                           |                                | (p.1)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 4  | domain_type               | pv-power                       | "PV power forecasting" (title, |
+|    |                           |                                | p.1)                           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 5  | forecast_target           | PV-power                       | "aim to predict the next H     |
+|    |                           |                                | steps of PV capacity factor    |
+|    |                           |                                | (CF)." (p.2). CF = power /     |
+|    |                           |                                | rated power                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 6  | horizon                   | hourly (~1h) | intra-day       | "prediction horizon H = 6"     |
+|    |                           | (1–6h)                         | (p.2); "skill score of all the |
+|    |                           |                                | models rises from about 0.5 at |
+|    |                           |                                | 1 h to 0.75 by 6 h" (p.3)      |
++----+---------------------------+--------------------------------+--------------------------------+
+| 7  | backbone_model            | RNN/LSTM/GRU | Transformer     | three backbones benchmarked:   |
+|    |                           |                                | LSTM, Basic Transformer, TFT   |
+|    |                           |                                | (Sec. II-C, p.2-3); see JC1    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 8  | tl_class_primary          | fine-tuning                    | "Learning Rate (Adapt) 5 ×     |
+|    |                           |                                | 10−4 Reduced for fine-tuning"  |
+|    |                           |                                | (Table I, p.3); "Pretraining   |
+|    |                           |                                | was performed for 3 epochs on  |
+|    |                           |                                | the source regions, followed   |
+|    |                           |                                | by 2 epochs of adaptation on   |
+|    |                           |                                | the 20-day few-shot target     |
+|    |                           |                                | subset" (p.3)                  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 9  | tl_class_secondary        | none                           | no alignment loss, no          |
+|    |                           |                                | reweighting, no per-site heads |
++----+---------------------------+--------------------------------+--------------------------------+
+| 10 | tl_setting                | inductive                      | target labels are used for     |
+|    |                           |                                | adaptation (20-day subset)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 11 | feature_space             | homogeneous                    | the same features at every     |
+|    |                           |                                | site (time, direct/diffuse     |
+|    |                           |                                | irradiance, temperature,       |
+|    |                           |                                | HoD/DoY, latitude, Köppen      |
+|    |                           |                                | code) (p.2)                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 12 | source_domain             | 7 of 8 Renewables.ninja 1000   | "This work uses a three-year   |
+|    |                           | kW PV sites, hourly 2021-2023, | (2021–2023) hourly PV dataset  |
+|    |                           | pooled                         | sourced from eight sites       |
+|    |                           |                                | representing distinct K¨oppen  |
+|    |                           |                                | cli-[matic types]" (p.2)       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 13 | target_domain             | the held-out 8th region,       | "with all regions rotated in   |
+|    |                           | rotated                        | LoRo" (p.2)                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 14 | headline_result           | see CSV                        | "LSTM actually outperforms     |
+|    |                           |                                | both transformer architectures |
+|    |                           |                                | in six of eight regions"       |
+|    |                           |                                | (p.5); "The massive            |
+|    |                           |                                | performance differences        |
+|    |                           |                                | between regions (Abu Dhabi     |
+|    |                           |                                | average skill score: 0.856 vs. |
+|    |                           |                                | Fairbanks: 0.1531)" (p.5)      |
++----+---------------------------+--------------------------------+--------------------------------+
+| 15 | adaptation_regime         | few-shot                       | "The few-shot data consists of |
+|    |                           |                                | the earliest 20-day hourly PV  |
+|    |                           |                                | CF of τ" (p.2)                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 16 | target_data_days          | 20                             | same quote. 20 days in total:  |
+|    |                           |                                | 30% validation (about 6 days), |
+|    |                           |                                | so about 14 days of            |
+|    |                           |                                | fine-tuning data               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 17 | target_data_fraction      | 0.018                          | derived: 20 days / about 1095  |
+|    |                           |                                | days (3 years) of target       |
+|    |                           |                                | history; see JC3               |
++----+---------------------------+--------------------------------+--------------------------------+
+| 18 | target_data_unit_raw      | days                           | "earliest 20-day" (p.2)        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 19 | budget_varied             | no                             | only the 20-day budget appears |
+|    |                           |                                | anywhere                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 20 | budget_range_tested       | NA                             | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 21 | baseline_type             | none                           | no zero-shot, local-only,      |
+|    |                           |                                | full-data or source-only arm.  |
+|    |                           |                                | Persistence is not a data      |
+|    |                           |                                | baseline (it goes under        |
+|    |                           |                                | baselines_compared)            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 22 | metric                    | RMSE                           | Table V reports MAE(CF),       |
+|    |                           |                                | RMSE(CF), NRMSE and skill      |
+|    |                           |                                | score. The skill score is      |
+|    |                           |                                | RMSE-based (Abu Dhabi LSTM: 1  |
+|    |                           |                                | - 0.03594/0.28748 = 0.875,     |
+|    |                           |                                | matching Table V's 0.87498)    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 23 | perf_at_min_budget        | RMSE(CF) 0.0359-0.2649 across  | Table V (p.4): e.g. LSTM Abu   |
+|    |                           | 8 targets x 3 models at 20     | Dhabi 0.03594, LSTM Chicago    |
+|    |                           | days                           | 0.26488, TFT Abu Dhabi         |
+|    |                           |                                | 0.04179, TFT Chicago 0.19806   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 24 | perf_at_saturation        | NR                             | no sweep                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 25 | enough_threshold_reported | qualitative                    | "the results indicate that     |
+|    |                           |                                | LSTM adapts more effectively   |
+|    |                           |                                | in stable climates where       |
+|    |                           |                                | diurnal and seasonal cycles    |
+|    |                           |                                | dominate and the 20-day few    |
+|    |                           |                                | shot adaptation data is        |
+|    |                           |                                | sufficient" (p.5); see JC4     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 26 | budget_evidence_quote     | see CSV                        | p.2 and p.3 quotes above       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 27 | source_selection_method   | none/all-available             | every other region is a source |
+|    |                           |                                | (S = R \ {τ}, p.2)             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 28 | similarity_metric         | none                           | Köppen code is an input        |
+|    |                           |                                | feature, not used to pick      |
+|    |                           |                                | sources                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 29 | multi_source              | yes                            | "seven “source” regions        |
+|    |                           |                                | provide training data" (p.2)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 30 | source_count              | 7                              | same                           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 31 | transfer_direction        | cross-site | cross-region |    | eight Köppen climates on       |
+|    |                           | cross-climate                  | several continents (p.2)       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 32 | crossover_analyzed        | no                             | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 33 | baselines_compared        | persistence                    | "the highest average skill     |
+|    |                           |                                | score against h-hour           |
+|    |                           |                                | persistence baselines across   |
+|    |                           |                                | all regions" (p.3); the        |
+|    |                           |                                | architectures are compared     |
+|    |                           |                                | against each other, but all    |
+|    |                           |                                | three are transfer models      |
++----+---------------------------+--------------------------------+--------------------------------+
+| 34 | validation_scheme         | holdout                        | target: earliest 20 days for   |
+|    |                           |                                | adaptation/validation, "The    |
+|    |                           |                                | remaining τ data is then held  |
+|    |                           |                                | out as the target test         |
+|    |                           |                                | period." (p.2).                |
+|    |                           |                                | Leave-one-region-out over      |
+|    |                           |                                | regions; 5-fold CV for model   |
+|    |                           |                                | selection only                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 35 | metrics                   | MAE | RMSE | nRMSE |           | Table V headers (p.4)          |
+|    |                           | skill-score                    |                                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 36 | statistical_test          | no                             | none reported                  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 37 | code_available            | no                             | no link                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 38 | data_available            | yes (public)                   | Renewables.ninja is public,    |
+|    |                           |                                | and the sites are named by     |
+|    |                           |                                | city (p.2, ref [9] p.6). The   |
+|    |                           |                                | derived dataset itself is not  |
+|    |                           |                                | released                       |
++----+---------------------------+--------------------------------+--------------------------------+
+| 41 | reporting_completeness    | moderate                       | hyperparameters and splits are |
+|    |                           |                                | reported (Tables I-IV).        |
+|    |                           |                                | Missing: seeds and repeated    |
+|    |                           |                                | runs. There are internal       |
+|    |                           |                                | slips: "initial learning rate  |
+|    |                           |                                | of 1 × 103" (p.3) vs 1 × 10−3  |
+|    |                           |                                | in Table I; "Fig. 1c" (p.5)    |
+|    |                           |                                | does not exist; Table V        |
+|    |                           |                                | repeats the same               |
+|    |                           |                                | pretrain/adapt time for every  |
+|    |                           |                                | region                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | -                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 45 | qc_status                 | RULED by the first author      | -                              |
+|    |                           | 2026-10-27; opus-blind +       |                                |
+|    |                           | quotes verified                |                                |
++----+---------------------------+--------------------------------+--------------------------------+

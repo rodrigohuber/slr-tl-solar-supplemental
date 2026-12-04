@@ -1,0 +1,106 @@
+353QXJP4 — BASHYAL ET AL. (2025)
+================================
+
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| Field                       | Value                          | Section       | Evidence                       |
++=============================+================================+===============+================================+
+| tl_class_primary            | domain-adapt                   | §1–3.2        | "domain adaptation is a        |
+|                             |                                |               | specific form of TL ..." —     |
+|                             |                                |               | aligns feature spaces via      |
+|                             |                                |               | KL-divergence regularization   |
+|                             |                                |               | of the VAE latent space        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_class_secondary          | generative                     | §3.1–3.2      | "VAE ... has gained more       |
+|                             |                                |               | recent popularity due to its   |
+|                             |                                |               | generative nature" (VAE =      |
+|                             |                                |               | generative secondary tag)      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_setting                  | unsupervised                   | Abstract      | "enables seamless knowledge    |
+|                             |                                |               | transfer from forecasting      |
+|                             |                                |               | models trained with abundant   |
+|                             |                                |               | data to models that need to be |
+|                             |                                |               | trained without labelled data" |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| adaptation_regime           | swept (Opus adjudication;      | §3.3, §4.4    | Primary method is zero-label   |
+|                             | worker proposed zero-shot)     |               | DA, BUT the study sweeps       |
+|                             |                                |               | target budget 0/3/6/9/12 mo    |
+|                             |                                |               | (Table 9) ⇒ coded swept so it  |
+|                             |                                |               | feeds Figure 2; both passes    |
+|                             |                                |               | agree budget_varied=yes        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_days            | 0                              | §3.3          | "the available labelled data   |
+|                             |                                |               | ... are used only for          |
+|                             |                                |               | validation purposes" (zero     |
+|                             |                                |               | labelled adaptation data)      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_fraction        | 0                              | §3.3          | Same                           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_varied               | yes                            | §4.4, Table 9 | "the forecaster module of the  |
+|                             |                                |               | DRFN is trained on target      |
+|                             |                                |               | domains across different       |
+|                             |                                |               | training data intervals,       |
+|                             |                                |               | specifically 3 months, 6       |
+|                             |                                |               | months, and 9 months" (+12 mo) |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_range_tested         | 0 → ~365 days (5 pts:          | §4.4, Table 9 | Table 9 columns 3/6/9/12       |
+|                             | 0/3/6/9/12 mo)                 |               | months + zero-label baseline   |
+|                             |                                |               | (Table 8)                      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| baseline_type               | zero-shot | source-only        | §3.2          | "the 'baseline approach' ...   |
+|                             |                                |               | the DRFN model trained in the  |
+|                             |                                |               | source domain is applied       |
+|                             |                                |               | directly to the respective     |
+|                             |                                |               | target domains without any     |
+|                             |                                |               | additional training or         |
+|                             |                                |               | fine-tuning"                   |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_min_budget          | FSI 17.37% (t1), 20.13% (t2) @ | Table 8       | "PV_target1 ... FSI 17.370%"   |
+|                             | 0 days                         |               |                                |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_saturation          | FSI 33.04% (t1), 33.99% (t2) @ | Table 9       | "12 months: PV_target1 ...     |
+|                             | 12 mo                          |               | 33.038%; PV_target2 ...        |
+|                             |                                |               | 33.992%"                       |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | §4.4          | Monotonic improvement; no      |
+|                             |                                |               | break-even threshold           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| source_selection_method     | none/all-available             | §3.3          | Plants from one utility        |
+|                             |                                |               | company's database; single     |
+|                             |                                |               | source, no selection algorithm |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| similarity_metric           | none                           | §3.3          | No formal similarity metric    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| multi_source / source_count | no / 1                         | §3.3, Table 3 | One source: PV_source          |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| transfer_direction          | cross-site | cross-region      | §3.3          | Targets at 0.6 km and 8 km,    |
+|                             |                                |               | different capacities           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| crossover_analyzed          | no                             | §4.4          | Performance improves with data |
+|                             |                                |               | but no break-even vs a         |
+|                             |                                |               | local-only-from-scratch model  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| validation_scheme           | holdout                        | §3.3          | "the last 6 months of          |
+|                             |                                |               | production data ... used to    |
+|                             |                                |               | evaluate" — single temporal    |
+|                             |                                |               | holdout                        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| statistical_test            | no                             | §4            | None reported                  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| code_available              | yes (link)                     | §3.2          | "We have published the code to |
+|                             |                                |               | create a DRFN architecture on  |
+|                             |                                |               | GitHub" (URL not rendered)     |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| data_available              | no                             | Data avail.   | "The authors do not have       |
+|                             |                                |               | permission to share data."     |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| reporting_completeness      | moderate                       | §3.5, §4      | Architecture/optimizer in      |
+|                             |                                |               | Table 5; 20-run averaging; λ   |
+|                             |                                |               | sensitivity; seeds not stated  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | §3.5, Table 5 | —                              |
+|                             | forecast_target=PV-power,      |               |                                |
+|                             | year=2025,                     |               |                                |
+|                             | backbone_model=hybrid          |               |                                |
+|                             | (LSTM+Transformer+VAE+dense),  |               |                                |
+|                             | horizon=day-ahead              |               |                                |
++-----------------------------+--------------------------------+---------------+--------------------------------+

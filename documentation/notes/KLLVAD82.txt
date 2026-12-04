@@ -1,0 +1,125 @@
+KLLVAD82 — VANDER EECKT ET AL. (2025)
+=====================================
+
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| Field                       | Value                          | Section              | Evidence                       |
++=============================+================================+======================+================================+
+| domain_type                 | pv-power                       | §III.A               | 10 residential PV              |
+|                             |                                |                      | installations, measured        |
+|                             |                                |                      | generation                     |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| forecast_target             | PV-power                       | §II.A                | day-ahead hourly generated     |
+|                             |                                |                      | power                          |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| horizon                     | day-ahead (~24h)               | §II.A/B              | forecast issued 00:00 UTC, 24  |
+|                             |                                |                      | output steps                   |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| backbone_model              | RNN/LSTM/GRU                   | §II.B                | LSTM, eqs (1)-(6), 24 cells in |
+|                             |                                |                      | series                         |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| tl_class_primary            | feature-repr                   | §II.A                | coding decision — whole        |
+|                             |                                |                      | pretrained network reused with |
+|                             |                                |                      | NO target-side parameter       |
+|                             |                                |                      | update; follows corpus         |
+|                             |                                |                      | precedent for pure zero-shot   |
+|                             |                                |                      | (3TYF3936, RCIMDRGM, P7EH93XI  |
+|                             |                                |                      | all feature-repr).             |
+|                             |                                |                      | Distinguished from fine-tuning |
+|                             |                                |                      | (8JTNUIEN SolNet), which does  |
+|                             |                                |                      | update on target data. See     |
+|                             |                                |                      | Flags.                         |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| tl_class_secondary          | none                           | —                    | no second mechanism            |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| tl_setting                  | inductive                      | §II.A                | same task, source-trained      |
+|                             |                                |                      | model applied to target        |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| feature_space               | homogeneous                    | Table I              | identical feature set (T, GHI, |
+|                             |                                |                      | DHI, DNI, q, V, P24h, month    |
+|                             |                                |                      | sin/cos) both domains          |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §II.A                | "we opted for zero-shot        |
+|                             |                                |                      | learning, as opposed to        |
+|                             |                                |                      | few-shot learning ... the      |
+|                             |                                |                      | model is not finetuned on      |
+|                             |                                |                      | limited target data"           |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| target_data_days            | 0                              | §II.A                | no target fine-tuning at any   |
+|                             |                                |                      | point                          |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| target_data_fraction        | 0                              | §II.A                | —                              |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| budget_varied               | no                             | §II.A, §IV.B         | The sweep is source-side       |
+|                             |                                |                      | (1/2/4/8/15 yr), not           |
+|                             |                                |                      | target-side. protocol.txt:211  |
+|                             |                                |                      | defines budget_varied as ">=2  |
+|                             |                                |                      | target-data budgets compared". |
+|                             |                                |                      | Target budget is 0 in every    |
+|                             |                                |                      | run. See Flags.                |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| budget_range_tested         | NA                             | —                    | —                              |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| baseline_type               | zero-shot | source-only        | §II.C                | day-ahead persistence + the    |
+|                             |                                |                      | source-only pretrained models  |
+|                             |                                |                      | themselves                     |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| metric                      | nRMSE                          | §II.C, eq (7)        | RMSE normalized by installed   |
+|                             |                                |                      | capacity, zenith-angle         |
+|                             |                                |                      | filtered (<85°) per Yang et    |
+|                             |                                |                      | al.                            |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| perf_at_min_budget          | nRMSE ~7.5% (best pretrained,  | §IV.B                | derived: "outperforms the      |
+|                             | 8yr source)                    |                      | baseline by about 36%" against |
+|                             |                                |                      | persistence "11.78% on         |
+|                             |                                |                      | average" -> 11.78 x 0.64 ~     |
+|                             |                                |                      | 7.5%. Per-year nRMSE values    |
+|                             |                                |                      | live only in Fig. 3 (no table) |
+|                             |                                |                      | — verify against docling       |
+|                             |                                |                      | render.                        |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| perf_at_saturation          | NR                             | —                    | target budget never varied     |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —                    | no target-budget sufficiency   |
+|                             |                                |                      | claim; the 8-year plateau is a |
+|                             |                                |                      | source threshold               |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| source_selection_method     | expert/manual                  | §III.B               | PVGIS simulation deliberately  |
+|                             |                                |                      | constructed per site; no       |
+|                             |                                |                      | candidate-pool selection       |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| similarity_metric           | none                           | —                    | source is simulated at the     |
+|                             |                                |                      | target location; no similarity |
+|                             |                                |                      | score computed                 |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| multi_source / source_count | no / 1                         | §III.B               | one PVGIS series per site      |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| transfer_direction          | cross-site (provisional)       | §II.A, §III          | Open vocab question — the real |
+|                             |                                |                      | boundary is simulated ->       |
+|                             |                                |                      | measured at the same location, |
+|                             |                                |                      | which no v1.1 vocab value      |
+|                             |                                |                      | names. See Flags.              |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| crossover_analyzed          | no                             | —                    | no TL-vs-local break-even      |
+|                             |                                |                      | (there is no local model)      |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| baselines_compared          | persistence                    | §II.C                | day-ahead persistence only; no |
+|                             |                                |                      | local-only or non-TL ML        |
+|                             |                                |                      | comparator                     |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| validation_scheme           | holdout                        | §III.A               | fixed validation period 1 Jul  |
+|                             |                                |                      | 2020 - 30 Jun 2021             |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| statistical_test            | no                             | —                    | none                           |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| code_available              | no                             | —                    | no repository stated           |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| data_available              | proprietary                    | §III.A               | PVGIS/ERA5/ICON-EU public, but |
+|                             |                                |                      | the 10 residential measurement |
+|                             |                                |                      | series carry no availability   |
+|                             |                                |                      | statement                      |
++-----------------------------+--------------------------------+----------------------+--------------------------------+
+| reporting_completeness      | moderate                       | §II.B, Tables II-III | hyperparameter ranges + Optuna |
+|                             |                                |                      | protocol given; but headline   |
+|                             |                                |                      | nRMSE only in a figure, no     |
+|                             |                                |                      | seeds, no per-site breakdown   |
++-----------------------------+--------------------------------+----------------------+--------------------------------+

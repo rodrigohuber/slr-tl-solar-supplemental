@@ -1,0 +1,231 @@
+KLFJEUP7 - ZHANG ET AL. 2027
+============================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page / note     |
++===========================+================================+=====================================+
+| zotero_key                | U190                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Zhang et al.                   | Juanru Zhang, first author (p.1)    |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2027                           | "Electric Power Systems Research    |
+|                           |                                | 265 (2027) 113970" (p.1). Available |
+|                           |                                | online 28 Aug 2026.                 |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "Photovoltaic generation            |
+|                           |                                | forecasting" (title)                |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | Eq. (16)-(18): "actual PV           |
+|                           |                                | generation output"                  |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | NR                             | Only symbols h and f are given:     |
+|                           |                                | "Observation and forecasting time   |
+|                           |                                | steps" (p.3). Data are at 5-min     |
+|                           |                                | resolution after interpolation, but |
+|                           |                                | the number of steps f is never      |
+|                           |                                | stated.                             |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | ST-Net = localized GCN + dilated    |
+|                           |                                | gated TCN: "The data is then sent   |
+|                           |                                | into the TCN and GCN in turn" (p.3) |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | domain-adapt                   | "The global adversarial network     |
+|                           |                                | consists of a discriminator" (p.4); |
+|                           |                                | contribution = adversarial + local  |
+|                           |                                | contrastive alignment               |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | fine-tuning                    | The target model is initialised     |
+|                           |                                | from the pretrained source model    |
+|                           |                                | and then updated with target data   |
+|                           |                                | (Table 2, steps 8-18: "Obtain the   |
+|                           |                                | pre-trained source model", then E_T |
+|                           |                                | updated)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Labelled target data are used:      |
+|                           |                                | "limited target-domain data are     |
+|                           |                                | used to simulate data scarcity at   |
+|                           |                                | newly-built PV sites to evaluate    |
+|                           |                                | the robustness." (p.5)              |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Same variable (PV power per node)   |
+|                           |                                | in both domains; graphs differ in   |
+|                           |                                | node count (10 vs 16), handled by   |
+|                           |                                | the localized GCN.                  |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Task1: Region1 (10 PV sites,   | "The dataset of Region1 consists of |
+|                           | Hebei, China; 90 d, 15-min,    | data collected from 10 PV sites in  |
+|                           | Mar-Jun 2019). Task2: Region2  | Hebei Province with a period of 90  |
+|                           | (16 PV sites, DKASC,           | days, spanning from March 25, to    |
+|                           | Australia; 30 d, 5-min,        | June 23, 2019. Measurements were    |
+|                           | Feb-Mar 2021)                  | recorded every 15 min, yielding 96  |
+|                           |                                | data samples per day for each PV    |
+|                           |                                | site [31]." (p.5); "The dataset of  |
+|                           |                                | Region2 is obtained from the Desert |
+|                           |                                | Knowledge Australia Solar Centre    |
+|                           |                                | (DKASC) and includes measurements   |
+|                           |                                | from 16 PV sites over a 30-day      |
+|                           |                                | period, from February 3, to March   |
+|                           |                                | 5, 2021, recorded at 5 min          |
+|                           |                                | intervals, yielding 288 samples per |
+|                           |                                | day per site [32]." (p.5)           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Task1: Region2 (DKASC, 16      | "it is assumed that only 10% of the |
+|                           | sites). Task2: Region1 (Hebei, | data is available." (p.6)           |
+|                           | 10 sites), with 10% of the     |                                     |
+|                           | data                           |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | GL-STNet beats direct          | "the proposed M.4 achieves the best |
+|                           | transfer, fine-tuning and      | performance with an MSE of 1.8239   |
+|                           | graph DANN in both directions  | and an MAE of 0.7216, corresponding |
+|                           | with 10% target data; Task2    | to reductions of 16.1% and 10.9%    |
+|                           | MSE 1.8239 / MAE 0.7216        | relative to M.3." (p.7)             |
+|                           | (-16.1% / -10.9% vs graph DA); |                                     |
+|                           | error falls steadily from 10%  |                                     |
+|                           | to 90% target data             |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | swept                          | Table 5 (p.7): "Algorithm           |
+|                           |                                | performance under different data    |
+|                           |                                | volume. 10% training data 30%       |
+|                           |                                | training data 50% training data 70% |
+|                           |                                | training data 90% training data"    |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | NR                             | The headline budget is 10%, but the |
+|                           |                                | denominator (whole target series vs |
+|                           |                                | the 70% training split) is never    |
+|                           |                                | stated. Candidate conversions, not  |
+|                           |                                | coded: Task1 target Region2, 30 d → |
+|                           |                                | 3 d (10% of all) or 2.1 d (10% of   |
+|                           |                                | the 70% train split). Task2 target  |
+|                           |                                | Region1, 90 d → 9 d or 6.3 d.       |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0.1                            | "it is assumed that only 10% of the |
+|                           |                                | data is available." (p.6)           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | fraction                       | as above                            |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | Table 5, five budgets (p.7)         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | 10% -> 90% of target training  | Table 5 (p.7)                       |
+|                           | data (5 points:                |                                     |
+|                           | 10/30/50/70/90%); days NR      |                                     |
+|                           | (denominator unstated)         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot                      | M.1 = source-pretrained model       |
+|                           |                                | applied directly (p.5). The other   |
+|                           |                                | comparators (fine-tuning, graph DA) |
+|                           |                                | use the same 10% budget. There is   |
+|                           |                                | no local-only or full-data arm.     |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | The text discusses MAE and R² for   |
+|                           |                                | the budget sweep: "In Task 1, the   |
+|                           |                                | algorithm reaches MAE of 0.4726     |
+|                           |                                | and" (p.9). Units are not stated    |
+|                           |                                | (probably normalised or kW).        |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MAE 0.4726 (Task1, 10%); MAE   | "MAE 0.4726 0.4024 0.3610 0.3341    |
+|                           | 0.7016 (Task2, 10%)            | 0.2995" and "MAE 0.7016 0.6293      |
+|                           |                                | 0.5135 0.4670 0.4322" (Table 5,     |
+|                           |                                | p.7). RMSE at 10%: 0.9831 / 1.2114. |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | MAE 0.2995 (Task1, 90%); MAE   | Same rows. Task2 RMSE is not        |
+|                           | 0.4322 (Task2, 90%): largest   | monotone: "RMSE 1.2114 1.2960       |
+|                           | tested, no plateau             | 1.2615 1.2347 1.1926" (p.7).        |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | qualitative                    | "Even under highly limited          |
+|                           |                                | target-domain training data,        |
+|                           |                                | satisfactory PV generation          |
+|                           |                                | forecasting accuracy can still be   |
+|                           |                                | achieved." (p.9). No number of      |
+|                           |                                | days.                               |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "it is assumed that only 10%   | —                                   |
+|                           | of the data is available."     |                                     |
+|                           | (p.6); Table 5 "Algorithm      |                                     |
+|                           | performance under different    |                                     |
+|                           | data volume. 10% training data |                                     |
+|                           | ... 90% training data" (p.7);  |                                     |
+|                           | "As the proportion of          |                                     |
+|                           | available target domain        |                                     |
+|                           | training data increases, the   |                                     |
+|                           | error metrics in both tasks    |                                     |
+|                           | decrease consistently" (p.9)   |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | Only two regions, each used as the  |
+|                           |                                | source for the other                |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | No source-target similarity measure |
+|                           |                                | (the Tukey distance threshold       |
+|                           |                                | defines neighbours inside a graph,  |
+|                           |                                | not source choice)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | One source region per task (that    |
+|                           |                                | region holds 10 or 16 sites)        |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | One source region (graph of 10 or   |
+|                           |                                | 16 sites)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-region                   | China ↔ Australia; the paper        |
+|                           |                                | mentions "substantial differences   |
+|                           |                                | in climatic and geographical        |
+|                           |                                | characteristics between domains"    |
+|                           |                                | (p.5) but does not analyse climate. |
+|                           |                                | Resolution is harmonised before     |
+|                           |                                | transfer: "the linear interpolation |
+|                           |                                | method is employed to revise the    |
+|                           |                                | time intervals of region1 to 5      |
+|                           |                                | min." (p.7)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | other                          | M.1 direct transfer, M.2            |
+|                           |                                | fine-tuning, M.3 graph DANN [27].   |
+|                           |                                | All are TL methods; there is no     |
+|                           |                                | persistence, climatology,           |
+|                           |                                | local-only or non-TL ML.            |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | 7:1:2 split (p.5). Whether the      |
+|                           |                                | split is chronological is not       |
+|                           |                                | stated.                             |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE | MAE | R² | other        | "the metrics include mean absolute  |
+|                           |                                | error (MAE), mean squared error     |
+|                           |                                | (MSE), and the coefficient of       |
+|                           |                                | determination" (p.6) plus RMSE.     |
+|                           |                                | other = MSE.                        |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement anywhere          |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | on-request                     | "Data will be made available on     |
+|                           |                                | request." (p.11). Both underlying   |
+|                           |                                | datasets are cited public sources   |
+|                           |                                | ([31] PVOD-type dataset; [32]       |
+|                           |                                | DKASC).                             |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | Seed (42) and a hyperparameter      |
+|                           |                                | table are given. Missing: horizon   |
+|                           |                                | and look-back length, the final     |
+|                           |                                | alpha/beta, the budget denominator, |
+|                           |                                | chronological vs random split, and  |
+|                           |                                | error units. Inconsistencies:       |
+|                           |                                | Task1's target is Region2 per p.6,  |
+|                           |                                | but the text says "when Region1     |
+|                           |                                | serves as the target domain" for    |
+|                           |                                | Fig. 4(a); Fig. 5 lists S1-S16 (and |
+|                           |                                | S19) for the 10-site Region1; Table |
+|                           |                                | 5's 10% Task1 row (MSE 1.1729, MAE  |
+|                           |                                | 0.4726) ≠ Table 4 M.4 (1.1716,      |
+|                           |                                | 0.4632); RMSE ≠ sqrt(MSE)           |
+|                           |                                | throughout; "the experimental       |
+|                           |                                | results in Table 1" (p.9) means     |
+|                           |                                | Table 5.                            |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

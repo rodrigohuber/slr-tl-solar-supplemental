@@ -1,0 +1,315 @@
+R01 — THONGLEK ET AL. 2023
+==========================
+
++---------------------------+----------------------------------------------------------------------+
+| Field                     | Value                                                                |
++===========================+======================================================================+
+| zotero_key                | R01                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| ref                       | Thonglek et al.                                                      |
++---------------------------+----------------------------------------------------------------------+
+| year                      | 2023                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| domain_type               | pv-power                                                             |
++---------------------------+----------------------------------------------------------------------+
+| forecast_target           | PV-power                                                             |
++---------------------------+----------------------------------------------------------------------+
+| horizon                   | day-ahead (~24h)                                                     |
++---------------------------+----------------------------------------------------------------------+
+| backbone_model            | RNN/LSTM/GRU                                                         |
++---------------------------+----------------------------------------------------------------------+
+| tl_class_primary          | fine-tuning                                                          |
++---------------------------+----------------------------------------------------------------------+
+| tl_class_secondary        | none                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| tl_setting                | inductive                                                            |
++---------------------------+----------------------------------------------------------------------+
+| feature_space             | homogeneous                                                          |
++---------------------------+----------------------------------------------------------------------+
+| source_domain             | 54 other NTT Facilities PV plants in Japan (55 plants minus the      |
+|                           | target, leave-one-plant-out), hourly generation + JMA MSM weather    |
+|                           | forecasts, Jan 2018-Jun 2020, pooled into one pre-trained LSTM       |
++---------------------------+----------------------------------------------------------------------+
+| target_domain             | Held-out PV plant treated as newly constructed (each of the 55 NTT   |
+|                           | Facilities plants in turn), same period and features                 |
++---------------------------+----------------------------------------------------------------------+
+| headline_result           | Leave-one-plant-out pre-trained LSTM (no target data) cut average    |
+|                           | RMSE of a target-only LSTM baseline by 73.19%; fine-tuning on 12     |
+|                           | months (360 d) of target data cut RMSE a further 8.12%; NRMSE fell   |
+|                           | with fine-tuning-set size and stayed below the pre-trained model at  |
+|                           | all sizes when lr <= 1e-5                                            |
++---------------------------+----------------------------------------------------------------------+
+| adaptation_regime         | swept                                                                |
++---------------------------+----------------------------------------------------------------------+
+| target_data_days          | 360                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| target_data_fraction      | NR                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| target_data_unit_raw      | months                                                               |
++---------------------------+----------------------------------------------------------------------+
+| budget_varied             | yes                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| budget_range_tested       | 0 (zero-shot) -> 360 days (monthly fine-tuning sizes up to 12        |
+|                           | months; intermediate sizes and number of points shown only in Figs   |
+|                           | 9-10, not in text)                                                   |
++---------------------------+----------------------------------------------------------------------+
+| baseline_type             | zero-shot / local-only                                               |
++---------------------------+----------------------------------------------------------------------+
+| metric                    | nRMSE / RMSE                                                         |
++---------------------------+----------------------------------------------------------------------+
+| perf_at_min_budget        | NR                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| perf_at_saturation        | NR (absolute values figure-only; text: RMSE -8.12% vs zero-shot      |
+|                           | pre-trained model at 360 d, pre-trained -73.19% vs local-only)       |
++---------------------------+----------------------------------------------------------------------+
+| enough_threshold_reported | qualitative                                                          |
++---------------------------+----------------------------------------------------------------------+
+| budget_evidence_quote     | "The fine-tuning dataset of the target was split into 12 months      |
+|                           | where each month is considered 30 days." / "The result indicates     |
+|                           | that the model accuracy increased with the fine-tuning dataset size. |
+|                           | When the learning rate is less than or equal to 10-5, the NRMSE      |
+|                           | after fine-tuning was consistently lower than the pre-trained model  |
+|                           | for all dataset sizes." (Sect. 5.3, p.552) / "We used 12 months of   |
+|                           | training data for fine-tuning" ... "Fine-tuning the pre-trained      |
+|                           | models further reduced the RMSE by 8.12%." (Sect. 5.4, p.553)        |
++---------------------------+----------------------------------------------------------------------+
+| source_selection_method   | none/all-available                                                   |
++---------------------------+----------------------------------------------------------------------+
+| similarity_metric         | none                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| multi_source              | yes                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| source_count              | 54                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| transfer_direction        | cross-site                                                           |
++---------------------------+----------------------------------------------------------------------+
+| crossover_analyzed        | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| baselines_compared        | local-only                                                           |
++---------------------------+----------------------------------------------------------------------+
+| validation_scheme         | k-fold CV                                                            |
++---------------------------+----------------------------------------------------------------------+
+| metrics                   | RMSE / nRMSE                                                         |
++---------------------------+----------------------------------------------------------------------+
+| statistical_test          | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| code_available            | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| data_available            | proprietary                                                          |
++---------------------------+----------------------------------------------------------------------+
+| reporting_completeness    | high                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| extracted_by              | opus-blind-2026-10-13                                                |
++---------------------------+----------------------------------------------------------------------+
+| extraction_date           | 2026-10-13                                                           |
++---------------------------+----------------------------------------------------------------------+
+| qc_status                 | RATIFIED by the first author 2026-10-13                              |
++---------------------------+----------------------------------------------------------------------+
+
++---------------------------+--------------------------------+-------------------------------------+
+| field                     | value                          | verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | R01                            | assigned                            |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Thonglek et al.                | author block, p.547                 |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2023                           | "VOL.E106–B, NO.7 JULY 2023" p.547  |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "Solar power generation | kWh"      |
+|                           |                                | (Table 1, p.549)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead                      | "Our model predicts the next 24     |
+|                           |                                | hours of solar power generation     |
+|                           |                                | using (1) the last 48 hours of      |
+|                           |                                | solar power generation, and (2) the |
+|                           |                                | weather forecasts for the last 24   |
+|                           |                                | hours and next 24 hours." (Sect.    |
+|                           |                                | 4.1, p.550)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | RNN/LSTM/GRU                   | "The model consists of an LSTM      |
+|                           |                                | layer and a fully connected (FCN)   |
+|                           |                                | layer." (Sect. 4.2, p.551)          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | "there are three options in         |
+|                           |                                | choosing which layers to freeze:    |
+|                           |                                | (1) freezing only the LSTM layer,   |
+|                           |                                | (2) freezing only the FCN layer,    |
+|                           |                                | and (3) not freezing any layer."    |
+|                           |                                | (Sect. 4.3, p.551); "we chose to    |
+|                           |                                | retrain both the LSTM and FCN       |
+|                           |                                | layers" (Sect. 5.3, p.552)          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | no GAN/VAE, no alignment loss, no   |
+|                           |                                | reweighting                         |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | labelled target data used to        |
+|                           |                                | fine-tune: "fine-tuned using the    |
+|                           |                                | limited data from newly constructed |
+|                           |                                | power plants" (Sect. 1, p.547)      |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | same 13 features at every plant     |
+|                           |                                | (Table 1, p.549)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | 54 other NTT Facilities PV     | "use data from a total of 55        |
+|                           | plants in Japan                | plants" (Sect. 3, p.549); "trained  |
+|                           | (leave-one-plant-out), hourly  | on the training datasets of all     |
+|                           | generation + JMA MSM           | power plants except for the target  |
+|                           | forecasts, Jan 2018–Jun 2020,  | power plant" (Sect. 5.2, p.551)     |
+|                           | pooled                         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | each held-out plant in turn,   | "except for a target power plant    |
+|                           | treated as newly constructed   | which is assumed as a newly         |
+|                           |                                | deployed power plant" (Sect. 4,     |
+|                           |                                | p.550)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | pre-trained (zero-shot)        | "The pre-trained models of our      |
+|                           | −73.19% RMSE vs target-only    | proposed method significantly       |
+|                           | baseline; fine-tuning on 12    | reduced the average RMSE of the     |
+|                           | months a further −8.12%        | baseline method by 73.19%. …        |
+|                           |                                | Fine-tuning the pre-trained models  |
+|                           |                                | further reduced the RMSE by 8.12%." |
+|                           |                                | (Sect. 5.4, p.553)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | swept                          | "In addition, we quantify the       |
+|                           |                                | impact of the size of the           |
+|                           |                                | fine-tuning dataset on the          |
+|                           |                                | fine-tuned model accuracy." (Sect.  |
+|                           |                                | 5.3, p.552); Fig. 9 caption "NRMSE  |
+|                           |                                | of fine-tuned models (varying       |
+|                           |                                | fine-tuning dataset size)", Fig. 10 |
+|                           |                                | "(varying learning rate and         |
+|                           |                                | finetuning dataset size)" (p.552).  |
+|                           |                                | A 0-data regime is also evaluated   |
+|                           |                                | (Sect. 5.2)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 360 (budget used in the        | "The fine-tuning dataset of the     |
+|                           | headline comparison)           | target was split into 12 months     |
+|                           |                                | where each month is considered 30   |
+|                           |                                | days." (Sect. 5.3, p.552); "We used |
+|                           |                                | 12 months of training data for      |
+|                           |                                | fine-tuning" (Sect. 5.4, p.553). 12 |
+|                           |                                | × 30 = 360 d                        |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | The target train split is "19,968"  |
+|                           |                                | samples per plant (Sect. 5.1,       |
+|                           |                                | p.551) = 832 d at 24 records/day,   |
+|                           |                                | but the text does not say whether   |
+|                           |                                | the 12 months are drawn from it, so |
+|                           |                                | no fraction is stated or safely     |
+|                           |                                | derivable (see judgement calls)     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | months                         | "split into 12 months where each    |
+|                           |                                | month is considered 30 days"        |
+|                           |                                | (p.552)                             |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | "The result indicates that the      |
+|                           |                                | model accuracy increased with the   |
+|                           |                                | fine-tuning dataset size." (Sect.   |
+|                           |                                | 5.3, p.552)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NR → 360 d (monthly sizes of   | "split into 12 months where each    |
+|                           | 30 d up to 12 months; the      | month is considered 30 days"        |
+|                           | minimum size and number of     | (p.552); "consistently lower than   |
+|                           | points appear only in Figs     | the pre-trained model for all       |
+|                           | 9–10; 0-d zero-shot model as   | dataset sizes" (p.552). No size     |
+|                           | reference)                     | other than 12 months is named in    |
+|                           |                                | the text                            |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot; local-only          | "the NRMSE after fine-tuning was    |
+|                           |                                | consistently lower than the         |
+|                           |                                | pre-trained model for all dataset   |
+|                           |                                | sizes" (p.552); "a baseline method, |
+|                           |                                | where the prediction model is       |
+|                           |                                | trained only on the dataset of the  |
+|                           |                                | target power plant" (Sect. 5.4,     |
+|                           |                                | p.553)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | nRMSE (normalisation not       | "NRMSE was used to compare          |
+|                           | stated) for the budget sweep;  | different training configurations   |
+|                           | RMSE for the method comparison | for the same method." / "RMSE was   |
+|                           |                                | used to compare different methods." |
+|                           |                                | (Sect. 5.1, p.551)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | NR                             | sweep values exist only in Figs     |
+|                           |                                | 9–10; no number in the text         |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR (absolute values only in    | "Fine-tuning the pre-trained models |
+|                           | figures). The text gives, at   | further reduced the RMSE by 8.12%." |
+|                           | 360 d: RMSE −8.12% vs the      | (p.553). No plateau is              |
+|                           | zero-shot pre-trained model,   | characterised: "model accuracy      |
+|                           | which itself is −73.19% vs     | increased with the fine-tuning      |
+|                           | local-only                     | dataset size" (p.552)               |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | qualitative                    | "Since solar power generation shows |
+|                           |                                | large seasonal variations as        |
+|                           |                                | described in Sect. 3, the           |
+|                           |                                | fine-tuning dataset should cover    |
+|                           |                                | all seasons throughout a year to    |
+|                           |                                | capture the seasonal variations. We |
+|                           |                                | thus focus on the performance when  |
+|                           |                                | using 12 months of data for         |
+|                           |                                | fine-tuning." (Sect. 5.3, p.552)    |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | see CSV                        | Sect. 5.3 p.552 + Sect. 5.4 p.553   |
+|                           |                                | quotes above                        |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | "every power plant except the       |
+|                           |                                | training dataset of target power    |
+|                           |                                | plant" (p.551)                      |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | Geography is discussed only post    |
+|                           |                                | hoc: "The pre-trained model         |
+|                           |                                | provided high accuracy for power    |
+|                           |                                | plants where many other power       |
+|                           |                                | plants are located nearby." (Sect.  |
+|                           |                                | 5.4, p.554). It did not guide       |
+|                           |                                | transfer                            |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | pooled 54 plants                    |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 54                             | 55 plants (p.549) minus the target  |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | same region, same period, different |
+|                           |                                | plant                               |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | local-only baseline is run at 12    |
+|                           |                                | months only (p.553); the budget     |
+|                           |                                | sweep compares fine-tuned vs        |
+|                           |                                | pre-trained, not vs local-only      |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only                     | "trained only on the dataset of the |
+|                           |                                | target power plant" (p.553). No     |
+|                           |                                | persistence, no climatology         |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | k-fold CV                      | "We used stratified 5-fold          |
+|                           |                                | cross-validation" (Sect. 5.1,       |
+|                           |                                | p.551); "the dataset is split into  |
+|                           |                                | equal-sized chunks, and each chunk  |
+|                           |                                | is subject to k-fold                |
+|                           |                                | cross-validation" (Sect. 4.1,       |
+|                           |                                | p.550)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE; nRMSE                    | Sect. 5.1, p.551                    |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | "significantly" is used (p.553)     |
+|                           |                                | with no test named                  |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no link or statement                |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | proprietary                    | "historical solar power generation  |
+|                           |                                | at power plants maintained by NTT   |
+|                           |                                | Facilities" (Sect. 3, p.549); JMA   |
+|                           |                                | forecasts are public, the           |
+|                           |                                | generation data are not released    |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | see judgement calls                 |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-13          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-13                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RATIFIED by the first author   | —                                   |
+|                           | 2026-10-13                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+

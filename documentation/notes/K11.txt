@@ -1,0 +1,92 @@
+K11 - GU ET AL. 2025
+====================
+
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Field                       | Value                          | Section     | Evidence (verbatim quote; "—"  |
+|                             |                                |             | for obvious fields)            |
++=============================+================================+=============+================================+
+| tl_class_primary            | feature-repr                   | IV-D        | "the model parameters were     |
+|                             |                                |             | fixed based on the data from   |
+|                             |                                |             | the PV1 site" (nothing         |
+|                             |                                |             | retrained; closest vocabulary  |
+|                             |                                |             | value to a frozen model,       |
+|                             |                                |             | judgment call)                 |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_class_secondary          | none                           | IV          | — (no second mechanism         |
+|                             |                                |             | described)                     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_setting                  | NR                             | IV-A / IV-D | Not stated whether target      |
+|                             |                                |             | labels or unlabeled target     |
+|                             |                                |             | data are used at all           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | IV-E        | "especially when no retraining |
+|                             |                                |             | is required in new scenarios"  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_days            | 0                              | IV-D        | "the model parameters were     |
+|                             |                                |             | fixed based on the data from   |
+|                             |                                |             | the PV1 site"                  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_fraction        | 0                              | IV-D        | same quote as above            |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_varied               | no                             | IV          | — (one transfer condition      |
+|                             |                                |             | only)                          |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_range_tested         | NA                             | IV          | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| baseline_type               | zero-shot                      | IV-D        | Table III compares all models  |
+|                             |                                |             | in the same transfer setting;  |
+|                             |                                |             | no local-only model at PV2 is  |
+|                             |                                |             | reported. "when performing     |
+|                             |                                |             | transfer prediction for the    |
+|                             |                                |             | PV2 site, the model parameters |
+|                             |                                |             | were fixed based on the data   |
+|                             |                                |             | from the PV1 site"             |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_min_budget          | NR                             | IV-D        | Table III (absolute RMSE/MAE)  |
+|                             |                                |             | is an image and not in the     |
+|                             |                                |             | text; only relative reductions |
+|                             |                                |             | are in the text                |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_saturation          | NR                             | IV-D        | not characterized              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | IV          | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| source_selection_method     | expert/manual                  | IV-A        | "considering the geographic    |
+|                             |                                |             | proximity of the two sites,    |
+|                             |                                |             | transfers the PV1 model to PV2 |
+|                             |                                |             | for prediction"                |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| similarity_metric           | geographic-distance            | IV-A        | same quote; justification      |
+|                             |                                |             | only, no distance or           |
+|                             |                                |             | similarity computed (judgment  |
+|                             |                                |             | call)                          |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| multi_source / source_count | no / 1                         | IV-A        | "first trains the model on the |
+|                             |                                |             | PV1 dataset"                   |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| transfer_direction          | cross-site                     | IV-A        | "transfers the PV1 model to    |
+|                             |                                |             | PV2 for prediction"            |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| crossover_analyzed          | no                             | IV          | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| validation_scheme           | holdout                        | IV-B        | "the datasets were divided     |
+|                             |                                |             | into training, validation, and |
+|                             |                                |             | test sets in an 8:1:1 ratio"   |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| statistical_test            | no                             | IV          | — (none reported)              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| code_available              | no                             | —           | No code statement anywhere in  |
+|                             |                                |             | the text                       |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| data_available              | no                             | IV-A        | No availability statement;     |
+|                             |                                |             | datasets described as two      |
+|                             |                                |             | sites in Hunan Province        |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| reporting_completeness      | moderate                       | IV          | Parameter settings are in      |
+|                             |                                |             | Table I (image); no seeds;     |
+|                             |                                |             | result tables II-III are       |
+|                             |                                |             | images; split ratio stated     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Obvious (section only)      | domain_type, forecast_target,  | IV          | —                              |
+|                             | year, backbone_model, horizon  |             |                                |
++-----------------------------+--------------------------------+-------------+--------------------------------+

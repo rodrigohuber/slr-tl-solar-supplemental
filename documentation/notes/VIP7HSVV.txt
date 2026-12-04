@@ -1,0 +1,153 @@
+VIP7HSVV — CHEN ET AL. (2026)
+=============================
+
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| Field                       | Value                          | Section       | Evidence                       |
++=============================+================================+===============+================================+
+| domain_type                 | pv-power                       | §3            | 310 kWp PV on a zero-carbon    |
+|                             |                                |               | residential building, Tibet    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| forecast_target             | PV-power                       | Abstract      | "PV power generation           |
+|                             |                                |               | forecasting"                   |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| horizon                     | NR                             | —             | ✅ QC correction by Opus        |
+|                             |                                |               | (worker coded hourly (~1h)).   |
+|                             |                                |               | The paper states no forecast   |
+|                             |                                |               | horizon anywhere. Searched     |
+|                             |                                |               | next moment, future moment,    |
+|                             |                                |               | forecasting horizon,           |
+|                             |                                |               | prediction horizon, step       |
+|                             |                                |               | ahead, t+1 — the only t + 1    |
+|                             |                                |               | matches are EM-algorithm       |
+|                             |                                |               | iteration indices ("Update     |
+|                             |                                |               | θi(t+1) using maximum          |
+|                             |                                |               | likelihood estimation"). The   |
+|                             |                                |               | 15-min sampling interval is    |
+|                             |                                |               | not a horizon.                 |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| backbone_model              | hybrid                         | §2            | RF feature selection +         |
+|                             |                                |               | LLM-derived structural prior + |
+|                             |                                |               | Dynamic Bayesian Network       |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_class_primary            | feature-repr                   | §2.1.1        | knowledge reused from a frozen |
+|                             |                                |               | pretrained model to initialize |
+|                             |                                |               | the DBN whitelist/blacklist    |
+|                             |                                |               | prior; base weights not        |
+|                             |                                |               | updated by target data         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_class_secondary          | fine-tuning                    | Abstract      | Abstract claims PVELLM is      |
+|                             |                                |               | built "by fine-tuning with an  |
+|                             |                                |               | expert knowledge corpus" — but |
+|                             |                                |               | §2.1.1 describes a RAG         |
+|                             |                                |               | pipeline. Both signals         |
+|                             |                                |               | recorded. See Flags.           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| tl_setting                  | inductive                      | §2.1.1        | source knowledge → labelled    |
+|                             |                                |               | target task                    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| adaptation_regime           | swept                          | §4.3          | the study varies the target    |
+|                             |                                |               | budget across regimes by       |
+|                             |                                |               | design                         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_days            | 30 / 90 / 180 / 300            | §4.3, Table 7 | ✅ QC correction by Opus        |
+|                             |                                |               | (worker coded NR). Values are  |
+|                             |                                |               | explicit; corpus convention    |
+|                             |                                |               | for budget_varied=yes records  |
+|                             |                                |               | the swept values (cf.          |
+|                             |                                |               | Schreiber 7 / 14 / 30 / 60 /   |
+|                             |                                |               | 90, Tang 1 | 2 | 5 | 10). NR   |
+|                             |                                |               | would have dropped feeder      |
+|                             |                                |               | #35's x-axis.                  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_fraction        | NR                             | —             | total available history is 12  |
+|                             |                                |               | months, but the paper never    |
+|                             |                                |               | frames the budgets as          |
+|                             |                                |               | fractions                      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| target_data_unit_raw        | months                         | §4.3          | "1 month, 3 months, 6 months,  |
+|                             |                                |               | and 10 months"                 |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_varied               | yes                            | §4.3          | ≥2 target-data budgets         |
+|                             |                                |               | compared — 4 points. The first |
+|                             |                                |               | author's ruling: with the LLM  |
+|                             |                                |               | knowledge as a fixed source,   |
+|                             |                                |               | this IS a target-budget sweep. |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| budget_range_tested         | 30 → 300 days (4 points:       | §4.3, Table 7 | ✅ QC-verified against Table 7  |
+|                             | 1/3/6/10 months)               |               |                                |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| baseline_type               | local-only                     | §4.3          | LSTM and Transformer trained   |
+|                             |                                |               | from scratch on the same       |
+|                             |                                |               | budgets                        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| metric                      | MAPE                           | §4.3, Table 7 | ✅ QC correction by Opus        |
+|                             |                                |               | (worker coded RMSE). Aligns    |
+|                             |                                |               | with the ratification ledger   |
+|                             |                                |               | and the paper's own            |
+|                             |                                |               | optimization criterion. RMSE   |
+|                             |                                |               | and R² are reported at all 4   |
+|                             |                                |               | budgets and preserved below.   |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_min_budget          | 1.983 (MAPE, 1 month)          | Table 7       | ✅ QC-verified. Full row: MAPE  |
+|                             |                                |               | 1.983 / RMSE 2.98 / R² 0.958 / |
+|                             |                                |               | 12.05 s. LSTM 4.6031,          |
+|                             |                                |               | Transformer 5.14 at the same   |
+|                             |                                |               | budget — matches               |
+|                             |                                |               | ratifications.csv exactly.     |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| perf_at_saturation          | 0.984 (MAPE, 10 months —       | Table 7       | ✅ QC-verified. R² is still     |
+|                             | largest tested, NOT plateaued) |               | climbing across the sweep      |
+|                             |                                |               | (0.958 → 0.9937), so this is   |
+|                             |                                |               | "largest budget tested", not   |
+|                             |                                |               | saturation.                    |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| enough_threshold_reported   | qualitative                    | §4.3, §5(2)   | claims small-sample advantage  |
+|                             |                                |               | ("R2 improves by 2.19% to      |
+|                             |                                |               | 5.2%" at 1 month) but states   |
+|                             |                                |               | no numeric sufficiency         |
+|                             |                                |               | threshold                      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| source_selection_method     | none/all-available             | §2.1.1        | the single pretrained LLM +    |
+|                             |                                |               | its corpus; no candidate-pool  |
+|                             |                                |               | selection                      |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| similarity_metric           | none                           | —             | no source↔target similarity    |
+|                             |                                |               | computed                       |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| multi_source / source_count | no / 1                         | §2.1.1        | one LLM knowledge base         |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| transfer_direction          | cross-region, cross-climate    | §2.1.1        | source knowledge spans         |
+|                             |                                |               | "multiple climate zones and    |
+|                             |                                |               | building types"; target is one |
+|                             |                                |               | Tibetan building. Design       |
+|                             |                                |               | intent, not empirically tested |
+|                             |                                |               | — see Flags.                   |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| crossover_analyzed          | no                             | —             | no TL-vs-local break-even as a |
+|                             |                                |               | function of budget             |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| baselines_compared          | local-only, non-TL ML,         | §4.3, §4.4.2  | LSTM, Transformer, RF-DBN,     |
+|                             | full-data                      |               | PVELLM-DBN, RF-LLM-DBN         |
+|                             |                                |               | (DeepSeek / ChatGPT-4o)        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| validation_scheme           | holdout                        | §4.3          | "a hold-out method ...         |
+|                             |                                |               | randomly selecting samples at  |
+|                             |                                |               | an 8:2 ratio"                  |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| statistical_test            | yes (named — Bootstrap n=1000, | §4.3          | ✅ QC-verified: "It uses        |
+|                             | 95% CI)                        |               | Bootstrap sampling ( n = 1000  |
+|                             |                                |               | ) to estimate the 95%          |
+|                             |                                |               | confidence intervals" + 5      |
+|                             |                                |               | repeated random seeds          |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| code_available              | no                             | —             | no repository stated           |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| data_available              | on-request                     | §3            | operational building data,     |
+|                             |                                |               | available on reasonable        |
+|                             |                                |               | request                        |
++-----------------------------+--------------------------------+---------------+--------------------------------+
+| reporting_completeness      | moderate                       | §4.3          | budgets, seeds, CIs and full   |
+|                             |                                |               | metric tables given — but two  |
+|                             |                                |               | internal contradictions        |
+|                             |                                |               | (below) and no horizon         |
++-----------------------------+--------------------------------+---------------+--------------------------------+

@@ -1,0 +1,209 @@
+96DQS97R - LEE ET AL. 2026
+==========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U174                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Lee et al.                     | "MINWOO LEE" (p.45191)              |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "date of publication 19 March 2026" |
+|                           |                                | (p.45191)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | irradiance                     | "SOL (solar radiation; Jan. 2021–   |
+|                           |                                | Dec. 2023) [27]" (p.45200); ref     |
+|                           |                                | [27] "KMA weather data service.     |
+|                           |                                | ASOS Solar Radiation." (p.45211)    |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | other                          | "solar radiation" is not specified  |
+|                           |                                | as GHI. See judgement call 1.       |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "with a prediction horizon of H =   |
+|                           |                                | 24" (p.45200); "utilizing target    |
+|                           |                                | data observed at hourly intervals   |
+|                           |                                | over 24 hours" (p.45199)            |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | MLP                            | N-BEATS generic/interpretable       |
+|                           |                                | blocks are fully connected stacks,  |
+|                           |                                | with a 3-layer MLP head: "the       |
+|                           |                                | generic Block consists of a fully   |
+|                           |                                | connected network with four         |
+|                           |                                | layers." (p.45194); "The MLP layer  |
+|                           |                                | consists of three layers" (p.45198) |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | "The pre-trained models, excluding  |
+|                           |                                | their output layers, are utilized   |
+|                           |                                | for transfer learning as outlined   |
+|                           |                                | in Alg. 2. The pre-trained layers   |
+|                           |                                | are configured for fine-tuning"     |
+|                           |                                | (p.45197)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | The Boltzmann-weighted ensemble is  |
+|                           |                                | an inference aggregator, not a TL   |
+|                           |                                | mechanism.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Labelled target data is used for    |
+|                           |                                | fine-tuning: "Training is conducted |
+|                           |                                | on the target dataset" (p.45197)    |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Univariate windows in both domains: |
+|                           |                                | "No explicit scaling (e.g.,         |
+|                           |                                | normalization or standardization)   |
+|                           |                                | was applied to either the source or |
+|                           |                                | target datasets." (p.45200)         |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | M4 competition dataset:        | "Experimental observations suggest  |
+|                           | 100,000 multi-domain series    | that an appropriate amount of       |
+|                           | (annual to hourly), subsampled | source data, approximately k = 20   |
+|                           | to k = 20 × target size,       | times the size of the target data,  |
+|                           | bootstrap per series           | is required to achieve better       |
+|                           |                                | predictive performance" (p.45197)   |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | KMA ASOS hourly solar          | "TEM, SOL, ELE, and COIN were       |
+|                           | radiation (SOL), Jan 2021-Dec  | collected from official/public      |
+|                           | 2023, 26184 hourly points      | sources" (p.45200)                  |
+|                           | [image table, Table 2];        |                                     |
+|                           | station unstated. The six      |                                     |
+|                           | other targets are non-solar.   |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Generic M4-pretrained N-BEATS  | [image table, Table 3, p.45202, All |
+|                           | + MLP fine-tuning beats the    | Ens columns]; text: "both trNIMLP   |
+|                           | target-only Vanilla MLP on SOL | and trNGMLP models outperformed the |
+|                           | by far (RMSE 0.466 vs 1.067).  | Vanilla models in terms of RMSE"    |
+|                           | Against scratch N-BEATS the    | (p.45201)                           |
+|                           | gain is marginal or negative   |                                     |
+|                           | (trNGMLP 0.466 vs NG 0.474;    |                                     |
+|                           | trNIMLP 0.503 vs NI 0.477).    |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | full (large target             | 50% of a 3-year hourly series:      |
+|                           | fine-tune/retrain)             | "with portions of 0.5, 0.2, and     |
+|                           |                                | 0.3, respectively." (p.45200)       |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 546                            | 0.5 × 26184 hourly points / 24 =    |
+|                           |                                | 545.5 days of training data (a      |
+|                           |                                | further 0.2 ≈ 218 days is used for  |
+|                           |                                | validation/early stopping and       |
+|                           |                                | Boltzmann weights). Counts from     |
+|                           |                                | [image table, Table 2, p.45200].    |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0.5                            | same quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | fraction                       | same quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | For the solar target no. A sweep    |
+|                           |                                | exists only for temperature (TEM):  |
+|                           |                                | "Table 6 presents the performance   |
+|                           |                                | of the trNIMLP and" [page break,    |
+|                           |                                | tables] "NI models on the TEM       |
+|                           |                                | dataset under varying proportions   |
+|                           |                                | of training data." (p.45201-45202). |
+|                           |                                | See judgement call 3.               |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | "The first, second, and third are   |
+|                           |                                | scratch models (trained only on     |
+|                           |                                | target data)." (p.45201)            |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | RMSE                           | "we employ both the Root Mean       |
+|                           |                                | Squared Error (RMSE) and the Mean   |
+|                           |                                | Absolute Error (MAE)." (p.45200)    |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | RMSE 0.466 (trNGMLP, All Ens;  | [image table, Table 3, p.45202]     |
+|                           | units NR); trNIMLP 0.503;      |                                     |
+|                           | scratch NI 0.477, NG 0.474,    |                                     |
+|                           | Vanilla 1.067                  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | Single budget on SOL.               |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | For SOL nothing. For TEM only the   |
+|                           |                                | qualitative "insensitive to data    |
+|                           |                                | scarcity" (p.45202).                |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "In the transfer learning      | verified                            |
+|                           | stage, the target dataset was  |                                     |
+|                           | split into training,           |                                     |
+|                           | validation, and test sets,     |                                     |
+|                           | with portions of 0.5, 0.2, and |                                     |
+|                           | 0.3, respectively." (p.45200)  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | Criteria-based choice of M4: "we    |
+|                           |                                | selected the M4 dataset as Ds,      |
+|                           |                                | combining multiple domains,         |
+|                           |                                | including time series with varied   |
+|                           |                                | periodic properties." (p.45199)     |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | "it was evident that model fitting  |
+|                           |                                | was effective even without          |
+|                           |                                | considering the similarity between  |
+|                           |                                | source and target datasets."        |
+|                           |                                | (p.45201)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | M4 pools many domains: "The M4      |
+|                           |                                | encompasses time series from        |
+|                           |                                | various domains, including          |
+|                           |                                | industry, services, tourism"        |
+|                           |                                | (p.45200). See judgement call 5.    |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | NR                             | 100,000 series in many domains; the |
+|                           |                                | number of domains used is not       |
+|                           |                                | stated.                             |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-variable                 | Non-solar economic/demographic      |
+|                           |                                | series to solar radiation. See      |
+|                           |                                | judgement call 6.                   |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | non-TL ML         | NI, NG, Vanilla trained only on     |
+|                           |                                | target (p.45201); LSTM and PatchTST |
+|                           |                                | baselines in Appendix C: "LSTM      |
+|                           |                                | architectures are implemented as    |
+|                           |                                | baselines." (p.45208)               |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | 0.5/0.2/0.3 split; validation is    |
+|                           |                                | "the last 1/3 portion of the        |
+|                           |                                | sequence" (p.45198). The ordering   |
+|                           |                                | of the test set is not stated       |
+|                           |                                | explicitly.                         |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE | MAE | nRMSE | other     | RMSE/MAE (p.45200); peak-normalised |
+|                           |                                | "NRMSE = RMSE/ max(y)×100"          |
+|                           |                                | (p.45208); spectral RMSE (p.45204)  |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (named)                    | t-test, for ensemble comparisons    |
+|                           |                                | only: "Table 10 summarizes the      |
+|                           |                                | results of pairwise comparisons     |
+|                           |                                | using t-tests" (p.45205)            |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code link or statement in the    |
+|                           |                                | paper.                              |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | "TEM, SOL, ELE, and COIN were       |
+|                           |                                | collected from official/public      |
+|                           |                                | sources" (p.45200); KMA URL in ref  |
+|                           |                                | [27]                                |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | Split fractions, learning rate,     |
+|                           |                                | epochs and patience are reported    |
+|                           |                                | ("The number of epochs was set to   |
+|                           |                                | 2000, with a patience value of 10   |
+|                           |                                | for early stopping. The initial     |
+|                           |                                | learning rate was set to 0.001",    |
+|                           |                                | p.45200). Seeds, the SOL station    |
+|                           |                                | and units are not reported, and no  |
+|                           |                                | code is released. The SOL NRMSE is  |
+|                           |                                | inconsistent: text "the highest was |
+|                           |                                | observed in SOL at 12.6%" (p.45208) |
+|                           |                                | vs Table 15 SOL 0.133 [image table, |
+|                           |                                | p.45209].                           |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

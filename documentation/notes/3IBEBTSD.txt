@@ -1,0 +1,95 @@
+3IBEBTSD — DA COSTA ALVES BASÍLIO ET AL. (2025)
+===============================================
+
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| Field                       | Value                          | Section                       | Evidence                       |
++=============================+================================+===============================+================================+
+| tl_class_primary            | instance                       | Geospatial model              | Source samples selected by     |
+|                             |                                |                               | proximity; model trained from  |
+|                             |                                |                               | scratch on neighbor data,      |
+|                             |                                |                               | tested on target; no           |
+|                             |                                |                               | pretrained weights transferred |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| tl_class_secondary          | none                           | —                             | None                           |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| tl_setting                  | inductive                      | Geospatial model              | Target labels used only in     |
+|                             |                                |                               | validation/test, withheld from |
+|                             |                                |                               | training                       |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | Geospatial model              | "all training is conducted     |
+|                             |                                |                               | using data from neighboring    |
+|                             |                                |                               | stations, and validation is    |
+|                             |                                |                               | performed using data from the  |
+|                             |                                |                               | Target Station"                |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| target_data_days            | 0                              | Geospatial model              | "we removed the Target Station |
+|                             |                                |                               | data from the training base"   |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| target_data_fraction        | 0                              | Geospatial model              | Derived from zero-shot design  |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| budget_varied               | no                             | Scenarios 3 & 5               | Only source-station COUNT      |
+|                             |                                |                               | varies (2 vs 4); target data   |
+|                             |                                |                               | is always 0 → not a            |
+|                             |                                |                               | target-budget sweep            |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| budget_range_tested         | NA                             | —                             | budget_varied=no               |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| baseline_type               | local-only                     | Scenarios                     | "Scenario 1: The Target        |
+|                             |                                |                               | Station database was used      |
+|                             |                                |                               | alone for training and testing |
+|                             |                                |                               | ... main object of comparison" |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| perf_at_min_budget          | R²=0.5851 (4-neighbor; 0.5633  | Discussion                    | "R² mean was 0.5851 with a     |
+|                             | for 2-neighbor)                |                               | standard deviation of 0.1681"  |
+|                             |                                |                               | (scenario 5)                   |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| perf_at_saturation          | NR                             | —                             | No saturation analysis (only   |
+|                             |                                |                               | two source-count scenarios)    |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —                             | No sufficiency threshold       |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| source_selection_method     | similarity-metric              | Conclusion                    | "the current selection relies  |
+|                             |                                |                               | solely on Euclidean distance"  |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| similarity_metric           | geographic-distance            | Methods                       | "we calculated the 10 closest  |
+|                             |                                |                               | stations for each of the 66    |
+|                             |                                |                               | cities"                        |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| multi_source / source_count | yes / 2-4                      | Scenarios                     | Scenarios 3 and 5 use 2 and 4  |
+|                             |                                |                               | neighboring stations           |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| transfer_direction          | cross-site | cross-region      | Geospatial model              | Source stations in different   |
+|                             |                                |                               | cities/states from the target  |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| crossover_analyzed          | no                             | Discussion                    | ANOVA equivalence shown, but   |
+|                             |                                |                               | no break-even curve vs         |
+|                             |                                |                               | target-data size (target data  |
+|                             |                                |                               | always 0)                      |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| validation_scheme           | temporal/blocked CV            | Hybrid computational approach | "in the folds ... future       |
+|                             |                                |                               | values are not used for        |
+|                             |                                |                               | training. This process is      |
+|                             |                                |                               | known as Time Series Split     |
+|                             |                                |                               | Cross-Validation."             |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| statistical_test            | yes (named)                    | Discussion                    | "analysis of variance (ANOVA)  |
+|                             |                                |                               | produced a p-value of 0.206"   |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| code_available              | on-request                     | Data avail.                   | "Code, data and materials can  |
+|                             |                                |                               | be obtained upon request from  |
+|                             |                                |                               | samuel@cefetmg.br"             |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| data_available              | on-request                     | Data avail.                   | Same                           |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| reporting_completeness      | moderate                       | Throughout                    | Hyperparam ranges (Tables      |
+|                             |                                |                               | 4–5), 30 runs reported; full   |
+|                             |                                |                               | per-city results in            |
+|                             |                                |                               | supplementary only             |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+
+| Obvious (section only)      | domain_type=irradiance,        | Methods                       | —                              |
+|                             | forecast_target=GHI,           |                               |                                |
+|                             | year=2025, backbone_model=MLP  |                               |                                |
+|                             | (ELM = single-hidden-layer     |                               |                                |
+|                             | feedforward),                  |                               |                                |
+|                             | horizon=day-ahead              |                               |                                |
++-----------------------------+--------------------------------+-------------------------------+--------------------------------+

@@ -1,0 +1,142 @@
+zotero_key,bibtex_key,citation_label,ref_in_extraction,ref_is_ambiguous,year,doi,title
+C2C4P3WI,abubakr2022,Abubakr et al. (2022),Abubakr et al. 2022,,2022,10.1140/epjp/s13360-022-02666-y,Unleashing deep neural network full potential for solar radiation forecasting in a new geographic location with historical data scarcity: a transfer learning approach
+XDQ8E5HY,aduama2025,Aduama et al. (2025),Aduama et al. 2025,,2025,10.1109/etfg61999.2025.11402404,Cross-Regional Adaptation of Deep Learning Architectures for PV Power Forecasting under Climatic Uncertainty
+ZVQKVP65,almaghrabi2025,Almaghrabi et al. (2025),Almaghrabi et al. 2025,,2025,10.1007/s00521-025-11645-0,Generative adversarial networks and transfer learning for renewable energy forecasting: a multi-source knowledge fusion approach
+GLXKKTRJ,almonacidolleros2022,Almonacid-Olleros et al. (2022),Almonacid-Olleros et al. 2022,,2022,10.3390/su14053092,Evaluation of Transfer Learning and Fine-Tuning to Nowcast Energy Generation of Photovoltaic Systems in Different Climates
+NYF7JVFI,bak2025,Bak et al. (2025),Bak et al. 2025,,2025,10.1109/ACCESS.2025.3591040,Transfer Learning for Photovoltaic Power Forecasting Across Regions Using Large-Scale Datasets
+353QXJP4,bashyal2025,Bashyal et al. (2025),Bashyal et al. 2025,,2025,10.1016/j.apenergy.2025.126606,Unsupervised domain adaptation framework for photovoltaic power forecasting using variational auto-encoders
+Z3FVQGQL,bellagarda2023,Bellagarda et al. (2023),Bellagarda et al. 2023,,2023,10.1016/j.asoc.2023.110988,Effectiveness of neural networks and transfer learning to forecast photovoltaic power production
+8AQ7J7RB,boussif2023,Boussif et al. (2023),Boussif et al. 2023,,2023,10.52202/075280-0109,Improving day-ahead Solar Irradiance Time Series Forecasting by Leveraging Spatio-Temporal Context
+DHLC4655,bukhari2024,Bukhari et al. (2024),Bukhari et al. 2024,,2024,10.1016/j.ref.2023.100520,Federated transfer learning with orchard-optimized Conv-SGRU: A novel approach to secure and accurate photovoltaic power forecasting
+K35,chen2025,Chen et al. (2025),Chen et al. 2025,,2025,10.1016/j.array.2025.100576,Robust photovoltaic power output forecasting and ramping capacity estimation for smart energy systems
+VIP7HSVV,chen2026,Chen et al. (2026),Chen et al. 2026,,2026,10.1088/2631-8695/ae370b,Research on PV power generation forecasting in zero-carbon residential buildings under multi-weather conditions based on a PV system large language model
+3IBEBTSD,dacostaalvesbasilio2025,da Costa Alves Basílio et al. (2025),da Costa Alves Basilio et al. 2025,,2025,10.1038/s41598-025-24095-4,"Transfer learning for solar irradiation prediction in Minas Gerais, Brazil"
+7FHN2NLX,deng2026,Deng et al. (2026),Deng et al. 2026,,2026,10.1109/acpee69242.2026.11525383,Photovoltaic Power Forecasting Based on Pretrained TimeGPT and Few-Shot Adaptation
+8JTNUIEN,depoortere2025,Depoortere et al. (2025),Depoortere et al. 2025,,2025,10.1016/j.ijforecast.2024.12.003,SolNet: Open-source deep learning models for photovoltaic power forecasting across the globe
+K7C9X85F,despotovic2024,Despotović et al. (2024),Despotović et al. 2024,,2024,10.1016/j.apenergy.2024.123215,Solar irradiance time series forecasting using auto-regressive and extreme learning methods: Influence of transfer learning and clustering
+FNESQVG9,dong2025,Dong et al. (2025),Dong et al. 2025,,2025,10.1016/j.segan.2025.102044,ZSIF: A zero-shot solar irradiance forecasting model based on satellite images and numerical series
+FH625I8E,dube2026,Dube et al. (2026),Dube et al. 2026,,2026,10.1016/j.egyr.2026.109594,A survey and benchmark for household electricity forecasting: From statistical to foundation models
+KJERN6SU,eren2025,Eren et al. (2025),Eren et al. 2025,,2025,10.1109/icrera66237.2025.11283736,Solar Irradiance Estimation Framework Using Transfer Learning and Explainable Artificial Intelligence
+7QX9BI36,fan2026,Fan et al. (2026),Fan et al. 2026,,2026,10.1016/j.aei.2026.104455,IDS-Net: A novel framework for few-shot photovoltaic power prediction with interpretable dynamic selection and feature information fusion
+TS35GIUC,gao2024,Gao et al. (2024a),Gao et al. 2024,yes,2024,10.1016/j.energy.2024.131863,Solutions to the insufficiency of label data in renewable energy forecasting: A comparative and integrative analysis of domain adaptation and fine-tuning
+CTCMY2BY,gao2024b,Gao et al. (2024b),Gao et al. 2024,yes,2024,10.1016/j.apenergy.2024.122685,Adversarial discriminative domain adaptation for solar radiation prediction: A cross-regional study for zero-label transfer learning in Japan
+LZKS543B,gao2026,Gao et al. (2026),Gao et al. 2026,,2026,10.1016/j.aei.2026.104765,Reprogramming language models for energy: Few-shot solar forecasting across urban Japan
+5I6YHIRM,garg2024,Garg and Krishnamurthi (2024),Garg and Krishnamurthi 2024,,2024,10.1007/s11042-023-17635-5,Transfer learning: a cross domain LSTM way towards sustainable power predictive analytics
+MVSM9C8S,ge2026,Ge and Ji (2026),Ge & Ji 2026,,2026,10.3390/en19061410,CausalTransPV: Causal Invariant Representation Learning for Cross-Site Photovoltaic Power Forecasting via Selective Domain Alignment
+ITKEITDY,geng2022,Geng et al. (2022),Geng et al. 2022,,2022,10.1109/CIEEC54735.2022.9846048,Small-Sample Interval Prediction Model based on Transfer Learning for Solar Power Prediction
+KH8F8AEJ,genovese2022,Genovese et al. (2022),Genovese et al. 2022,,2022,10.1109/I2MTC48687.2022.9806492,Photovoltaic Energy Prediction for New-Generation Cells with Limited Data: A Transfer Learning Approach
+LRKL5FAE,gentner2025,Gentner et al. (2025),Gentner et al. 2025,,2025,10.1016/j.procs.2025.09.285,"Sky is the Limit: Exploring Solar Photovoltaic Nowcasting with Sky Images, Transfer Learning, and Data Augmentation"
+5H6V6ZJS,gorantla2023,Gorantla and Roy (2023),Gorantla and Roy 2023,,2023,10.23919/MVA57639.2023.10216081,Generalizable Solar Irradiation Prediction using Large Transformer Models with Sky Imagery
+HAG3NM4M,goswami2022,Goswami et al. (2022),Goswami et al. 2022,,2022,10.1007/s00521-022-07328-9,A novel transfer learning-based short-term solar forecasting approach for India
+K11,gu2025,Gu et al. (2025),Gu et al. 2025,,2025,10.1109/tste.2025.3549225,Photovoltaic Power Prediction Considering Multifactorial Dynamic Effects: A Dynamic Locally Featured Embedding-Based Broad Learning System
+NLWLCTF7,gu2026,Gu et al. (2026),Gu et al. 2026,,2026,10.1109/tce.2026.3725054,VT-DeepSeek: A Visual-Guided and Parameter-Efficient Pretrained Transformer for IoT-Enabled Multimodal Photovoltaic Forecasting in Consumer Energy Systems
+MRLA3ZBL,guarino2026,Guarino et al. (2026),Guarino et al. 2026,,2026,10.1016/j.enconman.2026.122078,"Photovoltaic power forecasting and anomaly detection: a comparative study of statistical, deep learning, and zero-shot foundation models on seven years of real plant data"
+7Q9KG9KK,guariso2020,Guariso et al. (2020),Guariso et al. 2020,,2020,10.3390/en13153987,Multi-step solar irradiance forecasting and domain adaptation of deep neural networks
+L57HAE4X,hameed2023,Hameed and Lamichhane (2023),Hameed and Lamichhane 2023,,2023,10.1109/NAPS58826.2023.10318736,Transductive-Transfer Learning Based Deep Neural Networks for Day-Ahead PV Power Forecasting in Smart Grid Application: A Comparative Analysis
+Z9DB9XGS,han2023,Han et al. (2023),Han 2023,,2023,10.3390/su151712885,Mixed Multi-Pattern Regression for DNI Prediction in Arid Desert Areas
+BI9N8LZR,he2023,He et al. (2023),He et al. 2023,,2023,10.1007/978-981-99-8979-9_2,A Transfer Learning Enhanced Decomposition-Based Hybrid Framework for Forecasting Multiple Time-Series
+5CQWTRBC,he2026,He et al. (2026),He et al. 2026,,2026,10.1016/j.epsr.2025.112461,Photovoltaic power forecasting based on large language models: A prompt-learning and two-stage fine-tuning approach
+YLTZL6KJ,hu2025,Hu et al. (2025),Hu et al. 2025,,2025,10.1109/aeeca65693.2025.00040,Research on Cross-regional Power Prediction and Model Generalization of Photovoltaic Power Stations Based on Transfer Learning
+7A5DVGKS,hu2026,Hu et al. (2026),Hu et al. 2026,,2026,10.1109/ddcls71227.2026.11610192,MIF-PV: A Multi-source Heterogeneous Information Fusion Framework for Robust Short-Term Photovoltaic Power Forecasting
+33T445UF,ilias2023,Ilias et al. (2023),Ilias et al. 2023,,2023,10.1016/j.asoc.2023.110979,Unsupervised domain adaptation methods for photovoltaic power forecasting[Formula presented]
+LLD5ZUFB,jaini2024,Jaini et al. (2024),Jaini et al. 2024,,2024,10.1109/IICAIET62352.2024.10729888,CNN-LSTM Neural Network-Based Short-Term PV Power Generation Forecaster
+8ZT7MAY5,jakoplic2024,Jakoplić et al. (2024),Jakoplić et al. 2024,,2024,10.1109/ACCESS.2024.3429644,Location-Specific Optimization of Photovoltaic Forecasting Models Using Fine-Tuning Techniques
+MDI5MWP2,jing2026,Jing et al. (2026),Jing et al. 2026,,2026,10.1016/j.egyai.2026.100887,Improving day-ahead probabilistic solar irradiance forecasting via shape-prior flow matching for numerical weather prediction downscaling
+Q47BXXQG,kappler2025,Kappler et al. (2025),Kappler et al. 2025,,2025,10.1109/PowerTech59965.2025.11180693,Incremental Learning for Fast Shading Adaption in Solar Power Forecasting
+X79I92VL,kappler2026,Kappler et al. (2026),Kappler et al. 2026,,2026,10.1109/icecet65726.2026.11632573,Hybrid Physics-Informed and Data-Driven Zero-Shot Forecasting for Shaded Photovoltaic Systems
+22Q9L3GK,khan2023,Khan et al. (2023),Khan et al. 2023,,2023,10.1016/j.ecmx.2023.100486,Resource efficient PV power forecasting: Transductive transfer learning based hybrid deep learning model for smart grid in Industry 5.0
+WD5G8DVF,kim2025,Kim et al. (2025),Kim et al. 2025,,2025,10.1109/ACCESS.2024.3514098,Integrated Spatiotemporal Hybrid Solar PV Generation Forecast Between Countries on Different Continents Using Transfer Learning Method
+N07,korkmaz2021,Korkmaz et al. (2021),Korkmaz et al. 2021,,2021,10.1080/15435075.2021.1875474,A Novel Short-Term Photovoltaic Power Forecasting Approach based on Deep Convolutional Neural Network
+MWNG2DWG,kou2026,Kou et al. (2026),Kou et al. 2026,,2026,10.1016/j.asoc.2026.115007,A robust framework for long-term photovoltaic power prediction through dual-mode modeling with transfer learning
+TJYP4VHI,lee2025,Lee and Jeong (2025),Lee and Jeong 2025,,2025,10.3390/en18040765,TSMixer- and Transfer Learning-Based Highly Reliable Prediction with Short-Term Time Series Data in Small-Scale Solar Power Generation Systems
+96DQS97R,lee2026,Lee et al. (2026),Lee et al. 2026,,2026,10.1109/access.2026.3675559,Transfer Learning Based on N-BEATS in Forecasting Univariate Time Series
+ZSRFXA4D,li2025,Li et al. (2025),Li et al. 2025,,2025,10.1109/JSEN.2024.3516093,A Cross-Domain Short-Term Power Prediction Method Based on Multiple Environmental Sensors in Photovoltaic Systems and Domain Generalization Theory
+ZD4PUADD,li2026,Li et al. (2026),Li et al. 2026,,2026,10.3390/app16041945,Research on Hourly Solar Radiation Prediction Methodology Based on DSWTC-Transformer
+UTT3YD2F,liao2024,Liao et al. (2024),Liao et al. 2024,,2024,10.1016/j.enconman.2024.119114,Enhanced photovoltaic power generation forecasting for newly-built plants via Physics-Infused transfer learning with domain adversarial neural networks
+3TYF3936,liao2025,Liao et al. (2025),Liao et al. 2025,,2025,10.1109/PowerTech59965.2025.11180347,Short-Term Solar Power Forecasting with Large Language Model
+E3CQTPYG,lin2026,Lin et al. (2026),Lin et al. 2026,,2026,10.1109/tste.2026.3731585,Multimodal Vision-Language Model Incorporating Sky Images for Intra-Hour Photovoltaic Power Forecasting
+UK4DL6WZ,liu2025b,Liu et al. (2025a),Liu et al. 2025,,2025,10.1016/j.asoc.2025.113495,Adversarial multi-source domain generalization approach for power prediction in unknown photovoltaic systems
+8ABGAQ7J,liu2026,Liu et al. (2026a),Liu et al. 2026,yes,2026,10.1016/j.ijepes.2026.111642,Ultra-short-term photovoltaic power prediction based on reprogrammed large language models
+FXAP4NFL,liu2026b,Liu et al. (2026b),Liu et al. 2026,yes,2026,10.1016/j.apenergy.2026.128585,Physics-aware visual prompting for ultra-short-term photovoltaic forecasting: A multimodal fusion method based on satellite imagery
+XFHCAHWE,long2023,Long et al. (2023),Long 2023,,2023,10.1109/TIA.2023.3284776,Small-Sample Solar Power Interval Prediction Based on Instance-Based Transfer Learning
+HYJ882H8,luo2022,Luo et al. (2022),Luo et al. 2022,,2022,10.1016/j.renene.2021.12.104,Combining transfer learning and constrained long short-term memory for power generation forecasting of newly-constructed photovoltaic plants
+N20,lv2025,Lv et al. (2025),Lv et al. 2025,,2025,10.3390/electronics14224519,Ultra-Short-Term Power Prediction for Distributed Photovoltaics Based on Time-Series LLMs
+46ZNC77E,ma2024,Ma et al. (2024a),Ma et al. 2024,yes,2024,10.1109/ICCCN61486.2024.10637563,"Enabling Reliable Environmental Sensing with LoRa, Energy Harvesting, and Domain Adaptation"
+VYIR2CE8,ma2024b,Ma et al. (2024b),Ma 2024,,2024,10.1016/j.gloei.2024.11.010,Short-term photovoltaic power forecasting based on a new hybrid deep learning model incorporating transfer learning strategy
+I6YYTA7P,ma2024c,Ma et al. (2024c),Ma et al. 2024,yes,2024,10.1145/3637528.3671509,FusionSF: Fuse Heterogeneous Modalities in a Vector Quantized Framework for Robust Solar Power Forecasting
+P7EH93XI,manandhar2023,Manandhar et al. (2023),Manandhar et al. 2023,,2023,10.1016/j.egyr.2022.11.087,Short-term solar radiation forecast using total sky imager via transfer learning
+KFMCN8IP,marques2026,Marques et al. (2026),Marques et al. 2026,,2026,10.1109/access.2026.3690955,Cross-Plant Transfer Assessment of Photovoltaic Performance Using Data-Driven Models and a Normalized Technical Factor
+RVH7WGJG,min2025,Min and Noh (2025),Min and Noh 2025,,2025,10.1016/j.apenergy.2025.125848,SolarNexus: A deep learning framework for adaptive photovoltaic power generation forecasting and scalable management
+NB6VF68B,miraftabzadeh2023,Miraftabzadeh et al. (2023),Miraftabzadeh et al. 2023,,2023,10.3390/forecast5010012,A Day-Ahead Photovoltaic Power Prediction via Transfer Learning and Deep Neural Networks
+C04,nie2024,Nie et al. (2024),Nie et al. 2024,,2024,10.1016/j.apenergy.2024.123467,Sky image-based solar forecasting using deep learning with heterogeneous multi-location data: Dataset fusion versus transfer learning
+GNVWUCC8,niu2022,Niu et al. (2022),Niu et al. 2022,,2022,10.1016/j.apenergy.2022.119964,A hybrid deep learning framework integrating feature selection and transfer learning for multi-step global horizontal irradiation forecasting
+6WARRUJE,nivarthi2023,Nivarthi et al. (2023),Nivarthi et al. 2023,,2023,10.3390/make5030062,Multi-Task Representation Learning for Renewable-Power Forecasting: A Comparative Analysis of Unified Autoencoder Variants and Task-Embedding Dimensions
+IH37XSWV,nourani2025,Nourani et al. (2025),Nourani et al. 2025,,2025,10.1016/j.engappai.2024.109874,Uncertainty quantification in sequential hybrid deep transfer learning for solar irradiation predictions
+C19,paletta2024,Paletta et al. (2024),Paletta et al. 2024,,2024,10.1016/j.enconman.2024.118398,Improving cross-site generalisability of vision-based solar forecasting models with physics-informed transfer learning
+233YKBL8,park2023,Park et al. (2023),Park et al. 2023,,2023,10.1155/2023/9936542,Zero-Shot Photovoltaic Power Forecasting Scheme Based on a Deep Learning Model and Correlation Coefficient
+RQXPFZJG,peng2025,Peng et al. (2025),Peng et al. 2025,,2025,10.1109/ACPEE64358.2025.11041476,Distributed Photovoltaic Lightweight Power Prediction Method Based on Transfer Learning and Meta-Learning
+K14,peng2026,Peng et al. (2026),Peng et al. 2026,,2026,10.1016/j.apenergy.2025.127284,A physics-informed machine learning method for short-term solar radiation forecast with satellite-derived cloud optical depth
+L95VBFS9,qu2025,Qu et al. (2025),Qu et al. 2025,,2025,10.1109/TII.2025.3578119,A Transferable Framework of PV Power Forecasting for Cross-Regional Distributed PV Systems Using Domain Adversarial Temporal Network
+RQJ7EJKE,ren2023,Ren et al. (2023),Ren et al. 2023,,2023,10.3390/en16176211,Feature Transfer and Rapid Adaptation for Few-Shot Solar Power Forecasting
+CD9IQTJS,roy2023,Roy et al. (2023),Roy et al. 2023,,2023,10.1109/ICECCME57830.2023.10253426,Intra-hour Solar Irradiance Forecast in Multiple Locations using Deep Transfer Learning
+V01,ruan2023,Ruan et al. (2023),Ruan et al. 2023,,2023,10.1016/j.rser.2023.113528,Accurately forecasting solar radiation distribution at both spatial and temporal dimensions simultaneously with fully-convolutional deep neural network model
+4HDDJ9DY,ruan2026,Ruan et al. (2026),Ruan et al. 2026,,2026,10.1016/j.solener.2026.114996,SkyEvo: Generative probabilistic solar forecasting with sky image evolution
+K68,salman2026,Salman et al. (2026),Salman et al. 2026,,2026,10.1007/s00521-026-12498-x,"A systematic evaluation of classical, transformer-based, and foundation models for photovoltaic power time-series forecasting"
+C01,sarmas2022,Sarmas et al. (2022),Sarmas et al. 2022,,2022,10.1038/s41598-022-18516-x,Transfer learning strategies for solar power forecasting under data scarcity
+8LJ5G5AI,schreiber2021b,Schreiber et al. (2021),Schreiber et al. 2021,,2021,10.1007/978-3-030-86514-6_8,Task Embedding Temporal Convolution Networks for Transfer Learning Problems in Renewable Power Time Series Forecast
+SWRJ9RYF,schreiber2023,Schreiber and Sick (2023),Schreiber and Sick 2023,,2023,10.1016/j.egyai.2023.100249,"Model selection, adaptation, and combination for transfer learning in wind and photovoltaic power forecasts"
+PT8AGIGI,sebastianelli2024,Sebastianelli et al. (2024),Sebastianelli et al. 2024,,2024,10.1016/j.rse.2024.114431,Machine learning forecast of surface solar irradiance from meteo satellite data
+RCIMDRGM,shan2026,Shan et al. (2026),Shan et al. 2026,,2026,10.1016/j.apenergy.2026.127532,SolarFM: Spatio-temporal solar irradiance forecasting based on time series foundation model
+KTCV73B2,shanker2025,Shanker et al. (2025),Shanker et al. 2025,,2025,10.1109/SETCOM64758.2025.10932352,Transfer Learning for Solar Energy Forecasting: A Comparative Study of BGRU and T-BGRU Models
+ZZK8UWVN,shanker2026,Shanker and Kulkarni (2026),Shanker & Kulkarni 2026,,2026,10.1016/j.nxener.2026.100601,Residual-enhanced hybrid deep learning framework for day-ahead PV power forecasting with cross-site generalization
+MIA5AD4B,sheng2022,Sheng et al. (2022),Sheng et al. 2022,,2022,10.1016/j.eswa.2022.116992,Generalization of solar power yield modeling using knowledge transfer
+JCR87DTR,shtayat2026,Shtayat and Al-Batah (2026),Shtayat & Al-Batah 2026,,2026,10.1109/aisei68628.2026.11572816,Cross-Vendor Photovoltaic (PV) Forecasting with Extra Trees and Conformal Uncertainty
+CBUZT39I,sievers2024,Sievers et al. (2024),Sievers et al. 2024,,2024,10.1145/3632775.3661945,Advancing Accuracy in Energy Forecasting using Mixture-of-Experts and Federated Learning
+GDVXFU5X,song2024,Song et al. (2024),Song et al. 2024,,2024,10.1109/IJCNN60899.2024.10650238,Clustering-based Multitasking Deep Neural Network for Solar Photovoltaics Power Generation Prediction
+5HCLP49P,song2026,Song et al. (2026),Song et al. 2026,,2026,10.1109/TSTE.2026.3655809,Explanation-Enhanced Federated Fine-Tuning of Large Language Models for Photovoltaic Power Forecasting
+7562LWND,suemitsu2026,Suemitsu et al. (2026),Suemitsu et al. 2026,,2026,10.1002/aesr.202500355,From Empirical Analysis to Mixture-of-Experts Modeling: Zero-Shot Cross-Frequency Forecasting in Real-Time Photovoltaic Management
+96UV2JHU,sun2025,Sun et al. (2025),Sun et al. 2025,,2025,10.1109/CEEPE64987.2025.11034149,StairLLM-Net: A Large Language Model based Approach for Photovoltaic Power Forecasting
+EUV6YMQ4,sun2026,Sun et al. (2026),Sun et al. 2026,,2026,10.1109/icpsasia70813.2026.11692268,Ultra-Short-Term Photovoltaic Power Forecasting Based on the Moirai Time Series Foundation Model
+P2W7DNXE,tajjour2025,Tajjour et al. (2025),Tajjour et al. 2025,,2025,10.1007/s10489-024-06090-w,Daily power generation forecasting for a grid-connected solar power plant using transfer learning technique
+HW4MEMBP,tang2022,Tang et al. (2022),Tang et al. 2022,,2022,10.1016/j.rser.2022.112473,Photovoltaic power forecasting: A hybrid deep learning model incorporating transfer learning strategy
+6PKXRLZP,tang2023,Tang et al. (2023),Tang et al. 2023,,2023,10.1109/PandaFPE57779.2023.10141226,Transfer Learning Based Photovoltaic Power Forecasting with XGBoost
+XYFEF8KK,tang2024,Tang et al. (2024),Tang 2024,,2024,10.1016/j.engappai.2023.107691,Photovoltaic power forecasting: A dual-attention gated recurrent unit framework incorporating weather clustering and transfer learning strategy
+R01,thonglek2023,Thonglek et al. (2023),Thonglek et al.,,2023,10.1587/transcom.2022EBT0003,Toward Predictive Modeling of Solar Power Generation for Multiple Power Plants
+NCV9EIBN,tortora2026,Tortora et al. (2026),Tortora et al. 2026,,2026,10.3389/frai.2026.1891798,MATNet: multi-level fusion transformer-based model for day-ahead PV generation forecasting
+3RDU6M6M,ullah2026,Ullah et al. (2026),Ullah et al. 2026,,2026,10.1016/j.segan.2026.102548,Dual-level domain-adaptive spatiotemporal learning for ultra-short-term distributed PV power forecasting in distribution grids
+KLLVAD82,vandereeckt2025,Vander Eeckt et al. (2025),Vander Eeckt et al. 2025,,2025,10.1109/ISGTEurope64741.2025.11305350,On data and parameters of pre-trained neural networks for solar power forecasting
+BHXURNJL,wang2024,Wang et al. (2024a),Wang et al. 2024,yes,2024,10.1109/ICPECA60615.2024.10471050,Photovoltaic Power Prediction Considering VMD-CNN-LSTM and Migration Learning Frameworks for Poor Data Areas
+TDCX8AE9,wang2024b,Wang et al. (2024b),Wang et al. 2024,yes,2024,10.1016/j.apenergy.2024.123890,Ultra-short-term distributed PV power forecasting for virtual power plant considering data-scarce scenarios
+PXRBNDM2,wang2025,Wang et al. (2025a),Wang et al. 2025,yes,2025,10.1016/j.jfranklin.2025.108125,Fast online transfer learning for photovoltaic power prediction
+WTTCWXYU,wang2025c,Wang et al. (2025b),Wang et al. 2025,yes,2025,10.1109/TSTE.2024.3478760,An Integrated Sparse Gated Graph Density Network Based on Transfer Learning for Multi-Site Probabilistic Forecasting of Renewable Energy
+SA4EKEZL,wang2025d,Wang (2025),Wang 2025,,2025,10.1109/CEEPE64987.2025.11034221,Multi-Source Domain Transfer Network for Short-Term Photovoltaic Power Forecasting
+RBXZ4Y6P,wang2025e,Wang et al. (2025c),Wang et al. 2025,yes,2025,10.3390/app15031636,A Wind and Solar Power Prediction Method Based on Temporal Convolutional Network–Attention–Long Short-Term Memory Transfer Learning and Sensitive Meteorological Features
+K05,wang2026,Wang et al. (2026),Wang et al. 2026,,2026,10.1109/icspcc70129.2026.11754493,SitePrompt-PV: Metadata-Aware Cross-Site Few-Shot Forecasting for Cold-Start Photovoltaic Power
+CFKX993J,wu2026,Wu et al. (2026),Wu et al. 2026,,2026,10.3390/en19153539,Multi-Model Stacking Ensemble with Multi-Perspective Interpretability Analysis for Solar Power Forecasting
+SZ6XMSV7,xiao2027,Xiao et al. (2027),Xiao et al. 2027,,2027,10.1016/j.apenergy.2026.128863,Semantic-aware robust PV forecasting based on a localized enhanced LLM framework
+4NYLZR3N,xie2025,Xie et al. (2025a),Xie et al. 2025,yes,2025,10.1016/j.ijepes.2025.111084,Optimizing regional PV power forecasting using satellite cloud images and transfer learning strategy
+IF82HXEU,xie2025b,Xie et al. (2025b),Xie et al. 2025,yes,2025,10.1016/j.apenergy.2025.125505,An efficient approach for regional photovoltaic power forecasting optimization based on texture features from satellite images and transfer learning
+ZUDJAFSB,xu2025,Xu et al. (2025),Xu et al. 2025,,2025,10.1016/j.renene.2025.122824,Swin transformer-based transferable PV forecasting for new PV sites with insufficient PV generation data
+C06,yan2025b,Yan et al. (2025),Yan et al. 2025,,2025,10.1109/ACFPE67232.2025.11451046,Deep Transfer Learning Based on Feature Distance Measurement for Prediction of Photovoltaic Power Generation
+R03,yang2023,Yang and Wang (2023),Yang & Wang,,2023,10.1088/1742-6596/2467/1/012015,Prediction of photovoltaic power generation based on LSTM and transfer learning digital twin
+4QH6FJSD,yang2024,Yang et al. (2024),Yang et al. 2024,,2024,10.1109/ICPSAsia61913.2024.10761409,Distributed Photovoltaic Power Forecasting Method Based on AP Clustering and Transfer Learning
+L5IZKC5W,yang2025,Yang et al. (2025),Yang et al. 2025,,2025,10.1109/ICSGCE67490.2025.11380616,UniEnergy: A Unified Spatio-Temporal Forecasting Framework for Renewable Generation and Urban Power Demand
+W7VTVQD7,yang2026,Yang et al. (2026),Yang et al. 2026,,2026,10.1109/TIA.2026.3661960,A lightweight transfer modeling method for PV power forecasting in large-scale transformer areas based on spatiotemporal feature decoupling
+2HQJ9MVL,yao2026,Yao et al. (2026a),Yao et al. 2026,yes,2026,10.1016/j.ijin.2026.05.002,DRCNet: Decoupled residual correction network for multivariate time series forecasting
+K61,yao2026b,Yao et al. (2026b),Yao et al. 2026,yes,2026,10.1016/j.egyr.2026.109479,STARGPT: A spatiotemporal transformer foundation model for geostationary satellite-based solar radiation nowcasting
+M9MB63JZ,ye2023,Ye et al. (2023),Ye et al. 2023,,2023,10.1016/j.procs.2023.09.056,Photovoltaic Power Prediction Model Using Pre-train and Fine-tune Paradigm Based on LightGBM and XGBoost
+KHY3SY3W,zhang2022,Zhang and Yan (2022),Zhang and Yan 2022,,2022,10.1109/DASC/PiCom/CBDCom/Cy55231.2022.9927765,WT-BiLSTM Based Transfer Learning Method for Solar Irradiance Prediction
+JHGQSKP2,zhang2023,Zhang et al. (2023),Zhang et al. 2023,,2023,10.1109/EI259745.2023.10513117,Short-Term Photovoltaic Prediction Based on Transfer Learning and LSTM
+J2R6GEV5,zhang2024,Zhang et al. (2024a),Zhang et al. 2024,,2024,10.1049/rpg2.12829,Short-term prediction of behind-the-meter PV power based on attention-LSTM and transfer learning
+W5I5EN66,zhang2024b,Zhang et al. (2024b),Zhang 2024,,2024,10.1109/IAECST64597.2024.11117827,Transfer Learning Based Power Generation Prediction and Intelligent Diagnosis for Photovoltaic Power Plant
+YJ5B7S8E,zhang2025,Zhang et al. (2025a),Zhang et al. 2025,yes,2025,10.1109/TSTE.2025.3564975,An Ultra-Short-Term Distributed Photovoltaic Power Forecasting Method Based on GPT
+7S5KXTDP,zhang2025b,Zhang et al. (2025b),Zhang et al. 2025,yes,2025,10.1016/j.apenergy.2024.124353,Transfer learning in very-short-term solar forecasting: Bridging single site data to diverse geographical applications
+8STHA5N2,zhang2026,Zhang et al. (2026),Zhang et al. 2026,,2026,10.1016/j.renene.2025.124004,Probabilistic prediction of photovoltaic power: A multi-task learning and large language model-based approach
+KLFJEUP7,zhang2027,Zhang et al. (2027),Zhang et al. 2027,,2027,10.1016/j.epsr.2026.113970,Photovoltaic generation forecasting for newly-built sites based on transfer learning with global adversarial and local contrast learning
+YCN27BSU,zhao2024,Zhao (2024),Zhao 2024,,2024,10.1038/s41598-024-76711-4,A novel digital-twin approach based on transformer for photovoltaic power prediction
+CFPFINQN,zhao2025,Zhao et al. (2025),Zhao et al. 2025,,2025,10.1109/TSTE.2024.3459415,Causal Mechanism-Enabled Zero-Label Learning for Power Generation Forecasting of Newly-Built PV Sites
+U6U3LH4Z,zheng2024,Zheng et al. (2024a),Zheng et al. 2024,yes,2024,10.1109/ACPEE60788.2024.10532490,Distributed Photovoltaic Power Prediction with Limited Data: A Combined Ensemble Learning and Transfer Learning Approach
+H6JIBPGP,zheng2024b,Zheng et al. (2024b),Zheng et al. 2024,yes,2024,10.1049/rpg2.13003,Power prediction of regional distributed photovoltaic clusters with incomplete information based on improved weighted fusion and transfer learning
+V6VWDWZ6,zheng2025,Zheng et al. (2025),Zheng et al. 2025,,2025,10.1016/j.apenergy.2024.125058,Distributed-regional photovoltaic power generation prediction with limited data: A robust autoregressive transfer learning method
+EJJA22PI,zhou2020,Zhou et al. (2020),Zhou et al. 2020,,2020,10.1109/BigComp48618.2020.00-87,Transfer learning for photovoltaic power forecasting with long short-term memory neural network
+J7BD42X8,zhuo2025,Zhuo et al. (2025),Zhuo et al. 2025,,2025,10.1016/j.egyai.2025.100616,LFTL: Lightweight feature transfer learning with channel-independent LSTM for distributed PV forecasting

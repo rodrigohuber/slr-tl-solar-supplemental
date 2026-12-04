@@ -1,0 +1,77 @@
+CFPFINQN — ZHAO ET AL. (2025)
+=============================
+
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Field                       | Value                          | Section     | Evidence                       |
++=============================+================================+=============+================================+
+| tl_class_primary            | domain-adapt                   | III-C       | "a specific domain adaptation  |
+|                             |                                |             | loss function is designed ...  |
+|                             |                                |             | quantify the distribution      |
+|                             |                                |             | discrepancies between source   |
+|                             |                                |             | and target domain causal       |
+|                             |                                |             | structures"                    |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_class_secondary          | none                           | —           | pure UDA                       |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_setting                  | unsupervised                   | II-A        | "labeled data from the source  |
+|                             |                                |             | domain and unlabeled data from |
+|                             |                                |             | the target domain"             |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | Abstract    | "without relying on any        |
+|                             |                                |             | historical power output data"  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_days            | 0                              | II-A        | zero labeled target data       |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_fraction        | 0                              | II-A        | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_varied               | no                             | IV-B        | proposed method fixed at zero  |
+|                             |                                |             | labels; baselines fixed at 200 |
+|                             |                                |             | labels                         |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_range_tested         | NA                             | —           | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| baseline_type               | zero-shot | local-only |       | IV-B        | S2T (source-only/zero-shot) +  |
+|                             | source-only                    |             | 200-label fine-tune baselines  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_min_budget          | NR (>=7.57% MAPE gain; Table   | V-A         | numeric tables not             |
+|                             | III/IV images)                 |             | text-parseable                 |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_saturation          | NR                             | —           | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —           | point: zero suffices           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| source_selection_method     | similarity-metric              | III-A/V-A   | PCC/MIC correlation heatmaps   |
+|                             |                                |             | explain source-target pairing  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| similarity_metric           | statistical-correlation        | IV-A        | "Pearson Correlation           |
+|                             |                                |             | Coefficient (PCC) and ...      |
+|                             |                                |             | Mutual Information Coefficient |
+|                             |                                |             | (MIC) ... heat maps"           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| multi_source / source_count | yes / 1-5                      | IV-B, App A | 1 source main; 5 sources in    |
+|                             |                                |             | appendix                       |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| transfer_direction          | cross-site                     | II-A        | 6 SE-China sites + GEFCom2014  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| crossover_analyzed          | no                             | —           | categorical zero-label vs      |
+|                             |                                |             | 200-label, no sweep            |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| validation_scheme           | holdout                        | IV-A        | "8:1:1 ratio" train/val/test   |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| statistical_test            | no                             | —           | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| code_available              | no                             | —           | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| data_available              | on-request                     | IV-A        | proprietary SE-China utility   |
+|                             |                                |             | data; GEFCom2014 public but no |
+|                             |                                |             | link                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| reporting_completeness      | moderate                       | IV-C        | hyperparams/optimizer/LR; no   |
+|                             |                                |             | seeds/variance                 |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | II-A, III-B | —                              |
+|                             | forecast_target=PV-power,      |             |                                |
+|                             | year=2025,                     |             |                                |
+|                             | backbone=RNN/LSTM/GRU,         |             |                                |
+|                             | horizon=day-ahead              |             |                                |
++-----------------------------+--------------------------------+-------------+--------------------------------+

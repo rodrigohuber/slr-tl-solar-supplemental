@@ -1,0 +1,201 @@
+EUV6YMQ4 - SUN ET AL. 2026
+==========================
+
++----+---------------------------+--------------------------------+--------------------------------+
+| #  | Field                     | Value                          | Evidence (verbatim, page)      |
++====+===========================+================================+================================+
+| 1  | zotero_key                | U177                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 2  | ref                       | Sun 2026                       | Title page, Yuyan Sun first    |
+|    |                           |                                | author                         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 3  | year                      | 2026                           | "2026 IEEE/IAS Industrial and  |
+|    |                           |                                | Commercial Power System Asia"  |
+|    |                           |                                | (p. 1391)                      |
++----+---------------------------+--------------------------------+--------------------------------+
+| 4  | domain_type               | pv-power                       | "Ultra-Short-Term Photovoltaic |
+|    |                           |                                | Power Forecasting" (title)     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 5  | forecast_target           | PV-power                       | "PV active power (kW)" (p.     |
+|    |                           |                                | 1393)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 6  | horizon                   | intra-day (1-6h)               | "corresponding to an           |
+|    |                           |                                | ultra-short-term forecasting   |
+|    |                           |                                | horizon of 4 hours." (p.       |
+|    |                           |                                | 1393). Metrics are pooled over |
+|    |                           |                                | the 16-step output; no         |
+|    |                           |                                | per-step results, so only the  |
+|    |                           |                                | 4-h band is coded              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 7  | backbone_model            | Transformer                    | "Moirai adopts a masked        |
+|    |                           |                                | encoder-based Transformer      |
+|    |                           |                                | architecture" (p. 1392)        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 8  | tl_class_primary          | feature-repr                   | Frozen pretrained model reused |
+|    |                           |                                | as is; no base weights         |
+|    |                           |                                | updated: "Model weights        |
+|    |                           |                                | remained entirely frozen       |
+|    |                           |                                | during the inference stage,    |
+|    |                           |                                | with no gradient updates or    |
+|    |                           |                                | parameter fine tuning          |
+|    |                           |                                | performed." (p. 1393)          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 9  | tl_class_secondary        | none                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 10 | tl_setting                | NR                             | Not stated; no target data     |
+|    |                           |                                | (labelled or unlabelled) used  |
+|    |                           |                                | in training, so neither        |
+|    |                           |                                | inductive nor transductive     |
+|    |                           |                                | fits cleanly                   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 11 | feature_space             | heterogeneous                  | Any-variate model: LOTSA       |
+|    |                           |                                | series vs target               |
+|    |                           |                                | power+irradiance+temperature;  |
+|    |                           |                                | "generalizes to an arbitrary   |
+|    |                           |                                | number of input variates." (p. |
+|    |                           |                                | 1392)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 12 | source_domain             | LOTSA pretraining archive      | "Moirai is pre trained on the  |
+|    |                           | (~27.6 billion observations,   | Large scale Open Time Series   |
+|    |                           | nine domains) behind public    | Archive (LOTSA)..." (p. 1393); |
+|    |                           | Moirai-Base                    | "All cases were conducted      |
+|    |                           |                                | using the Moirai Base          |
+|    |                           |                                | version." (p. 1393)            |
++----+---------------------------+--------------------------------+--------------------------------+
+| 13 | target_domain             | Six PV arrays PV1-PV6 of a     | "data from six PV arrays with  |
+|    |                           | distributed PV portfolio,      | different orientations and     |
+|    |                           | 15-min power, GHI, temperature | capacities were collected,     |
+|    |                           |                                | designated as PV1 through      |
+|    |                           |                                | PV6." (p. 1393)                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 14 | headline_result           | Zero-shot 4-h R² 0.7668-0.7901 | "Under the bivariate           |
+|    |                           | (mean 0.7821) across six sites | configuration, the R² scores   |
+|    |                           | (power+irradiance); mean       | across the sites range from    |
+|    |                           | 0.7409 (trivariate); context   | 0.7668 to 0.7901, with a mean  |
+|    |                           | 288->1920 raises PV1 R²        | value of 0.7821." (p. 1395);   |
+|    |                           | 0.6105->0.7668; no comparator  | "Under the trivariate          |
+|    |                           |                                | configuration, the mean R²     |
+|    |                           |                                | score across all sites is      |
+|    |                           |                                | 0.7409." (p. 1395); Table I    |
+|    |                           |                                | (p. 1394)                      |
++----+---------------------------+--------------------------------+--------------------------------+
+| 15 | adaptation_regime         | zero-shot                      | "no fine tuning was performed  |
+|    |                           |                                | using data from the target     |
+|    |                           |                                | site" (p. 1394)                |
++----+---------------------------+--------------------------------+--------------------------------+
+| 16 | target_data_days          | 0                              | Same. (Context windows of 3-20 |
+|    |                           |                                | days are inference inputs, not |
+|    |                           |                                | adaptation data; see judgement |
+|    |                           |                                | call 1)                        |
++----+---------------------------+--------------------------------+--------------------------------+
+| 17 | target_data_fraction      | 0                              | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 18 | target_data_unit_raw      | NR                             | No adaptation budget is        |
+|    |                           |                                | reported (zero-shot)           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 19 | budget_varied             | no                             | Only the inference context     |
+|    |                           |                                | length is varied: "with the    |
+|    |                           |                                | number of historical time      |
+|    |                           |                                | steps examined being 288, 480, |
+|    |                           |                                | 960, 1440, and 1920 steps,     |
+|    |                           |                                | corresponding to historical    |
+|    |                           |                                | durations of 3, 5, 10, 15, and |
+|    |                           |                                | 20 days, respectively." (p.    |
+|    |                           |                                | 1393)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 20 | budget_range_tested       | NA                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 21 | baseline_type             | none                           | No baseline of any kind is     |
+|    |                           |                                | reported; Tables I-VII list    |
+|    |                           |                                | Moirai only                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 22 | metric                    | R²                             | The paper's headline metric    |
+|    |                           |                                | (p. 1395); RMSE/MAE in kW are  |
+|    |                           |                                | site-scaled                    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 23 | perf_at_min_budget        | 0.7821 (R², mean PV1-PV6,      | p. 1395 quote above; PV1 alone |
+|    |                           | power+irradiance, zero-shot)   | R² 0.7668, MAE 1.0063 kW, RMSE |
+|    |                           |                                | 2.0428 kW (Table V, p. 1395)   |
++----+---------------------------+--------------------------------+--------------------------------+
+| 24 | perf_at_saturation        | NR                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 25 | enough_threshold_reported | none-reported                  | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 26 | budget_evidence_quote     | see row CSV                    | "Model weights remained        |
+|    |                           |                                | entirely frozen during the     |
+|    |                           |                                | inference stage, with no       |
+|    |                           |                                | gradient updates or parameter  |
+|    |                           |                                | fine tuning performed." (p.    |
+|    |                           |                                | 1393); "no fine tuning was     |
+|    |                           |                                | performed using data from the  |
+|    |                           |                                | target site" (p. 1394)         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 27 | source_selection_method   | none/all-available             | Off-the-shelf checkpoint; no   |
+|    |                           |                                | selection step                 |
++----+---------------------------+--------------------------------+--------------------------------+
+| 28 | similarity_metric         | none                           | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 29 | multi_source              | yes                            | LOTSA pools many datasets      |
+|    |                           |                                | across "nine domains" (p.      |
+|    |                           |                                | 1393)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 30 | source_count              | NR                             | Only "nine domains" is given;  |
+|    |                           |                                | the number of source datasets  |
+|    |                           |                                | is not stated                  |
++----+---------------------------+--------------------------------+--------------------------------+
+| 31 | transfer_direction        | cross-site | cross-variable    | Generic multi-domain series -> |
+|    |                           |                                | PV power at six unseen sites;  |
+|    |                           |                                | "This case aims to examine the |
+|    |                           |                                | capability of a single set of  |
+|    |                           |                                | pre trained weights to cover   |
+|    |                           |                                | sites with different output    |
+|    |                           |                                | characteristics, without any   |
+|    |                           |                                | site specific adjustment." (p. |
+|    |                           |                                | 1393)                          |
++----+---------------------------+--------------------------------+--------------------------------+
+| 32 | crossover_analyzed        | no                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 33 | baselines_compared        | NR                             | No comparator at all (no       |
+|    |                           |                                | persistence, no local model).  |
+|    |                           |                                | The paper states the aim is    |
+|    |                           |                                | not to beat tuned models: "Its |
+|    |                           |                                | advantage does not lie in      |
+|    |                           |                                | outperforming carefully tuned  |
+|    |                           |                                | dedicated models on a single   |
+|    |                           |                                | station" (p. 1396)             |
++----+---------------------------+--------------------------------+--------------------------------+
+| 34 | validation_scheme         | holdout                        | "The test sets for each site   |
+|    |                           |                                | are partitioned independently  |
+|    |                           |                                | with no data overlap." (p.     |
+|    |                           |                                | 1393); "The evaluation time    |
+|    |                           |                                | windows for each configuration |
+|    |                           |                                | were kept strictly consistent  |
+|    |                           |                                | to ensure comparability of     |
+|    |                           |                                | results." (p. 1393). Window    |
+|    |                           |                                | dates and lengths not given    |
++----+---------------------------+--------------------------------+--------------------------------+
+| 35 | metrics                   | RMSE | MAE | R²                | Sec. III-C, eqs. (2)-(4) (p.   |
+|    |                           |                                | 1393-1394)                     |
++----+---------------------------+--------------------------------+--------------------------------+
+| 36 | statistical_test          | no                             | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 37 | code_available            | no                             | No code statement              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 38 | data_available            | no                             | Operational portfolio data; no |
+|    |                           |                                | availability statement         |
++----+---------------------------+--------------------------------+--------------------------------+
+| 41 | reporting_completeness    | high                           | Test period, test length,      |
+|    |                           |                                | dates, number of forecast      |
+|    |                           |                                | origins and the rolling scheme |
+|    |                           |                                | behind the "typical day"       |
+|    |                           |                                | curves are not reported; site  |
+|    |                           |                                | capacities not given           |
++----+---------------------------+--------------------------------+--------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | —                              |
++----+---------------------------+--------------------------------+--------------------------------+
+| 45 | qc_status                 | RULED by the first author      | —                              |
+|    |                           | 2026-10-27; opus-blind +       |                                |
+|    |                           | quotes verified                |                                |
++----+---------------------------+--------------------------------+--------------------------------+

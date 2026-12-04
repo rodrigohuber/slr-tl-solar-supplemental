@@ -1,0 +1,92 @@
+6WARRUJE — NIVARTHI ET AL. (2023)
+=================================
+
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| Field                       | Value                          | Section          | Evidence                       |
++=============================+================================+==================+================================+
+| tl_class_primary            | multi-task                     | Abstract         | "a multi-task learning         |
+|                             |                                |                  | architecture that employs a    |
+|                             |                                |                  | Unified Autoencoder (UAE) to   |
+|                             |                                |                  | ... learn a common             |
+|                             |                                |                  | representation ... among tasks |
+|                             |                                |                  | ... Task-Embedding layer in a  |
+|                             |                                |                  | Neural Network (TENN)"         |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| tl_class_secondary          | feature-repr                   | §3.2.3           | UAE encoder pre-trained, then  |
+|                             |                                |                  | encoded inputs f_θ(X) feed     |
+|                             |                                |                  | TENN (frozen feature           |
+|                             |                                |                  | extractor)                     |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| tl_setting                  | inductive                      | §3.1             | inductive TL framing; ZSL is   |
+|                             |                                |                  | the studied scenario           |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §3.1, §4.5       | "the metadata of such a task   |
+|                             |                                |                  | is used to select the          |
+|                             |                                |                  | prediction function ...        |
+|                             |                                |                  | without access to target task  |
+|                             |                                |                  | data"                          |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| target_data_days            | 0                              | §4.5             | "predict the power generation  |
+|                             |                                |                  | of a new park without access   |
+|                             |                                |                  | to target task data"           |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| target_data_fraction        | 0                              | §4.1             | zero-shot parks reserved for   |
+|                             |                                |                  | eval only                      |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| budget_varied               | no                             | §4.5             | only zero-shot scenario for    |
+|                             |                                |                  | new parks                      |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| budget_range_tested         | NA                             | —                | —                              |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| baseline_type               | source-only | zero-shot        | §4.5             | PHY model + UAE-NN (no TE) as  |
+|                             |                                |                  | zero-shot baselines            |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| perf_at_min_budget          | aRMSE 0.094 (mean PV zero-shot | Table 6          | —                              |
+|                             | parks, UAE-TENN)               |                  |                                |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| perf_at_saturation          | NR                             | —                | only zero-shot tested          |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | §4.5             | —                              |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| source_selection_method     | similarity-metric              | §4.5             | metadata similarity (geo       |
+|                             |                                |                  | distance, cosine, t-SNE        |
+|                             |                                |                  | Euclidean) to pick nearest     |
+|                             |                                |                  | source park for TE imputation  |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| similarity_metric           | geographic-distance |          | §4.5             | "geographical distance, cosine |
+|                             | statistical-correlation |      |                  | distance ... Euclidean         |
+|                             | other                          |                  | distance between t-SNE         |
+|                             |                                |                  | embeddings"                    |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| multi_source / source_count | yes / NR (17-148 per dataset)  | Table 1          | varies by dataset              |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| transfer_direction          | cross-site                     | §4.1             | source parks → unseen target   |
+|                             |                                |                  | parks                          |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| crossover_analyzed          | no                             | §4-6             | only zero-shot; no             |
+|                             |                                |                  | growing-target-data analysis   |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| validation_scheme           | holdout                        | §4.1             | "75/25 of historical data for  |
+|                             |                                |                  | training and testing ... per   |
+|                             |                                |                  | park"                          |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| statistical_test            | yes (named)                    | §4.2             | "Wilcoxon one-sided            |
+|                             |                                |                  | signed-rank test (α = 0.05)"   |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| code_available              | no                             | —                | —                              |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| data_available              | yes (public)                   | Data Avail.      | PO/WO open; PS/WS via DOI;     |
+|                             |                                |                  | PR/WR private (coded           |
+|                             |                                |                  | yes-public for the public      |
+|                             |                                |                  | subset)                        |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| reporting_completeness      | moderate                       | §4.2             | metrics/splits/named test      |
+|                             |                                |                  | reported; hyperparams in       |
+|                             |                                |                  | suppl.; seeds absent           |
++-----------------------------+--------------------------------+------------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | Abstract, §4, §8 | —                              |
+|                             | forecast_target=PV-power,      |                  |                                |
+|                             | year=2023,                     |                  |                                |
+|                             | backbone_model=hybrid,         |                  |                                |
+|                             | horizon=day-ahead              |                  |                                |
++-----------------------------+--------------------------------+------------------+--------------------------------+

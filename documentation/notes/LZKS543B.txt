@@ -1,0 +1,217 @@
+LZKS543B - GAO ET AL. 2026
+==========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U148                           | packet                              |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Gao et al.                     | p. 1 author line                    |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Advanced Engineering Informatics   |
+|                           |                                | 74 (2026) 104765" (p. 1)            |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | irradiance                     | "Solar irradiation was selected as  |
+|                           |                                | the prediction target" (p. 6)       |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | GHI                            | JMA station "solar irradiation" in  |
+|                           |                                | MJ/m2 = global solar radiation on   |
+|                           |                                | the horizontal; the nomenclature    |
+|                           |                                | lists "Global horizontal            |
+|                           |                                | irradiance" (p. 2), but the text    |
+|                           |                                | never says "global" for its own     |
+|                           |                                | target (see judgement call 2)       |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "specifically targeting hourly      |
+|                           |                                | output predictions for the          |
+|                           |                                | following day" (p. 2); "(input      |
+|                           |                                | length: 168; output horizons: 24)"  |
+|                           |                                | (p. 7)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | Transformer                    | "In this study, BERT and GPT-2 were |
+|                           |                                | used as the LLM backbones without   |
+|                           |                                | fine-tuning." (p. 4)                |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | feature-repr                   | Frozen backbone, only               |
+|                           |                                | embedding/reprogramming/output      |
+|                           |                                | layers trained: "This design        |
+|                           |                                | reduces the number of trainable     |
+|                           |                                | parameters and is better suited to  |
+|                           |                                | small-sample conditions." (p. 4);   |
+|                           |                                | "without retraining or parameter    |
+|                           |                                | adjustments of the original LLM     |
+|                           |                                | backbones" (p. 3)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | labelled target data train the      |
+|                           |                                | reprogramming layers (p. 6)         |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | heterogeneous                  | source = text tokens, target =      |
+|                           |                                | multivariate meteorological series  |
+|                           |                                | (p. 3-4)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Generic text pretraining of    | "We exploit the pre-trained weights |
+|                           | GPT-2 / BERT                   | of LLMs to transfer knowledge from  |
+|                           |                                | natural language processing into    |
+|                           |                                | solar irradiation forecasting under |
+|                           |                                | data-scarce conditions." (p. 3)     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Tokyo JMA hourly solar         | "We used hourly meteorological      |
+|                           | irradiation (Sendai in         | observations released by the Japan  |
+|                           | Appendix A)                    | Meteorological Agency from January  |
+|                           |                                | 1, 2021, to December 31, 2023." (p. |
+|                           |                                | 5); "The main case study used data  |
+|                           |                                | from Tokyo" (p. 5)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | see CSV                        | "It outperformed conventional LSTM  |
+|                           |                                | and Transformer-GRU baselines,      |
+|                           |                                | achieving mean squared error (MSE)  |
+|                           |                                | reductions of 27.7% and 21.4%,      |
+|                           |                                | respectively, when trained on       |
+|                           |                                | limited seasonal data." (p. 1);     |
+|                           |                                | Tables 3-4 (p. 7-8)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | few-shot (small/limited target | "The adaptation targets data-scarce |
+|                           | budget)                        | scenarios with only 10% and 30% of  |
+|                           |                                | one year of training data" (p. 3)   |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 36.5 | 109.5                   | 10% and 30% of the 365-day 2021     |
+|                           |                                | year: "the 2021 training set was    |
+|                           |                                | divided chronologically into 10     |
+|                           |                                | equal subsets, from which 30% and   |
+|                           |                                | 10% few-shot settings were          |
+|                           |                                | constructed" (p. 6); "For the 30%   |
+|                           |                                | setting, three consecutive subsets  |
+|                           |                                | were selected, whereas one subset   |
+|                           |                                | was selected for the 10% setting."  |
+|                           |                                | (p. 6). Conversion mine (365/10 =   |
+|                           |                                | 36.5); paper: "slightly more than   |
+|                           |                                | one month of data" (p. 7)           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0.1 | 0.3                      | same quotes                         |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | fraction                       | "10% and 30% of one year of         |
+|                           |                                | training data" (p. 3)               |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | two budgets (10%, 30%) compared:    |
+|                           |                                | "Tables 3 and 4 together show that  |
+|                           |                                | increasing the training data from   |
+|                           |                                | 10% to 30% generally improved the   |
+|                           |                                | forecasting performance of all      |
+|                           |                                | models" (p. 8)                      |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | 36.5 -> 109.5 days (2 sizes,   | p. 6 quotes above                   |
+|                           | each in 3 seasonal positions)  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | baselines trained from scratch on   |
+|                           |                                | the same limited target data: "All  |
+|                           |                                | models were trained using the same  |
+|                           |                                | data partitions, forecast horizon,  |
+|                           |                                | and evaluation protocol." (p. 4).   |
+|                           |                                | No zero-shot arm, no full-year arm  |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | other                          | MSE (not in vocab), on original     |
+|                           |                                | scale: "Because all data were       |
+|                           |                                | standardized before training, model |
+|                           |                                | outputs were inverse-transformed    |
+|                           |                                | before metric calculation so that   |
+|                           |                                | the reported values remained on the |
+|                           |                                | original scale." (p. 6)             |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MSE 0.244 / 0.255 / 0.228      | Table 4 row "Multivariate TimeLLM   |
+|                           | (winter/transition/summer),    | (GPT) 0.244 0.707 0.806 0.255 0.694 |
+|                           | GPT, Tokyo 10%                 | 0.823 0.228 0.725 0.779" (p. 8);    |
+|                           |                                | caption "Solar irradiation          |
+|                           |                                | forecasting results for using 10%   |
+|                           |                                | of the one year data training       |
+|                           |                                | (input length: 168; output          |
+|                           |                                | horizons: 24)."                     |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | MSE 0.234 / 0.243 / 0.247,     | Table 3 row "Multivariate TimeLLM   |
+|                           | GPT, Tokyo 30% (largest        | (GPT) 0.234 0.719 0.788 0.243 0.708 |
+|                           | budget; no plateau             | 0.804 0.247 0.704 0.809" (p. 7)     |
+|                           | characterized)                 |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | only qualitative: "This contrast    |
+|                           |                                | suggests that the proposed          |
+|                           |                                | framework was less sensitive to the |
+|                           |                                | amount of local training data." (p. |
+|                           |                                | 8)                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | see CSV                        | p. 6, p. 7                          |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | two off-the-shelf backbones chosen  |
+|                           |                                | by the authors (p. 4)               |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | each backbone used alone            |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | one pretrained backbone per model   |
+|                           |                                | (GPT-2 or BERT, compared)           |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-variable                 | language-to-time-series transfer;   |
+|                           |                                | no site/time/climate axis (see      |
+|                           |                                | judgement call 4)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | only 2 budgets; no break-even       |
+|                           |                                | analysis                            |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | non-TL ML         | "LSTM, Transformer-GRU, PatchTST    |
+|                           |                                | [46], iTransformer [47], TimesNet   |
+|                           |                                | [48], Autoformer [49], FEDformer    |
+|                           |                                | [50], and Informer [51]" (p. 4),    |
+|                           |                                | all trained on the same limited     |
+|                           |                                | data. No persistence or climatology |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | year-blocked chronological split,   |
+|                           |                                | p. 6 quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | nRMSE | R² | other       | "absolute error (AE), mean squared  |
+|                           |                                | error (MSE), coefficient of         |
+|                           |                                | determination (R2), and coefficient |
+|                           |                                | of variation of RMSE (CV-RMSE)" (p. |
+|                           |                                | 6); AE is defined as mean absolute  |
+|                           |                                | error (Eq. 1) and Fig. 9 is         |
+|                           |                                | labelled MAE (p. 12); CV-RMSE =     |
+|                           |                                | RMSE/mean -> nRMSE; MSE -> other    |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | "all reported results are based on  |
+|                           |                                | a single training run per           |
+|                           |                                | experimental configuration" (p. 9)  |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | yes (link)                     | https://github.com/daxiang415 — p.  |
+|                           |                                | 5 PROMISES: "Detailed               |
+|                           |                                | implementations will be released at |
+|                           |                                | https://github.com/daxiang415."; p. |
+|                           |                                | 10 STATES released: "the full       |
+|                           |                                | training pipeline and random-seed   |
+|                           |                                | controls have been released at the  |
+|                           |                                | repository cited in Section 4.2."   |
+|                           |                                | (the link is in Sec. 3.3, not 4.2;  |
+|                           |                                | repository content not checked)     |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | on-request                     | "Data will be made available on     |
+|                           |                                | request." (p. 12); the raw data are |
+|                           |                                | public JMA observations (p. 5)      |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | splits and hyperparameters (Table   |
+|                           |                                | 2, p. 5) reported; single run, no   |
+|                           |                                | seeds in the paper; ambiguity over  |
+|                           |                                | whether test is the full 2023 year  |
+|                           |                                | or matching seasons (Fig. 9 caption |
+|                           |                                | "Mean absolute error (MAE) of each  |
+|                           |                                | model evaluated on each test        |
+|                           |                                | season", p. 12); Table 3 LSTM and   |
+|                           |                                | Transformer-GRU rows are identical  |
+|                           |                                | in winter and transition (p. 7)     |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

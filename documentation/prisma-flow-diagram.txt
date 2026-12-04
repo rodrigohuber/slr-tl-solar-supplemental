@@ -1,0 +1,61 @@
+                                                           PRISMA 2020 FLOW DIAGRAM
+                        (Figure 1 of the article; the image is prisma-flow-diagram.png at the top of this repository)
+
+IDENTIFIED VIA DATABASES (last searched 20 October 2026)                 IDENTIFIED VIA OTHER METHODS (citation searching)
+=====================================================================    =====================================================================
+
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+|   Records identified from    |     |                              |    |                              |     |  Removed before screening:   |
+|          databases           |     |  Removed before screening:   |    |    Records identified by     |     |   out of window or filter    |
+|          n = 1,451           | --> |  duplicate records  n = 491  |    |      citation searching      | --> |     n = 4,358; database      |
+|   (Scopus n = 921; Web of    |     |                              |    |          n = 4,529           |     |      duplicates  n = 63      |
+|       Science n = 530)       |     |                              |    |                              |     |                              |
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+                |                                                                        |
+                v                                                                        v
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+|     Records screened at      |     |  Records excluded  n = 715   |    |     Records screened at      |     |                              |
+|        title/abstract        | --> |  (of which reviews, indexed  |    |        title/abstract        | --> |   Records excluded  n = 89   |
+|           n = 960            |     |    as background  n = 5)     |    |           n = 108            |     |                              |
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+                |                                                                        |
+                v                                                                        v
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+| Reports sought for retrieval |     |    Reports not retrieved     |    | Reports sought for retrieval |     |    Reports not retrieved     |
+|           n = 245            | --> |            n = 3             |    |            n = 19            | --> |            n = 0             |
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+                |                                                                        |
+                v                                                                        v
++------------------------------+     +------------------------------+    +------------------------------+
+|      Reports retrieved       |     |   Duplicate record removed   |    |      Reports retrieved       |
+|           n = 242            | --> |            n = 1             |    |            n = 19            |
++------------------------------+     +------------------------------+    +------------------------------+
+                |                                                                        |
+                v                                                                        v
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+|                              |     |  Reports excluded  n = 108   |    |                              |     |   Reports excluded  n = 11   |
+|     Reports assessed for     |     | Population 30; intervention  |    |     Reports assessed for     |     |  Population 1; intervention  |
+|         eligibility          | --> | 47; outcome 19; language 1;  |    |         eligibility          | --> |   5; outcome 3; duplicate    |
+|           n = 241            |     |    review, not primary 11    |    |            n = 19            |     |    report 1; review, not     |
+|                              |     |                              |    |                              |     |          primary 1           |
++------------------------------+     +------------------------------+    +------------------------------+     +------------------------------+
+                |                                                                        |
+                v                                                                        v
++------------------------------+                                         +------------------------------+
+|  Studies from the database   |                                         |   Studies incorporated by    |
+|           searches           |                                         |       citation chasing       |
+|           n = 133            |                                         |            n = 8             |
++------------------------------+                                         +------------------------------+
+                |                                                                        |
+                +-----------------------------------+------------------------------------+
+                                                    |
+                                                    v
+                      +==========================================================+
+                      |            Studies included in review n = 141            |
+                      |    (133 from the database searches, 8 incorporated by    |
+                      |                    citation chasing)                     |
+                      +==========================================================+
+
+Records are counted as reports throughout. 3 of the retrieved reports were present in the library as a second, DOI-named PDF copy; those file
+copies are not counted as separate reports. Reviews found by the searches (n = 17) are excluded as not primary studies and indexed as
+background for Section 2 of the article.

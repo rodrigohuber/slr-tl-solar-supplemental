@@ -1,0 +1,174 @@
+L5IZKC5W - YANG ET AL. 2025 (UNIENERGY)
+=======================================
+
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| Field                       | Value                          | Section         | Evidence                       |
++=============================+================================+=================+================================+
+| domain_type                 | pv-power                       | §IV.A           | "Solar-energy dataset records  |
+|                             |                                |                 | the solar power generation     |
+|                             |                                |                 | data of 137 photovoltaic (PV)  |
+|                             |                                |                 | power plants in Alabama every  |
+|                             |                                |                 | 10 minutes in 2016."           |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| forecast_target             | PV-power                       | §IV.A           | as above                       |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| horizon                     | multi-day (>24h)               | §IV.A           | "We set the look-back window   |
+|                             |                                |                 | and prediction length is 96    |
+|                             |                                |                 | hours." ⚠ UNSURE: at the       |
+|                             |                                |                 | stated 10-min resolution, 96   |
+|                             |                                |                 | steps would be 16 h            |
+|                             |                                |                 | (intra-day); the paper says    |
+|                             |                                |                 | hours, so coded as stated      |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| backbone_model              | Transformer                    | §III.A, Fig. 1  | UniST patches into tokens      |
+|                             |                                |                 | "laying the foundation for the |
+|                             |                                |                 | Transformer's unified          |
+|                             |                                |                 | downstream processing"         |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| tl_class_primary            | fine-tuning                    | §III.B, §IV.B   | "Task-specific adaptation      |
+|                             |                                |                 | operates through               |
+|                             |                                |                 | parameter-efficient            |
+|                             |                                |                 | fine-tuning, where lightweight |
+|                             |                                |                 | prompt networks inject domain  |
+|                             |                                |                 | knowledge into frozen          |
+|                             |                                |                 | pre-trained layers." Coded on  |
+|                             |                                |                 | the LoRA/PEFT precedent        |
+|                             |                                |                 | 5HCLP49P (frozen base + small  |
+|                             |                                |                 | trained adapter = fine-tuning) |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| tl_class_secondary          | feature-repr                   | §III.B, §IV.C   | frozen pre-trained layers;     |
+|                             |                                |                 | zero-shot arm applies the      |
+|                             |                                |                 | frozen model directly          |
+|                             |                                |                 | (precedent 3TYF3936). ⚠        |
+|                             |                                |                 | judgement call; none           |
+|                             |                                |                 | defensible                     |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| tl_setting                  | inductive                      | §IV.B           | labelled target fine-tuning,   |
+|                             |                                |                 | same forecasting task          |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| feature_space               | heterogeneous                  | §IV.A           | source = 321                   |
+|                             |                                |                 | customer-consumption channels, |
+|                             |                                |                 | target = 137 PV-plant          |
+|                             |                                |                 | channels; different variable   |
+|                             |                                |                 | and dimensionality, unified by |
+|                             |                                |                 | patching (§III.A). ⚠ FM        |
+|                             |                                |                 | precedents mostly code         |
+|                             |                                |                 | homogeneous; 5I6YHIRM          |
+|                             |                                |                 | (wind->solar) codes            |
+|                             |                                |                 | heterogeneous                  |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| source_domain               | Electricity dataset only       | §IV.A, §IV.B    | "Electricity dataset records   |
+|                             |                                |                 | the hourly electricity         |
+|                             |                                |                 | consumption of 321 customers   |
+|                             |                                |                 | from 2012 to 2014."            |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| target_domain               | Solar-energy, 137 PV plants,   | §IV.A           | quoted above                   |
+|                             | Alabama, 10-min, "2016"        |                 |                                |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| headline_result             | FT MSE 0.180 / MAE 0.246 vs    | Tables I, II    | Table I Solar-energy row:      |
+|                             | FEDformer 0.291 / 0.381;       |                 | "0.180 0.246 0.291 0.381 0.885 |
+|                             | zero-shot MSE 1.316 / MAE      |                 | 0.771 1.874 1.965 1.681        |
+|                             | 0.922                          |                 | 1.579"; Table II Solar-energy  |
+|                             |                                |                 | row: "1.316 0.922 0.291 0.381  |
+|                             |                                |                 | 0.885 0.771 1.874 1.965 1.681  |
+|                             |                                |                 | 1.579"                         |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| adaptation_regime           | swept                          | §IV.B, §IV.C    | zero-shot and full fine-tune   |
+|                             |                                |                 | both reported on the same      |
+|                             |                                |                 | solar target; precedent        |
+|                             |                                |                 | 8STHA5N2 / TS35GIUC (0 ->      |
+|                             |                                |                 | full, 2 points = swept)        |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| target_data_days            | ~256 (70% random split of one  | §IV.A           | 0.7 x 365 d of the stated 2016 |
+|                             | year)                          |                 | record. ⚠ derived; the         |
+|                             |                                |                 | training split is random, so   |
+|                             |                                |                 | these ~256 days are scattered  |
+|                             |                                |                 | across the year, not a         |
+|                             |                                |                 | contiguous block               |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| target_data_fraction        | 0.7                            | §IV.A           | "randomly split ... with the   |
+|                             |                                |                 | ratio 7:2:1"                   |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| target_data_unit_raw        | fraction                       | §IV.A           | ratio 7:2:1                    |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| budget_varied               | yes                            | Tables I, II    | two target budgets (0 and      |
+|                             |                                |                 | full) on Solar-energy, >=2 per |
+|                             |                                |                 | protocol                       |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| budget_range_tested         | 0 -> ~256 days; 2 points       | —               | —                              |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| baseline_type               | zero-shot | local-only         | §IV.B           | "Since the selected baseline   |
+|                             |                                |                 | models are end-to-end models,  |
+|                             |                                |                 | we trained a corresponding     |
+|                             |                                |                 | model for each dataset."       |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| metric                      | MAE | other                    | Table I caption | "IN TERMS OF MSE AND MAE"; MSE |
+|                             |                                |                 | = other                        |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| perf_at_min_budget          | MSE 1.316, MAE 0.922           | Table II        | —                              |
+|                             | (zero-shot)                    |                 |                                |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| perf_at_saturation          | MSE 0.180, MAE 0.246           | Table I         | —                              |
+|                             | (fine-tuned)                   |                 |                                |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —               | no sufficiency statement       |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| source_selection_method     | expert/manual                  | §IV.B           | one source chosen by the       |
+|                             |                                |                 | authors with no stated         |
+|                             |                                |                 | rationale or selection         |
+|                             |                                |                 | procedure. ⚠                   |
+|                             |                                |                 | none/all-available is arguable |
+|                             |                                |                 | but the paper had six other    |
+|                             |                                |                 | datasets available and used    |
+|                             |                                |                 | only Electricity               |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| similarity_metric           | none                           | —               | —                              |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| multi_source / source_count | no / 1                         | §IV.B           | "only pretrain it on the       |
+|                             |                                |                 | electricity dataset"           |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| transfer_direction          | cross-variable |               | §IV.A           | load -> PV power; hourly       |
+|                             | cross-resolution               |                 | (Electricity) -> 10-min        |
+|                             |                                |                 | (Solar-energy). Location of    |
+|                             |                                |                 | the Electricity customers is   |
+|                             |                                |                 | not stated, so                 |
+|                             |                                |                 | cross-site/region not coded    |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| crossover_analyzed          | no                             | —               | —                              |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| baselines_compared          | local-only | non-TL ML         | §IV.A           | "two transformer-based models: |
+|                             |                                |                 | FEDformer [15],                |
+|                             |                                |                 | Autoformer[16], two RNN-based  |
+|                             |                                |                 | models: LSTNet [17],           |
+|                             |                                |                 | LSTM[18]", each trained per    |
+|                             |                                |                 | dataset. No persistence, no    |
+|                             |                                |                 | no-pretraining ablation of     |
+|                             |                                |                 | UniEnergy                      |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| validation_scheme           | holdout                        | §IV.A           | random 7:2:1                   |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| metrics                     | MAE | other                    | Tables I, II    | MSE, MAE                       |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| statistical_test            | no                             | —               | single numbers, no repetitions |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| code_available              | no                             | —               | no repository, no availability |
+|                             |                                |                 | statement                      |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| data_available              | yes (public)                   | §IV.A           | standard public benchmarks     |
+|                             |                                |                 | (ETT, Electricity, Weather,    |
+|                             |                                |                 | Solar-energy) named; no links  |
+|                             |                                |                 | or availability statement      |
+|                             |                                |                 | given. ⚠ coded on the          |
+|                             |                                |                 | public-benchmark precedent     |
++-----------------------------+--------------------------------+-----------------+--------------------------------+
+| reporting_completeness      | high                           | §IV.A           | given: split ratio, batch 32,  |
+|                             |                                |                 | 20 epochs, look-back/horizon   |
+|                             |                                |                 | 96, GPU. Missing:              |
+|                             |                                |                 | seeds/repeats, normalisation,  |
+|                             |                                |                 | learning rate, model size,     |
+|                             |                                |                 | prompt configuration, how 137  |
+|                             |                                |                 | plants map to the H x W grid   |
+|                             |                                |                 | of §III.A, the Weather row of  |
+|                             |                                |                 | Table I, Table II caption      |
+|                             |                                |                 | placeholder "XXX"              |
++-----------------------------+--------------------------------+-----------------+--------------------------------+

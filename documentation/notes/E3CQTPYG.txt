@@ -1,0 +1,201 @@
+E3CQTPYG - LIN ET AL. 2026
+==========================
+
++--------------------------------+--------------------------------+------------------------------------+
+| Field                          | Value                          | Verbatim evidence + page           |
++================================+================================+====================================+
+| zotero_key                     | U126                           | packet                             |
++--------------------------------+--------------------------------+------------------------------------+
+| ref                            | Lin et al.                     | title block p. 1                   |
++--------------------------------+--------------------------------+------------------------------------+
+| year                           | 2026                           | "Citation information: DOI         |
+|                                |                                | 10.1109/TSTE.2026.3731585" (p. 1)  |
++--------------------------------+--------------------------------+------------------------------------+
+| domain_type                    | pv-power                       | "Intra-hour photovoltaic (PV)      |
+|                                |                                | power forecasting is critical for  |
+|                                |                                | reliable grid and market           |
+|                                |                                | operations" (p. 1)                 |
++--------------------------------+--------------------------------+------------------------------------+
+| forecast_target                | PV-power                       | "where ˆyt+k is the predicted      |
+|                                |                                | power in kW" (p. 2)                |
++--------------------------------+--------------------------------+------------------------------------+
+| horizon                        | intra-hour (<1h) | hourly      | "We evaluate the model’s           |
+|                                | (~1h)                          | performance at 20, 40, and         |
+|                                |                                | 60-minute forecast horizons, using |
+|                                |                                | input lengths twice the horizon to |
+|                                |                                | provide sufficient historical      |
+|                                |                                | context." (p. 7). 20 and 40 min    |
+|                                |                                | fall in intra-hour; 60 min falls   |
+|                                |                                | in hourly.                         |
++--------------------------------+--------------------------------+------------------------------------+
+| backbone_model                 | Transformer                    | "we employ the vision encoder of   |
+|                                |                                | the SigLIP-2 [26]" (p. 3); "We     |
+|                                |                                | employ a frozen GPT-2 over generic |
+|                                |                                | transformers" (p. 5); the temporal |
+|                                |                                | module is PatchTST-like            |
++--------------------------------+--------------------------------+------------------------------------+
+| tl_class_primary               | feature-repr                   | "A vision projection alignment     |
+|                                |                                | layer maps frozen VLM contrastive  |
+|                                |                                | embeddings into regression-ready   |
+|                                |                                | tokens, preserving macro-scale     |
+|                                |                                | cloud structure without backbone   |
+|                                |                                | fine-tuning." (p. 1); "Dashed      |
+|                                |                                | borders denote frozen pretrained   |
+|                                |                                | modules (99.4% of parameters);     |
+|                                |                                | solid borders with flame icons     |
+|                                |                                | denote our trainable designs       |
+|                                |                                | (0.6%)." (p. 4)                    |
++--------------------------------+--------------------------------+------------------------------------+
+| tl_class_secondary             | none                           | no GAN/VAE, no alignment loss, no  |
+|                                |                                | meta-learning                      |
++--------------------------------+--------------------------------+------------------------------------+
+| tl_setting                     | transductive                   | Labels exist only in the source    |
+|                                |                                | (A). The same task is run on       |
+|                                |                                | target domains with no target      |
+|                                |                                | labels or data used (see JC3).     |
++--------------------------------+--------------------------------+------------------------------------+
+| adaptation_regime              | zero-shot (0 target data)      | "To assess transferability, the    |
+|                                |                                | model was trained on Dataset A and |
+|                                |                                | then directly deployed on Dataset  |
+|                                |                                | B and Dataset C without            |
+|                                |                                | fine-tuning." (p. 8)               |
++--------------------------------+--------------------------------+------------------------------------+
+| feature_space                  | homogeneous                    | Same modalities (sky image + PV    |
+|                                |                                | power history + prompt). Images    |
+|                                |                                | are resized to the encoder input.  |
++--------------------------------+--------------------------------+------------------------------------+
+| source_domain                  | Dataset A (SKIPP'D, Stanford,  | "includes three years of           |
+|                                | USA) + frozen SigLIP-2/GPT-2   | processed, down-sampled sky images |
+|                                |                                | with a resolution of 64 × 64" (p.  |
+|                                |                                | 7)                                 |
++--------------------------------+--------------------------------+------------------------------------+
+| target_domain                  | Dataset B Loc 1 (30.84 kW) and | "We tested on two distinct plants  |
+|                                | Loc 2 (6.26 kW), Wollongong;   | within Dataset B, located          |
+|                                | Dataset C, Rijeka (0.125 W     | approximately 2 km apart" (p. 8);  |
+|                                | module, 67 days)               | "comprises a total of 67 days of   |
+|                                |                                | data spanning from April to        |
+|                                |                                | September 2023." (p. 7)            |
++--------------------------------+--------------------------------+------------------------------------+
+| headline_result                | zero-shot to B and C, lowest   | "It achieves an average RMSE       |
+|                                | RMSE at every horizon, ~9%     | reduction of 9% and MAE reduction  |
+|                                | RMSE / 13.5% MAE lower than    | of 13.5% relative to the next-best |
+|                                | the next-best                  | method." (p. 9); Table V Proposed  |
+|                                |                                | 20 min RMSE 2.511 vs MICNN-L 2.696 |
+|                                |                                | kW (p. 9)                          |
++--------------------------------+--------------------------------+------------------------------------+
+| target_data_days               | 0                              | zero-shot, see adaptation_regime   |
++--------------------------------+--------------------------------+------------------------------------+
+| target_data_fraction           | 0                              | zero-shot                          |
++--------------------------------+--------------------------------+------------------------------------+
+| target_data_unit_raw           | NR                             | The paper reports no target budget |
+|                                |                                | because none is used.              |
++--------------------------------+--------------------------------+------------------------------------+
+| budget_varied                  | no                             | There is a single regime           |
+|                                |                                | (zero-shot). The paper has no      |
+|                                |                                | fine-tuned or target-trained arm.  |
++--------------------------------+--------------------------------+------------------------------------+
+| budget_range_tested            | NA                             | —                                  |
++--------------------------------+--------------------------------+------------------------------------+
+| baseline_type                  | source-only                    | "All baselines were re-implemented |
+|                                |                                | from their original publications." |
+|                                |                                | (p. 7); the Table V-VII captions   |
+|                                |                                | say the models were trained on A   |
+|                                |                                | and tested without fine-tuning (p. |
+|                                |                                | 9, 10, 11). The comparators are    |
+|                                |                                | other source-trained models. There |
+|                                |                                | is no local-only model on B or C.  |
++--------------------------------+--------------------------------+------------------------------------+
+| metric                         | RMSE                           | "It achieves an average RMSE       |
+|                                |                                | reduction of 9% and MAE reduction  |
+|                                |                                | of 13.5% relative to the next-best |
+|                                |                                | method." (p. 9)                    |
++--------------------------------+--------------------------------+------------------------------------+
+| perf_at_min_budget             | RMSE 2.511 kW (B Loc 1, 20     | Table V (p. 9), Table VI (p. 10),  |
+|                                | min); 0.588 kW (B Loc 2, 20    | Table VII (p. 11), "Proposed" row, |
+|                                | min); 0.681 x10^-2 W (C, 20    | 20 min. At 60 min: 3.491 kW, 0.826 |
+|                                | min)                           | kW, 0.967 x10^-2 W.                |
++--------------------------------+--------------------------------+------------------------------------+
+| perf_at_saturation             | NR                             | no budget sweep                    |
++--------------------------------+--------------------------------+------------------------------------+
+| enough_threshold_reported      | none-reported                  | —                                  |
++--------------------------------+--------------------------------+------------------------------------+
+| budget_evidence_quote          | see CSV                        | "To assess transferability, the    |
+|                                |                                | model was trained on Dataset A and |
+|                                |                                | then directly deployed on Dataset  |
+|                                |                                | B and Dataset C without            |
+|                                |                                | fine-tuning." (p. 8)               |
++--------------------------------+--------------------------------+------------------------------------+
+| source_selection_method        | none/all-available             | Single source (A). The paper gives |
+|                                |                                | no selection procedure.            |
++--------------------------------+--------------------------------+------------------------------------+
+| similarity_metric              | none                           | The Köppen climates are described, |
+|                                |                                | but not used to choose or weight   |
+|                                |                                | the source.                        |
++--------------------------------+--------------------------------+------------------------------------+
+| multi_source                   | no                             | Only Dataset A is used for         |
+|                                |                                | training.                          |
++--------------------------------+--------------------------------+------------------------------------+
+| source_count                   | 1                              | —                                  |
++--------------------------------+--------------------------------+------------------------------------+
+| transfer_direction             | cross-site | cross-region |    | "three globally collected datasets |
+|                                | cross-climate                  | from distinct locations with       |
+|                                |                                | vastly different weather           |
+|                                |                                | conditions are utilized to explore |
+|                                |                                | transfer learning capability." (p. |
+|                                |                                | 7)                                 |
++--------------------------------+--------------------------------+------------------------------------+
+| crossover_analyzed             | no                             | —                                  |
++--------------------------------+--------------------------------+------------------------------------+
+| baselines_compared             | non-TL ML | persistence        | Eight multimodal deep baselines    |
+|                                |                                | (MICNN-L, ConvLSTM, BILST, SUNSET, |
+|                                |                                | TransMML, TimesNet+T2T-ViT,        |
+|                                |                                | Sky-BiMamba, Res-ViRe). Smart      |
+|                                |                                | persistence enters only as a       |
+|                                |                                | skill-score reference: "the skill  |
+|                                |                                | score against a smart-persistence  |
+|                                |                                | reference, SS = 1 −RMSE/RMSEsp"    |
+|                                |                                | (p. 9).                            |
++--------------------------------+--------------------------------+------------------------------------+
+| validation_scheme              | NR                             | The paper never describes the      |
+|                                |                                | train/validation/test split of     |
+|                                |                                | Dataset A. Table II lists          |
+|                                |                                | "Patience 5" (p. 8), which implies |
+|                                |                                | a validation set, but the split    |
+|                                |                                | itself is unstated.                |
++--------------------------------+--------------------------------+------------------------------------+
+| metrics                        | RMSE | MAE | R² | nRMSE |      | "PV-VLM attains SS = 0.60, 0.61,   |
+|                                | skill-score                    | and 0.61, a roughly 60% RMSE       |
+|                                |                                | reduction over smart persistence"  |
+|                                |                                | (p. 9); nRMSE 5.3/5.9/6.4% (p. 9)  |
++--------------------------------+--------------------------------+------------------------------------+
+| statistical_test               | no                             | none reported                      |
++--------------------------------+--------------------------------+------------------------------------+
+| code_available                 | yes (link)                     | "The code is publicly available    |
+|                                |                                | at" (p. 2), URL                    |
+|                                |                                | https://github.com/bpz2209/PV-VLM. |
+|                                |                                | The paper states the code IS       |
+|                                |                                | available; it is not a promise.    |
++--------------------------------+--------------------------------+------------------------------------+
+| data_available                 | yes (public)                   | A = SKIPP'D (ref [32], published   |
+|                                |                                | dataset), B = Mendeley Data doi    |
+|                                |                                | 10.17632/cb8t8np9z3.2 (ref [33]),  |
+|                                |                                | C = from ref [34], whose           |
+|                                |                                | availability the paper does not    |
+|                                |                                | state                              |
++--------------------------------+--------------------------------+------------------------------------+
+| reporting_completeness         | high                           | Hyperparameters are given (Table   |
+|                                |                                | II), but splits and seeds are      |
+|                                |                                | missing. Sample counts are         |
+|                                |                                | inconsistent: text "approximately  |
+|                                |                                | 349,000 samples, whereas Dataset B |
+|                                |                                | contains around 6,000 samples" vs  |
+|                                |                                | Table I 62,910 / 3,000 / 31,860    |
+|                                |                                | (p. 7-8). Dataset C is said to     |
+|                                |                                | span April-September 2023, but     |
+|                                |                                | Fig. 10 shows Oct 30, 2023.        |
++--------------------------------+--------------------------------+------------------------------------+
+| extracted_by / extraction_date | opus-blind-2026-10-27 /        | —                                  |
+| / qc_status                    | 2026-10-27 / RULED by the      |                                    |
+|                                | first author 2026-10-27;       |                                    |
+|                                | opus-blind + quotes verified   |                                    |
++--------------------------------+--------------------------------+------------------------------------+

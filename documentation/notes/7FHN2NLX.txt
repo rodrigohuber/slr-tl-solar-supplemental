@@ -1,0 +1,184 @@
+7FHN2NLX - DENG ET AL. 2026
+===========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U135                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Deng et al.                    | "1st Xin Deng" (p.1125)             |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "2026 11th Asia Conference on Power |
+|                           |                                | and Electrical Engineering (ACPEE)" |
+|                           |                                | (p.1125)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "this paper investigates the        |
+|                           |                                | application of TimeGPT to           |
+|                           |                                | single-station PV power             |
+|                           |                                | forecasting" (p.1125)               |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | "The data record hourly PV power    |
+|                           |                                | output" (p.1127)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | intra-day (1-6h) | day-ahead   | "four forecasting horizons, i.e.,   |
+|                           | (~24h)                         | 2h, 6h, 12h, and 24h" (p.1125). 12h |
+|                           |                                | sits between bands; see JC1.        |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | other                          | "TimeGPT is a generative            |
+|                           |                                | time-series foundation model        |
+|                           |                                | pretrained on large-scale           |
+|                           |                                | multi-domain temporal data."        |
+|                           |                                | (p.1126). The architecture is never |
+|                           |                                | stated in the paper; see JC2.       |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | "Starting from the pretrained       |
+|                           |                                | TimeGPT model, a small amount of    |
+|                           |                                | recent station-specific historical  |
+|                           |                                | data is used for adaptive parameter |
+|                           |                                | updating." (p.1126)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | labelled target data used for       |
+|                           |                                | fine-tuning (quote above)           |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | univariate series to univariate     |
+|                           |                                | series: "using only historical PV   |
+|                           |                                | power observations as input"        |
+|                           |                                | (p.1127)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | TimeGPT pretraining corpus:    | "By learning from diverse           |
+|                           | large-scale multi-domain time  | time-series patterns across domains |
+|                           | series (finance,               | such as finance, transportation,    |
+|                           | transportation, energy,        | energy, and weather" (p.1126)       |
+|                           | weather); contents not         |                                     |
+|                           | detailed                       |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | One real-world PV station      | "The experiments are conducted on a |
+|                           | (location and capacity not     | real-world single-station PV power  |
+|                           | given), hourly power, about    | dataset." (p.1127)                  |
+|                           | 2010-2018                      |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Few-shot fine-tuning (7-day    | "the fine-tuned model consistently  |
+|                           | baseline window) lowers MAE    | achieves lower MAE and RMSE than    |
+|                           | and RMSE against zero-shot     | the zero-shot model" (p.1127);      |
+|                           | TimeGPT at 2/6/12/24 h on      | "After the fine-tuning window       |
+|                           | validation and test; learning  | exceeds about 35d, the learning     |
+|                           | curves (7-105 d) flatten       | curves become nearly flat" (p.1128) |
+|                           | beyond about 35 d; no numbers  |                                     |
+|                           | in the text, figures only      |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | swept                          | "the fine-tuning data length is     |
+|                           |                                | increased from 7 days to 105 days   |
+|                           |                                | with a step of 7 days" (p.1127)     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 7                              | "In the baseline setting, the       |
+|                           |                                | fine-tuning window is set to 7      |
+|                           |                                | days." (p.1126)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | rolling window per origin; the      |
+|                           |                                | length of the available history at  |
+|                           |                                | each origin is not given            |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | days                           | "L ∈7,14,21, …, 105d" (p.1127)      |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | "learning-curve experiments are     |
+|                           |                                | conducted by gradually increasing   |
+|                           |                                | the fine-tuning window from 7d to   |
+|                           |                                | 105d" (p.1128)                      |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | 0 (zero-shot) -> 105 days      | "from 7 days to 105 days with a     |
+|                           | (zero-shot + 15 fine-tuning    | step of 7 days" (p.1127); zero-shot |
+|                           | sizes, 7-day steps)            | arm: "the pretrained TimeGPT model  |
+|                           |                                | is directly used for inference"     |
+|                           |                                | (p.1127)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot                      | "these results serve as the         |
+|                           |                                | baseline forecasts" (p.1126), about |
+|                           |                                | the zero-shot forecasts             |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | "Fig. 4 presents the MAE-based      |
+|                           |                                | learning curves under different     |
+|                           |                                | forecasting horizons." (p.1128)     |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | NR                             | values only in Figs. 2-5, not read  |
+|                           |                                | off the plots                       |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | values only in Figs. 4-5, not read  |
+|                           |                                | off the plots                       |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | numeric-days                   | "After the fine-tuning window       |
+|                           |                                | exceeds about 35d, the learning     |
+|                           |                                | curves become nearly flat,          |
+|                           |                                | suggesting that the model has       |
+|                           |                                | already captured the main           |
+|                           |                                | station-specific patterns and that  |
+|                           |                                | the marginal gain of additional     |
+|                           |                                | data becomes limited." (p.1128).    |
+|                           |                                | See JC4.                            |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "the fine-tuning data length   | as cited                            |
+|                           | is increased from 7 days to    |                                     |
+|                           | 105 days with a step of 7      |                                     |
+|                           | days" (Sec. II-C, p.1127);     |                                     |
+|                           | "After the fine-tuning window  |                                     |
+|                           | exceeds about 35d, the         |                                     |
+|                           | learning curves become nearly  |                                     |
+|                           | flat" (Sec. IV-C, p.1128)      |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | one off-the-shelf foundation model, |
+|                           |                                | no source choice                    |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | pretrained "across domains such as  |
+|                           |                                | finance, transportation, energy,    |
+|                           |                                | and weather" (p.1126). See JC5.     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | NR                             | the corpus is not counted           |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-variable                 | generic multi-domain series         |
+|                           |                                | (finance, transportation, energy,   |
+|                           |                                | weather) to a PV power series. See  |
+|                           |                                | JC5.                                |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | there is no local-only model to     |
+|                           |                                | cross over with                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | other                          | only zero-shot TimeGPT: "the        |
+|                           |                                | pretrained TimeGPT model is         |
+|                           |                                | directly used for inference"        |
+|                           |                                | (p.1127)                            |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | walk-forward                   | "The dataset is divided             |
+|                           |                                | chronologically into training,      |
+|                           |                                | validation, and test sets."         |
+|                           |                                | (p.1127); "All experiments are      |
+|                           |                                | conducted in a rolling forecasting  |
+|                           |                                | manner" (p.1127)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | RMSE                     | "Forecasting performance is         |
+|                           |                                | evaluated using mean absolute       |
+|                           |                                | error(MAE)and root mean square      |
+|                           |                                | error(RMSE)." (p.1127)              |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | no                             | no data statement; dataset unnamed  |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | no split ratios, no fine-tuning     |
+|                           |                                | hyperparameters (epochs, learning   |
+|                           |                                | rate), no seeds, no numeric         |
+|                           |                                | results, dataset unnamed, station   |
+|                           |                                | not described                       |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

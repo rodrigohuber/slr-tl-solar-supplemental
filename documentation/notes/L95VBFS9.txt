@@ -1,0 +1,81 @@
+L95VBFS9 — QU ET AL. (2025)
+===========================
+
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| Field                       | Value                          | Section        | Evidence                       |
++=============================+================================+================+================================+
+| tl_class_primary            | domain-adapt                   | §III,Abstract  | "domain classifier... is       |
+|                             |                                |                | designed to reduce the         |
+|                             |                                |                | distribution mismatch between  |
+|                             |                                |                | source and target domains"     |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| tl_class_secondary          | fine-tuning                    | §III.B         | "Initialize the PTF with the   |
+|                             |                                |                | parameters acquired during...  |
+|                             |                                |                | pretraining... and tune to     |
+|                             |                                |                | update all parameters in the   |
+|                             |                                |                | fine-tuning phase"             |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| tl_setting                  | inductive                      | §III           | Both domains labeled; target   |
+|                             |                                |                | fine-tuned                     |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| adaptation_regime           | swept                          | §IV.E.3        | "target domain data volume of  |
+|                             |                                |                | 0.5 months, 1 month, 2 months, |
+|                             |                                |                | and 3 months"                  |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| target_data_days            | 15                             | §IV.E.3        | 0.5 months ≈ 15 days min       |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| target_data_fraction        | NR                             | §IV.A          | Total target history not       |
+|                             |                                |                | stated                         |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| budget_varied               | yes                            | §IV.E.3        | 4 budget levels                |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| budget_range_tested         | ~15 → ~90 days (4 pts:         | §IV.E.3        | reported                       |
+|                             | 0.5/1/2/3 mo)                  |                |                                |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| baseline_type               | zero-shot | local-only |       | §IV.B,E.1      | persistence/SVR + Pre-PTF w/o  |
+|                             | source-only                    |                | finetune                       |
+|                             |                                |                | (source-only/zero-shot)        |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| perf_at_min_budget          | R² 84.06% (0.5 mo)             | §IV.E.3        | "when only half a month...     |
+|                             |                                |                | accuracy of DATN is 84.06%"    |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| perf_at_saturation          | NR                             | §IV.E.3        | Fig.10 not tabulated at max    |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| enough_threshold_reported   | qualitative                    | §IV.E.3        | "over 93%... require at least  |
+|                             |                                |                | one-month data"                |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| source_selection_method     | expert/manual                  | §IV.A          | "specifically chose these      |
+|                             |                                |                | power stations with great      |
+|                             |                                |                | diversity"                     |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| similarity_metric           | distribution-distance (MMD/KL) | §II.A,§III.A.2 | Wasserstein distance           |
+|                             |                                |                | characterizes mismatch;        |
+|                             |                                |                | adversarial discrepancy        |
+|                             |                                |                | objective                      |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| multi_source / source_count | no / 1                         | §IV.A          | One source per experiment      |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| transfer_direction          | cross-site | cross-region |    | §IV.A          | Australia/Europe/China spread  |
+|                             | cross-climate                  |                |                                |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| crossover_analyzed          | no                             | §IV.E.3        | Sweep compares models per      |
+|                             |                                |                | level; no formal break-even    |
+|                             |                                |                | point                          |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| validation_scheme           | k-fold CV                      | §IV.C          | "10-fold cross-validation"     |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| statistical_test            | yes (named)                    | §IV.E.1        | "Wilcoxon rank-sum test... 5%" |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| code_available              | no                             | —              | None                           |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| data_available              | yes (public)                   | §IV.A          | DKASC + Elia public (Pingyuan  |
+|                             |                                |                | provenance unstated)           |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| reporting_completeness      | low                            | §IV.C          | Hyperparams (Table V),         |
+|                             |                                |                | Wilcoxon (Table VI),           |
+|                             |                                |                | LR/batch/early-stop, 10-fold   |
++-----------------------------+--------------------------------+----------------+--------------------------------+
+| Obvious                     | pv-power, PV-power, 2025,      | §I,§IV.E.3b    | —                              |
+|                             | RNN/LSTM/GRU, multi-step up to |                |                                |
+|                             | h=3                            |                |                                |
++-----------------------------+--------------------------------+----------------+--------------------------------+

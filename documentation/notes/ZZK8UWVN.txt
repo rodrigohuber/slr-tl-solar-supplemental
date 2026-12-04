@@ -1,0 +1,173 @@
+ZZK8UWVN - SHANKER & KULKARNI 2026
+==================================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U150                           | packet                              |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Shanker M. & Kulkarni          | p. 1 author line "Shanker M.,       |
+|                           |                                | Vikram Kulkarni" (first author's    |
+|                           |                                | surname given as initial "M.")      |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Next Energy 11 (2026) 100601" (p.  |
+|                           |                                | 1)                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "The effectiveness of the proposed  |
+|                           |                                | method is validated using           |
+|                           |                                | high-resolution (10-min time-step)  |
+|                           |                                | PV power data from climatically     |
+|                           |                                | distinct regions in India" (p. 1)   |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | simulated: "A physical model based  |
+|                           |                                | on nominal operating cell           |
+|                           |                                | temperature (NOCT) is used to       |
+|                           |                                | transform the meteorological inputs |
+|                           |                                | to PV power" (p. 4)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "make multistep forecasts of the    |
+|                           |                                | following 24 h." (p. 10); output    |
+|                           |                                | covers t+1...t+144 at 10 min,       |
+|                           |                                | metrics "flattened across all       |
+|                           |                                | forecast horizons" (p. 11)          |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | MLP base + LSTM autoencoder         |
+|                           |                                | residual module (p. 14-15)          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | feature-repr                   | source base MLP frozen, only a      |
+|                           |                                | separate module retrained on        |
+|                           |                                | target: "The MLP base model         |
+|                           |                                | remained unchanged." / "Only the    |
+|                           |                                | residual correction model was       |
+|                           |                                | retrained using Udaipur data." (p.  |
+|                           |                                | 16)                                 |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | target labels (Udaipur residuals)   |
+|                           |                                | used for adaptation (p. 16, p. 20)  |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | same 4 features at both sites (p.   |
+|                           |                                | 15)                                 |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Mumbai simulated PV, Solcast   | "The sites of the study both were   |
+|                           | inputs                         | fed with the meteorological inputs  |
+|                           |                                | of Solcast solar radiation data     |
+|                           |                                | service" (p. 4)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Udaipur, same construction,    | Table 2 (p. 6)                      |
+|                           | same period                    |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | see CSV                        | Tables 15, 16, 17 (p. 20-21)        |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | swept (study varies budget     | zero-shot arm (Table 15) and        |
+|                           | across regimes)                | adapted arm (Table 16)              |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | NR                             | "Adaptive Udaipur LSTM-AE model     |
+|                           |                                | with 10 epochs using a controlled   |
+|                           |                                | subset" (p. 16); size never given   |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | yes                            | two budgets: 0 (zero-shot) and an   |
+|                           |                                | unstated adaptation subset (see     |
+|                           |                                | judgement call 2)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | 0 (zero-shot) -> NR            | p. 16, p. 20                        |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot                      | Table 16 compares adaptive hybrid   |
+|                           |                                | with "Base MLP (Mumbai → Udaipur)": |
+|                           |                                | "it reduces the MAE value to 1.8112 |
+|                           |                                | kW, which represents an overall     |
+|                           |                                | improvement of 46.5% relative to    |
+|                           |                                | the direct transfer method." (p.    |
+|                           |                                | 20). No Udaipur local-only model    |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | Tables 15-17                        |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MAE 2.2391 kW (zero-shot       | Table 15 rows "MLP (Mumbai →        |
+|                           | hybrid); base MLP 3.3863 kW    | Udaipur) 3.3863 6.4292 0.9375" and  |
+|                           |                                | "Hybrid (MLP + LSTM-AE) 2.2391      |
+|                           |                                | 4.0684 0.9750" (p. 20)              |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | MAE 1.8112 kW (Table 16) or    | "Adaptive Hybrid 1.8112 3.4265      |
+|                           | 1.2016 kW (Table 17),          | 0.9822" (p. 20); "Udaipur Adaptive  |
+|                           | inconsistent                   | hybrid 1.2016 2.2285 0.9925" (p.    |
+|                           |                                | 21); Table 17 also gives the        |
+|                           |                                | transferred MLP as 3.3009 vs 3.3863 |
+|                           |                                | in Tables 15-16: "Udaipur Base MLP  |
+|                           |                                | (Mumbai → Udaipur) 3.3009 6.2279    |
+|                           |                                | 0.9413" (p. 21)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | see CSV                        | p. 16                               |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | the two cities chosen by the        |
+|                           |                                | authors for climatic contrast (p.   |
+|                           |                                | 4)                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | climate contrast motivates the      |
+|                           |                                | choice of sites but guides no       |
+|                           |                                | transfer decision                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | single source (Mumbai)              |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site | cross-climate     | humid coastal → semi-arid inland    |
+|                           |                                | (p. 4, p. 20)                       |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | persistence | non-TL ML |      | Mumbai: persistence, RF, XGBoost,   |
+|                           | other                          | MLP, LSTM, GRU (Table 8, p. 16);    |
+|                           |                                | Udaipur: only the zero-shot         |
+|                           |                                | transferred MLP (= other).          |
+|                           |                                | "Persistence 1.0865 1.9075 0.9932"  |
+|                           |                                | (p. 16)                             |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | "the data was separated             |
+|                           |                                | chronologically with no random      |
+|                           |                                | shuffling in training (80%) and in  |
+|                           |                                | testing (20%)." (p. 10);            |
+|                           |                                | rolling-origin only for             |
+|                           |                                | baselines/HPO                       |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | RMSE | R²                | p. 11                               |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (named)                    | "a paired t-test and the Wilcoxon   |
+|                           |                                | signed-rank test were performed on  |
+|                           |                                | the absolute errors of the baseline |
+|                           |                                | MLP and the proposed hybrid model." |
+|                           |                                | (p. 18) — Mumbai only, not for the  |
+|                           |                                | transfer                            |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement anywhere          |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | no                             | no data availability statement;     |
+|                           |                                | source is the commercial Solcast    |
+|                           |                                | API, ref [35]                       |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | adaptation data amount not given;   |
+|                           |                                | Udaipur test portion not given;     |
+|                           |                                | Tables 16 vs 17 disagree (1.8112 vs |
+|                           |                                | 1.2016; 3.3863 vs 3.3009); "sample  |
+|                           |                                | each site on 10-year data between   |
+|                           |                                | December 2023 and December 2025"    |
+|                           |                                | (p. 4) vs "of the models, which is  |
+|                           |                                | one year of results that were       |
+|                           |                                | continuous." (p. 6); "Training      |
+|                           |                                | samples = 86,630" vs "Training      |
+|                           |                                | inputs: (86,342, 144, 4)" (p. 10)   |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

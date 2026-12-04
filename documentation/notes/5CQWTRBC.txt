@@ -1,0 +1,88 @@
+5CQWTRBC — HE ET AL. (2026)
+===========================
+
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| Field                       | Value                               | Section          | Evidence                       |
++=============================+=====================================+==================+================================+
+| tl_class_primary            | fine-tuning                         | §1, §2.2–2.3     | "improved prompt learning and  |
+|                             |                                     |                  | two-stage fine-tuning of LLM"; |
+|                             |                                     |                  | DQ-LoRA updates weights from   |
+|                             |                                     |                  | pretrained checkpoint          |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| tl_class_secondary          | feature-repr                        | §2.3             | "the attention layer weight    |
+|                             |                                     |                  | matrix of the encoder is       |
+|                             |                                     |                  | frozen, as well as most        |
+|                             |                                     |                  | pre-trained layers" — frozen   |
+|                             |                                     |                  | layers as feature extractor    |
+|                             |                                     |                  | while LoRA adapts              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| tl_setting                  | inductive                           | §4.3             | Labeled test sets; supervised  |
+|                             |                                     |                  | fine-tune then evaluate        |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| adaptation_regime           | swept                               | §4.3, Table 3    | Two regimes: zero-shot (0) and |
+|                             |                                     |                  | few-shot (20% Sanyo)           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| target_data_days            | NR                                  | §4.3             | "20% of Sanyo training set";   |
+|                             |                                     |                  | days not stated (~26-52        |
+|                             |                                     |                  | derived, not reported)         |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| target_data_fraction        | 0.20                                | §4.3             | "only 20 % of the Sanyo        |
+|                             |                                     |                  | training dataset is provided"  |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| budget_varied               | yes                                 | §4.3, Tables 3–4 | Zero-shot vs few-shot (20%)    |
+|                             |                                     |                  | compared                       |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| budget_range_tested         | 0 → 20% of training set (2 points)  | §4.3             | Table 3                        |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| baseline_type               | zero-shot | local-only              | §4.3, Tables 2,4 | Zero-shot TNPM baseline;       |
+|                             |                                     |                  | full-sample TNPM (Table 2) as  |
+|                             |                                     |                  | local-only                     |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| perf_at_min_budget          | R²=0.9108 (zero-shot, proposed)     | §4.3, Table 4    | "in the zero-sample scenario   |
+|                             |                                     |                  | ... R² of 91 %"                |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| perf_at_saturation          | R²=0.9736 (full Sanyo training)     | §4.1, Table 2    | Full-sample proposed R²=0.9736 |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                       | §4.3             | No "N days sufficient"         |
+|                             |                                     |                  | threshold                      |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| source_selection_method     | expert/manual                       | §3.2             | "selects two PV power plants   |
+|                             |                                     |                  | from different regions ... to  |
+|                             |                                     |                  | ensure dataset diversity"      |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| similarity_metric           | none                                | §3.2             | Selection by geographic        |
+|                             |                                     |                  | diversity, not computed        |
+|                             |                                     |                  | similarity                     |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| multi_source / source_count | yes / 2                             | §3.2             | Sanyo (Australia) + Sx (NW     |
+|                             |                                     |                  | China)                         |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| transfer_direction          | cross-site | cross-region |         | §3.2, §4.3       | Sx → Sanyo (different          |
+|                             | cross-climate                       |                  | continents/climates)           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| crossover_analyzed          | no                                  | §4.3             | No break-even vs local-only as |
+|                             |                                     |                  | target data grows              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| validation_scheme           | holdout                             | §3.2             | "chronologically split into    |
+|                             |                                     |                  | training, validation, and      |
+|                             |                                     |                  | testing sets in a 7:2:1 ratio" |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| statistical_test            | no                                  | §4               | None                           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| code_available              | no                                  | —                | No link                        |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| data_available              | proprietary                         | Data avail.      | "The authors do not have       |
+|                             |                                     |                  | permission to share data."     |
+|                             |                                     |                  | (Sanyo public; Sx not shared)  |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| reporting_completeness      | moderate                            | §4, Tables 2–4   | Hyperparams/splits/ablation    |
+|                             |                                     |                  | reported; seeds absent; "20%"  |
+|                             |                                     |                  | not given in days              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,               | §3.2, §4.1, §4.5 | —                              |
+|                             | forecast_target=PV-power,           |                  |                                |
+|                             | year=2026,                          |                  |                                |
+|                             | backbone_model=Transformer          |                  |                                |
+|                             | (Pegasus),                          |                  |                                |
+|                             | horizon=intra-hour|hourly|intra-day |                  |                                |
++-----------------------------+-------------------------------------+------------------+--------------------------------+

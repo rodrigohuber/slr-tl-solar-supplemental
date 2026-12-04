@@ -1,0 +1,149 @@
+7A5DVGKS - HU ET AL. 2026
+=========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U119                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Hu et al.                      | author line, p.1344                 |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "2026 IEEE 15th Data Driven Control |
+|                           |                                | and Learning Systems Conference"    |
+|                           |                                | p.1344                              |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "Accurate short-term photovoltaic   |
+|                           |                                | (PV) power forecasting is           |
+|                           |                                | critical..." p.1344                 |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "is the PV power 24 hours earlier"  |
+|                           |                                | (24 h persistence reference used to |
+|                           |                                | define easy/hard test samples,      |
+|                           |                                | p.1347). Horizon never stated in    |
+|                           |                                | words; Figs 3-4 show a 24 h         |
+|                           |                                | forecast window but values are not  |
+|                           |                                | read from plots. Low confidence     |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | Transformer                    | "The backbone is a Vision           |
+|                           |                                | Transformer (ViT) [25]." / "The     |
+|                           |                                | backbone is PatchTST [30]." p.1345  |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | multi-task                     | joint multi-plant training of one   |
+|                           |                                | shared model, applied unchanged to  |
+|                           |                                | an unseen plant: "one PV plant is   |
+|                           |                                | excluded from training and used     |
+|                           |                                | only for testing." p.1348           |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | NR                             | not stated                          |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | same inputs (PV, Himawari-9, ERA5)  |
+|                           |                                | for all plants, p.1346-1347         |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | 4 PV plants in one Chinese     | "Historical PV power data come from |
+|                           | province (~60,000 km2), Nov    | five PV plants in a Chinese         |
+|                           | 2023 - Nov 2024, hourly;       | province covering about 60,000      |
+|                           | multimodal (PV power,          | square kilometers." p.1346; "They   |
+|                           | Himawari-9 imagery, ERA5)      | span November 2023 to November 2024 |
+|                           |                                | and are downsampled to 60-minute    |
+|                           |                                | resolution." p.1347                 |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | 1 held-out PV plant of the     | "one PV plant is excluded from      |
+|                           | same five (which one not       | training and used only for          |
+|                           | stated)                        | testing." p.1348                    |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Zero-shot on a held-out plant, | "Table 3 shows that MIF-PV improves |
+|                           | MIF-PV MAE/RMSE 0.0425/0.0856  | MAE/RMSE by 17.1%/13.3% over        |
+|                           | vs FusionSF 0.0512/0.0987      | FusionSF." p.1348; Table 3 values   |
+|                           | (-17.1%/-13.3%); gains largest | p.1348                              |
+|                           | in hard (volatile) conditions  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | zero-shot (0 target data)      | "excluded from training and used    |
+|                           |                                | only for testing" p.1348            |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 0                              | zero-shot                           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0                              | zero-shot                           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | no target budget reported           |
+|                           |                                | (zero-shot)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | single zero-shot arm                |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | zero-shot                      | comparators in the transfer test    |
+|                           |                                | are other models under the same     |
+|                           |                                | zero-shot protocol: "We compare     |
+|                           |                                | MIF-PV with FusionSF and PatchTST,  |
+|                           |                                | the best multimodal and time-series |
+|                           |                                | baselines." p.1348                  |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | Table 3 MAE/RMSE on normalised      |
+|                           |                                | power, p.1348                       |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | MAE 0.0425 (RMSE 0.0856),      | Table 3 "MIF-PV 0.0425 0.0856"      |
+|                           | zero-shot, all test samples    | p.1348                              |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "For zero-shot evaluation, one | verified                            |
+|                           | PV plant is excluded from      |                                     |
+|                           | training and used only for     |                                     |
+|                           | testing." (§4.3, p.1348)       |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | remaining four plants, no selection |
+|                           |                                | described                           |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | four source plants pooled           |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 4                              | five plants minus one held out      |
+|                           |                                | (p.1346, p.1348)                    |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | "indicating better transfer of      |
+|                           |                                | spatio-temporal and cross-modal     |
+|                           |                                | patterns to new sites" p.1348       |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | persistence | non-TL ML |      | "and statistical baselines          |
+|                           | naive                          | Persistence [2] and Mean, using MAE |
+|                           |                                | and RMSE." p.1347; PatchTST,        |
+|                           |                                | Autoformer, DLinear, FusionSF,      |
+|                           |                                | CrossViVit (Table 2)                |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | NR                             | train/test split not described;     |
+|                           |                                | only "we split test samples into    |
+|                           |                                | easy and hard scenarios" p.1347     |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | RMSE                     | "using MAE and RMSE." p.1347        |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | proprietary                    | plant data from "real-world         |
+|                           |                                | industrial data" p.1344; ERA5 and   |
+|                           |                                | Himawari-9 are public but PV data   |
+|                           |                                | not released                        |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | no split dates/ratios, no           |
+|                           |                                | hyperparameters, no seeds, held-out |
+|                           |                                | plant not named, Table 3 sample     |
+|                           |                                | counts identical to Table 2         |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

@@ -1,0 +1,195 @@
+3RDU6M6M - ULLAH ET AL. 2026
+============================
+
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| #  | Field                     | Value                          | Verbatim evidence + page                         |
++====+===========================+================================+==================================================+
+| 1  | zotero_key                | U082                           | packet key                                       |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 2  | ref                       | Ullah et al.                   | title page, p.1                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 3  | year                      | 2026                           | "Sustainable Energy, Grids and Networks 48       |
+|    |                           |                                | (2026) 102548" (p.1)                             |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 4  | domain_type               | pv-power                       | "distributed photovoltaic (DPV) power            |
+|    |                           |                                | generation" (p.1)                                |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 5  | forecast_target           | PV-power                       | "the forecasting target is an H-dimensional      |
+|    |                           |                                | system-level DPV power sequence" (p.4)           |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 6  | horizon                   | intra-hour (<1h) | hourly      | "Heval = {15 min, 30 min, 1 h}." (p.4)           |
+|    |                           | (~1h)                          |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 7  | backbone_model            | hybrid                         | Dynamic graph attention + multi-scale temporal   |
+|    |                           |                                | self-attention fusion + stacked LSTM: "The       |
+|    |                           |                                | proposed model integrates DGA, MSTF, a           |
+|    |                           |                                | lightweight stacked LSTM, and dual-level         |
+|    |                           |                                | gradient-reversal-based adversarial adaptation"  |
+|    |                           |                                | (p.15)                                           |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 8  | tl_class_primary          | domain-adapt                   | "Cross-domain transferability is achieved        |
+|    |                           |                                | through a gradient-reversal-based adversarial    |
+|    |                           |                                | mechanism that reduces source-target             |
+|    |                           |                                | discrepancies." (p.1)                            |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 9  | tl_class_secondary        | fine-tuning                    | "In Stage C, the adapted encoder and forecasting |
+|    |                           |                                | head are fine-tuned using labeled target-domain  |
+|    |                           |                                | samples" (p.9)                                   |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 10 | tl_setting                | inductive                      | Target labels are used (Stage C). Stage B alone  |
+|    |                           |                                | is unsupervised alignment.                       |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 11 | feature_space             | homogeneous                    | The same d variables in both domains; only the   |
+|    |                           |                                | site counts differ: "Node-level alignment does   |
+|    |                           |                                | not require one-to-one correspondence between    |
+|    |                           |                                | source and target PV sites." (p.4)               |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 12 | source_domain             | DKASC Yulara (Australia),      | p.8, Table 1 + §4.4.2 quote above                |
+|    |                           | Desert Gardens region: 5 PV    |                                                  |
+|    |                           | sites, 1058.4 kW array, 5-min  |                                                  |
+|    |                           | data, 10/06/2020–31/12/2024    |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 13 | target_domain             | DKASC Yulara, Sails region: 7  | p.8, Table 1 + §4.4.2                            |
+|    |                           | PV sites, 22.56 kW array;      |                                                  |
+|    |                           | system-level DPV power, 5-min  |                                                  |
+|    |                           | data, 01/05/2022–30/09/2024    |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 14 | headline_result           | Pretrain → dual-level GRL      | "For the 15-min, 30-min, and 1-h horizons, the   |
+|    |                           | adaptation → fine-tune: 15-min | proposed model achieves MSE values of 0.0013,    |
+|    |                           | RMSE 0.0357 (normalised power) | 0.0034, and 0.0068, respectively. The            |
+|    |                           | vs 0.0853 source-only, 0.0802  | corresponding RMSE values are 0.0357, 0.0583,    |
+|    |                           | target-only, 0.1085 pooled     | and 0.0765" (p.10); Table 4 (p.10)               |
+|    |                           | joint, 0.0806 LSTM transfer.   |                                                  |
+|    |                           | With 1% of target labels RMSE  |                                                  |
+|    |                           | 0.0639.                        |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 15 | adaptation_regime         | swept                          | §5.2 sweeps 80/20/10/5/1% target labels, and a   |
+|    |                           |                                | zero-shot (source-only) arm is reported          |
+|    |                           |                                | (p.10–12)                                        |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 16 | target_data_days          | 707                            | Derived: the main configuration uses the 80%     |
+|    |                           |                                | chronological training share of the target       |
+|    |                           |                                | period 01/05/2022–30/09/2024 (884 days); 0.8 ×   |
+|    |                           |                                | 884 ≈ 707 days. The paper does not report        |
+|    |                           |                                | missing-data gaps. Eq. (41), p.8: train : val :  |
+|    |                           |                                | test = 80 : 10 : 10, chronological               |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 17 | target_data_fraction      | 0.8                            | "The original 80% target-training setting was    |
+|    |                           |                                | used as the reference full-data setting" (p.11)  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 18 | target_data_unit_raw      | fraction                       | Budgets are reported as percentages: "reduced    |
+|    |                           |                                | labeled target data ratios of [ρ ∈] {20%, 10%,   |
+|    |                           |                                | 5%, 1%}" (p.11)                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 19 | budget_varied             | yes                            | "{20%, 10%, 5%, 1%} were further considered. For |
+|    |                           |                                | all experiments, the source domain training set  |
+|    |                           |                                | and the held-out target-domain test set were     |
+|    |                           |                                | kept unchanged to ensure a fair evaluation."     |
+|    |                           |                                | (p.11)                                           |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 20 | budget_range_tested       | 0 (zero-shot, Method-2         | p.10 (Method-2), p.11–12 (Table 5). Days derived |
+|    |                           | source-only) -> ~707 days      | as ρ × 884 days (see judgement call 2)           |
+|    |                           | (80%) (6 points: 0, 1%, 5%,    |                                                  |
+|    |                           | 10%, 20%, 80%; 1% ≈ 9 days,    |                                                  |
+|    |                           | 20% ≈ 177 days)                |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 21 | baseline_type             | source-only | local-only |     | Method-2 source-only, Method-3 target-only       |
+|    |                           | full-data                      | (p.10). The Table 5 deltas are vs the 80%        |
+|    |                           |                                | full-data setting (p.12).                        |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 22 | metric                    | RMSE                           | Table 5 (p.12). The values are on normalised     |
+|    |                           |                                | power (Fig. 5 "Normalized DPV power"), but the   |
+|    |                           |                                | paper calls the metric RMSE, not nRMSE.          |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 23 | perf_at_min_budget        | 0.0853 (RMSE, 15-min,          | Table 4 (p.10); "the RMSE increases from 0.0357  |
+|    |                           | zero-shot Method-2); 0.0639 at | to 0.0539, 0.0567, 0.0617, and 0.0639 under the  |
+|    |                           | 1% target labels               | 20%, 10%, 5%, and 1% settings, respectively"     |
+|    |                           |                                | (p.11)                                           |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 24 | perf_at_saturation        | 0.0357 (RMSE, 15-min, at 80% = | Table 5 (p.12)                                   |
+|    |                           | largest budget tested; no      |                                                  |
+|    |                           | plateau characterised)         |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 25 | enough_threshold_reported | none-reported                  | Only robustness language: "Nevertheless, the     |
+|    |                           |                                | proposed method does not exhibit severe          |
+|    |                           |                                | performance collapse even under the extremely    |
+|    |                           |                                | limited 1% setting." (p.12)                      |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 26 | budget_evidence_quote     | see the CSV                    | "The original 80% target-training setting was    |
+|    |                           |                                | used as the reference full-data setting, while   |
+|    |                           |                                | reduced labeled target data ratios of [ρ ∈]      |
+|    |                           |                                | {20%, 10%, 5%, 1%} were further considered." +   |
+|    |                           |                                | "Compared with the original 80% target-training  |
+|    |                           |                                | setting, the RMSE increases from 0.0357 to       |
+|    |                           |                                | 0.0539, 0.0567, 0.0617, and 0.0639 under the     |
+|    |                           |                                | 20%, 10%, 5%, and 1% settings, respectively."    |
+|    |                           |                                | (§5.2, p.11)                                     |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 27 | source_selection_method   | expert/manual                  | One source region chosen by the authors, with no |
+|    |                           |                                | selection procedure stated: "The two domains     |
+|    |                           |                                | differ substantially in array capacity, number   |
+|    |                           |                                | of panels, site configuration, and statistical   |
+|    |                           |                                | generation behavior, providing a representative  |
+|    |                           |                                | cross-site domain adaptation setting for         |
+|    |                           |                                | evaluating transferability." (p.8)               |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 28 | similarity_metric         | none                           | MMD is computed only after the fact as a         |
+|    |                           |                                | diagnostic (p.12, Table 6), not to guide         |
+|    |                           |                                | transfer                                         |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 29 | multi_source              | no                             | A single source domain (one region of 5 sites)   |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 30 | source_count              | 1                              | One source domain (5 sites inside it)            |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 31 | transfer_direction        | cross-site                     | "providing a representative cross-site domain    |
+|    |                           |                                | adaptation setting" (p.8)                        |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 32 | crossover_analyzed        | no                             | Target-only (Method-3) is run only at the 80%    |
+|    |                           |                                | budget, so there is no TL-vs-local comparison as |
+|    |                           |                                | the data grows                                   |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 33 | baselines_compared        | local-only | non-TL ML | other | Method-3 target-only. SOTA models LSTM-TCN,      |
+|    |                           |                                | ST-GNN, DEST-GNN, Optimal-Graph GCN (p.13, Table |
+|    |                           |                                | 7). Other: source-only, pooled joint training,   |
+|    |                           |                                | LSTM transfer (p.10). No persistence.            |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 34 | validation_scheme         | holdout                        | Chronological 80:10:10: "To avoid temporal       |
+|    |                           |                                | leakage, each dataset in Eq. (40) is divided     |
+|    |                           |                                | chronologically according to Eq. (41):" (p.8)    |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 35 | metrics                   | RMSE | MAE | other             | MSE, RMSE, MAE, PPE (%), Recall (Table 3, p.9)   |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 36 | statistical_test          | no                             | No significance test, repeated runs or variance  |
+|    |                           |                                | reported                                         |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 37 | code_available            | yes (link)                     | "The code, environment files, and data access    |
+|    |                           |                                | instructions required to reproduce the           |
+|    |                           |                                | experiments are publicly available at"           |
+|    |                           |                                | https://github.com/Drshafqat99/DPV-Dual-Level-DA |
+|    |                           |                                | (p.15; the URL is split across a line in the     |
+|    |                           |                                | PDF)                                             |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 38 | data_available            | yes (public)                   | "while the DPV dataset is available from the DKA |
+|    |                           |                                | Solar Center data portal [48]." (p.15).          |
+|    |                           |                                | Contradicted by the boilerplate "Data will be    |
+|    |                           |                                | made available upon request." (p.15)             |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 41 | reporting_completeness    | moderate                       | Reported: splits, learning rate and epochs ("The |
+|    |                           |                                | Adam optimizer was used with an initial learning |
+|    |                           |                                | rate of [3×10^-4]", p.8). Code released.         |
+|    |                           |                                | Missing: batch size ("The same batch size and    |
+|    |                           |                                | validation protocol were applied across all      |
+|    |                           |                                | compared methods.", p.8, value not given), loss  |
+|    |                           |                                | weights α/β1/β2/λ/λ_grad/λ_SDTW, look-back T,    |
+|    |                           |                                | seeds, number of runs, the input feature list,   |
+|    |                           |                                | the normalisation method, and how the ρ subsets  |
+|    |                           |                                | were drawn.                                      |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27          | —                                                |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 44 | extraction_date           | 2026-10-27                     | —                                                |
++----+---------------------------+--------------------------------+--------------------------------------------------+
+| 45 | qc_status                 | RULED by the first author      | —                                                |
+|    |                           | 2026-10-27; opus-blind +       |                                                  |
+|    |                           | quotes verified                |                                                  |
++----+---------------------------+--------------------------------+--------------------------------------------------+

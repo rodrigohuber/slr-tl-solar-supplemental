@@ -1,0 +1,81 @@
+JHGQSKP2 — ZHANG (2023)
+=======================
+
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| Field                       | Value                          | Section   | Evidence                       |
++=============================+================================+===========+================================+
+| tl_class_primary            | fine-tuning                    | §II.C     | "freeze the parameters of      |
+|                             |                                |           | different layers... train and  |
+|                             |                                |           | finetune the parameters of     |
+|                             |                                |           | other layers of model MT2...   |
+|                             |                                |           | with the data of photovoltaic  |
+|                             |                                |           | power station B"               |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| tl_class_secondary          | feature-repr                   | §II.C     | MT1 step: "add a new trainable |
+|                             |                                |           | layer on the top of the model  |
+|                             |                                |           | MS... freeze these layers,     |
+|                             |                                |           | then train the new layer"      |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| tl_setting                  | inductive                      | §II.B     | Labeled regression; target     |
+|                             |                                |           | labels used                    |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| adaptation_regime           | swept                          | §III.C    | "set the target domain of      |
+|                             |                                |           | different lengths for 3 to 39  |
+|                             |                                |           | days, with an interval of 3    |
+|                             |                                |           | days"                          |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| target_data_days            | 3-39 (swept; 9-day focal)      | §III.C    | reported                       |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| target_data_fraction        | NR                             | §III.C    | Target total pool not stated   |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| budget_varied               | yes                            | §III.C    | 13 budget levels               |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| budget_range_tested         | 3 → 39 days (13 points, 3-day  | §III.C    | reported                       |
+|                             | steps)                         |           |                                |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| baseline_type               | local-only                     | §III.C    | "Train the LSTM model directly |
+|                             |                                |           | using the above target domain  |
+|                             |                                |           | data... model MD"              |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| perf_at_min_budget          | MAPE 36.17% (deep transfer,    | Table II  | reported (smallest tabulated   |
+|                             | 9-day)                         |           | budget)                        |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| perf_at_saturation          | NR (TL ~= direct at 30 days,   | §III.C    | "no different... at 30 days"   |
+|                             | qualitative)                   |           |                                |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| enough_threshold_reported   | qualitative                    | §III.C    | "especially advantageous       |
+|                             |                                |           | when... less than 21 days"     |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| source_selection_method     | expert/manual                  | §III.C    | Three stations chosen;         |
+|                             |                                |           | distance rationale post-hoc    |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| similarity_metric           | geographic-distance            | §III.C    | "accuracy... decreases as the  |
+|                             |                                |           | distance between source and    |
+|                             |                                |           | target increases"              |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| multi_source / source_count | yes / 3                        | §III.C    | station08/00/01 each used      |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| transfer_direction          | cross-site                     | §II.C     | Different physical PV stations |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| crossover_analyzed          | yes                            | §III.C    | "basically no different        |
+|                             |                                |           | from... direct prediction at   |
+|                             |                                |           | 30 days" — explicit break-even |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| validation_scheme           | holdout                        | §III.A    | "first 240 days... training    |
+|                             |                                |           | set, last 60 days as test"     |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| statistical_test            | no                             | —         | None                           |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| code_available              | no                             | —         | None                           |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| data_available              | yes (public)                   | §III.A    | "Hebei open source             |
+|                             |                                |           | photovoltaic and               |
+|                             |                                |           | meteorological data [21]"      |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| reporting_completeness      | moderate                       | §II-III   | Hyperparams (Table I); no      |
+|                             |                                |           | seeds; normalization scope     |
+|                             |                                |           | ambiguous                      |
++-----------------------------+--------------------------------+-----------+--------------------------------+
+| Obvious                     | pv-power, PV-power, 2023,      | §I,§III.B | —                              |
+|                             | RNN/LSTM/GRU, day-ahead        |           |                                |
++-----------------------------+--------------------------------+-----------+--------------------------------+

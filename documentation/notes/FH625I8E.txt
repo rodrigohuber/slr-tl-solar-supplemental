@@ -1,0 +1,150 @@
+FH625I8E - DUBE ET AL. 2026
+===========================
+
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| #  | Field                     | Value                                                  | Verbatim evidence + page                               |
++====+===========================+========================================================+========================================================+
+| 1  | zotero_key                | U048                                                   | packet key                                             |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 2  | ref                       | Dube et al.                                            | "Devilliers Dube a ,∗, Yu Xiang b,c, Werner van        |
+|    |                           |                                                        | Westering c, Fedja Zdrnja c, Koen Kok b, Nirvana       |
+|    |                           |                                                        | Meratnia a" (p.1)                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 3  | year                      | 2026                                                   | "Energy Reports 16 (2026) 109594" (p.1)                |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 4  | domain_type               | pv-power                                               | "power generation from rooftop PV systems" (p.5); PV   |
+|    |                           |                                                        | 1–4 from BRD (Table 3, p.11)                           |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 5  | forecast_target           | PV-power                                               | "BRD (Ruddick et al., 2024) PV 1–4, BESS 1–4 Solar,    |
+|    |                           |                                                        | Battery 15 min 8736" (Table 3, p.11)                   |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 6  | horizon                   | multi-day (>24h)                                       | "For the WPuQ, ZHC, and BRD datasets, this corresponds |
+|    |                           |                                                        | to a 48-hour forecast horizon" (p.11)                  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 7  | backbone_model            | Transformer                                            | Best TSFM and the headline TL model is Timer-XL:       |
+|    |                           |                                                        | "Timer-XL, an extension of the Timer model (Liu et     |
+|    |                           |                                                        | al., 2024) pretrained on over 1 billion time points"   |
+|    |                           |                                                        | (p.10); all 5 TSFMs are transformer-based (TimeGPT     |
+|    |                           |                                                        | "based on the Vanilla Transformer architecture",       |
+|    |                           |                                                        | TimesFM "decoder-only", MOIRAI "masked encoder-based   |
+|    |                           |                                                        | universal time series forecasting transformer",        |
+|    |                           |                                                        | Chronos "transformer-based language model") (pp.9–10)  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 8  | tl_class_primary          | feature-repr                                           | Pretrained weights reused, not updated: "We use these  |
+|    |                           |                                                        | models without any fine-tuning or task-specific        |
+|    |                           |                                                        | adaptation." (p.6)                                     |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 9  | tl_class_secondary        | none                                                   | no generative/augmentation component                   |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 10 | tl_setting                | NR                                                     | the paper does not frame the TSFM use in               |
+|    |                           |                                                        | inductive/transductive terms                           |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 11 | feature_space             | homogeneous                                            | univariate PV series fed to TSFMs pretrained on time   |
+|    |                           |                                                        | series: "Forecasts were generated directly from the    |
+|    |                           |                                                        | pre-trained model outputs using standardized inputs."  |
+|    |                           |                                                        | (p.6)                                                  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 12 | source_domain             | Generic large-scale time-series pretraining corpora of | "time series foundation models (TSFMs) were trained on |
+|    |                           | 5 TSFMs (TimeGPT, TimesFM, MOIRAI, Chronos, Timer-XL)  | massive, diverse time series datasets" (p.3)           |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 13 | target_domain             | 4 residential PV installations, Belgian Residential    | "four physical replicas of a house electrical circuit, |
+|    |                           | Data (BRD), 15-min, Jan–Mar 2024, Belgium              | each outfitted with a BESS, a PV installation" (p.11)  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 14 | headline_result           | Zero-shot Timer-XL was the best TSFM on PV (MAE        | "Timer-XL consistently achieved the lowest MAE and     |
+|    |                           | 0.061–0.066 normalized, PV 1–4, 100% sampling), but    | RMSE across most domains, particularly excelling on PV |
+|    |                           | the target-trained LightGBM was lower still            | data" (p.14); Table A.9 (p.30) Timer-XL 100% MAE PV1–4 |
+|    |                           | (0.049–0.050).                                         | = 0.065 0.061 0.063 0.066; Table A.4 (p.25) LightGBM   |
+|    |                           |                                                        | 100% MAE PV1–4 = 0.050 0.049 0.049 0.050               |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 15 | adaptation_regime         | zero-shot                                              | "We use these models without any fine-tuning or        |
+|    |                           |                                                        | task-specific adaptation." (p.6)                       |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 16 | target_data_days          | 0                                                      | zero-shot; no target data used to adapt weights (p.6). |
+|    |                           |                                                        | The ~88-day history (1 Jan–29 Mar 2024) trains only    |
+|    |                           |                                                        | the non-TL models; how much of it enters as TSFM input |
+|    |                           |                                                        | context is not stated                                  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 17 | target_data_fraction      | 0                                                      | as above                                               |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 18 | target_data_unit_raw      | NR                                                     | no adaptation budget reported (zero-shot)              |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 19 | budget_varied             | no                                                     | the only sweep is a temporal sub-sampling of           |
+|    |                           |                                                        | resolution "[100%, 50%, 33.33%, 25%]" (p.10); it       |
+|    |                           |                                                        | changes points per day, not days of target history,    |
+|    |                           |                                                        | and the TSFMs get 0 target training data at every rate |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 20 | budget_range_tested       | NA                                                     | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 21 | baseline_type             | local-only                                             | "compared them with that of trained statistical, ML,   |
+|    |                           |                                                        | and DL models" (p.6); trained on target-house data     |
+|    |                           |                                                        | (p.11)                                                 |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 22 | metric                    | MAE                                                    | "We evaluated the forecasting performance of the       |
+|    |                           |                                                        | models using the mean absolute error (MAE) and the     |
+|    |                           |                                                        | root mean squared error (RMSE)" (p.10); errors on      |
+|    |                           |                                                        | min-max normalized data: "where 𝑦𝑖 and ̂𝑦𝑖 are the     |
+|    |                           |                                                        | normalized ground truth and forecast values" (p.10)    |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 23 | perf_at_min_budget        | MAE 0.065 (normalized; Timer-XL zero-shot, PV 1, 100%  | Table A.9 (p.30), Timer-XL 100% MAE row: "0.062 0.038  |
+|    |                           | sampling; PV 1–4 range 0.061–0.066)                    | 0.063 0.060 0.034 0.065 0.061 0.063 0.066 0.066 0.148  |
+|    |                           |                                                        | 0.139 0.052" (columns SFH 19, LCL 33, ZHC 8, ZHC 9,    |
+|    |                           |                                                        | ZHC 43, PV 1–4, BESS 1–4)                              |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 24 | perf_at_saturation        | NR                                                     | single (zero) budget                                   |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 25 | enough_threshold_reported | none-reported                                          | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 26 | budget_evidence_quote     | "We use these models without any fine-tuning or        | p.6                                                    |
+|    |                           | task-specific adaptation." (Sec. 3.3, p.6)             |                                                        |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 27 | source_selection_method   | none/all-available                                     | off-the-shelf pretrained TSFMs; models chosen by "(i)  |
+|    |                           |                                                        | empirical performance in prior benchmarking studies    |
+|    |                           |                                                        | ... (ii) methodological diversity ... (iii) the        |
+|    |                           |                                                        | availability of stable and reproducible                |
+|    |                           |                                                        | implementations" (p.5); no source-domain selection     |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 28 | similarity_metric         | none                                                   | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 29 | multi_source              | yes                                                    | "trained on massive, diverse time series datasets"     |
+|    |                           |                                                        | (p.3)                                                  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 30 | source_count              | NR                                                     | not stated                                             |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 31 | transfer_direction        | cross-variable                                         | generic multi-domain time series → residential PV      |
+|    |                           |                                                        | power (no site/time axis); see judgement call 4        |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 32 | crossover_analyzed        | no                                                     | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 33 | baselines_compared        | naive | non-TL ML | local-only                         | "Naive Drift ... Naive MA" (p.6); LightGBM, KNN, ARIMA |
+|    |                           |                                                        | and 20 DL models trained on target data (pp.6–9, 11)   |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 34 | validation_scheme         | holdout                                                | "we designed the training set as {𝑋𝑡}𝑇−𝐻 𝑡=1 and the   |
+|    |                           |                                                        | test set as {𝑋𝑡}𝑇 𝑡=𝑇−𝐻+1" (p.10): last-H temporal     |
+|    |                           |                                                        | holdout                                                |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 35 | metrics                   | MAE | RMSE                                             | p.10                                                   |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 36 | statistical_test          | yes (Diebold–Mariano)                                  | "we applied the Diebold–Mariano (DM) test to all       |
+|    |                           |                                                        | pairwise model comparisons for each dataset and        |
+|    |                           |                                                        | forecasting target" (p.14)                             |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 37 | code_available            | yes                                                    | "The source code is publicly available at              |
+|    |                           | (https://github.com/dcdube/Forecast-Models-Evaluation) | https://github.com/dcdube/Forecast-Models-Evaluation." |
+|    |                           |                                                        | (p.1)                                                  |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 38 | data_available            | yes (public)                                           | "All the data used is publicly available." (p.18)      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 41 | reporting_completeness    | moderate                                               | splits, seeds ("executed each experiment 10 times,     |
+|    |                           |                                                        | each with a different starting seed", p.10), default   |
+|    |                           |                                                        | hyperparameters and metrics reported, code public;     |
+|    |                           |                                                        | TSFM checkpoints/sizes and context length for the      |
+|    |                           |                                                        | zero-shot input are not stated ("using standardized    |
+|    |                           |                                                        | inputs", p.6)                                          |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 43 | extracted_by              | opus-blind-2026-10-27                                  | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 44 | extraction_date           | 2026-10-27                                             | —                                                      |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+
+| 45 | qc_status                 | RULED by the first author 2026-10-27; opus-blind +     | —                                                      |
+|    |                           | quotes verified                                        |                                                        |
++----+---------------------------+--------------------------------------------------------+--------------------------------------------------------+

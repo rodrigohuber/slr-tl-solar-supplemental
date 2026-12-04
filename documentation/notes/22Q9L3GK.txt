@@ -1,0 +1,104 @@
+22Q9L3GK — KHAN ET AL. (2023)
+=============================
+
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| Field                       | Value                                         | Section        | Evidence (verbatim quote; "—"  |
+|                             |                                               |                | for obvious fields)            |
++=============================+===============================================+================+================================+
+| tl_class_primary            | fine-tuning                                   | §4.7–4.8       | "during the fine-tuning stage, |
+|                             |                                               |                | the models are adapted to the  |
+|                             |                                               |                | intricacies of the target      |
+|                             |                                               |                | datasets. This step involves   |
+|                             |                                               |                | updating the model's internal  |
+|                             |                                               |                | representations and weights    |
+|                             |                                               |                | while preserving essential     |
+|                             |                                               |                | domain knowledge extracted     |
+|                             |                                               |                | from the source tasks."        |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| tl_class_secondary          | none                                          | §4.7–4.8       | No secondary TL mechanism      |
+|                             |                                               |                | described                      |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| tl_setting                  | transductive                                  | §4.7           | Authors self-label as          |
+|                             |                                               |                | transductive: "In TTL, both    |
+|                             |                                               |                | labeled training sets and      |
+|                             |                                               |                | unlabeled test sets are used   |
+|                             |                                               |                | to train a model" — note:      |
+|                             |                                               |                | implementation is effectively  |
+|                             |                                               |                | inductive fine-tuning          |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| adaptation_regime           | full                                          | §4.8           | "70% allocated for model       |
+|                             |                                               |                | training" — full target data   |
+|                             |                                               |                | used for fine-tuning; no       |
+|                             |                                               |                | small-budget regime studied    |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| target_data_days            | NR                                            | §4.8           | "datasets are meticulously     |
+|                             |                                               |                | divided into training and      |
+|                             |                                               |                | testing subsets, with 70%      |
+|                             |                                               |                | allocated for model training"  |
+|                             |                                               |                | — no day count                 |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| target_data_fraction        | NR                                            | §4.8           | 70/30 split reported but no    |
+|                             |                                               |                | total length in days to derive |
+|                             |                                               |                | fraction                       |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| budget_varied               | no                                            | §4.8, §5       | Single fixed 70/30 split; no   |
+|                             |                                               |                | budget sweep                   |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| budget_range_tested         | NA                                            | §4.8           | Only one split                 |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| baseline_type               | source-only                                   | §5.1           | Table 5 (non-TTL on sites 1–4) |
+|                             |                                               |                | vs Table 6 (TTL on sites 5–8); |
+|                             |                                               |                | no local-only or zero-shot     |
+|                             |                                               |                | baseline                       |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| perf_at_min_budget          | 0.27% avg RMSE                                | §6             | "The average RMSE achieved by  |
+|                             |                                               |                | TKCBL in all datasets is       |
+|                             |                                               |                | 0.27%"; single budget          |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| perf_at_saturation          | NR                                            | —              | No saturation analysis         |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| enough_threshold_reported   | none-reported                                 | §4.8, §5       | No sufficiency analysis        |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| source_selection_method     | none/all-available                            | §4.8           | All four source sites used     |
+|                             |                                               |                | without selection criterion    |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| similarity_metric           | none                                          | §3–4           | No similarity metric applied   |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| multi_source / source_count | yes / 4                                       | §4.8           | "we curate four source tasks,  |
+|                             |                                               |                | each associated with a unique  |
+|                             |                                               |                | PV dataset"                    |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| transfer_direction          | cross-site | cross-region                     | §3             | "located in North, Central,    |
+|                             |                                               |                | and Northwest China to ensure  |
+|                             |                                               |                | the representation of diverse  |
+|                             |                                               |                | climate zones and geographic   |
+|                             |                                               |                | locations"                     |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| crossover_analyzed          | no                                            | §5             | No break-even analysis TTL vs  |
+|                             |                                               |                | local-only                     |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| validation_scheme           | holdout                                       | §4.8           | "70% allocated for model       |
+|                             |                                               |                | training ... remaining 30%" —  |
+|                             |                                               |                | simple holdout, no temporal    |
+|                             |                                               |                | blocking stated                |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| statistical_test            | yes (Granger Causality Test)                  | §5.3           | GCT applied (Table 8); tests   |
+|                             |                                               |                | feature causality, not         |
+|                             |                                               |                | forecast-comparison            |
+|                             |                                               |                | significance                   |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| code_available              | no                                            | §6             | No code link provided          |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| data_available              | yes (public)                                  | §3.1, Ref [30] | Chinese State Grid dataset,    |
+|                             |                                               |                | public domain                  |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| reporting_completeness      | high                                          | §4–5           | Total duration NR, resolution  |
+|                             |                                               |                | NR, random-vs-temporal split   |
+|                             |                                               |                | NR, seeds NR, TTL fine-tuning  |
+|                             |                                               |                | epochs/hyperparams NR          |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,                         | §1.1, §4       | —                              |
+|                             | forecast_target=PV-power, year=2023,          |                |                                |
+|                             | backbone_model=hybrid (CNN+BiLSTM),           |                |                                |
+|                             | horizon=intra-hour|hourly|intra-day|day-ahead |                |                                |
++-----------------------------+-----------------------------------------------+----------------+--------------------------------+

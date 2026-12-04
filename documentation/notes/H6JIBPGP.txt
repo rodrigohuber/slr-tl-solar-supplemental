@@ -1,0 +1,80 @@
+H6JIBPGP — ZHENG ET AL. (2024)
+==============================
+
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Field                       | Value                          | Section     | Evidence                       |
++=============================+================================+=============+================================+
+| tl_class_primary            | feature-repr                   | §3.2        | Source model weights frozen,   |
+|                             |                                |             | applied to target via met      |
+|                             |                                |             | inputs                         |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_class_secondary          | instance                       | §3.3        | Combination weights θ          |
+|                             |                                |             | optimized via daily-total      |
+|                             |                                |             | constraint                     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| tl_setting                  | inductive                      | §3.2        | Target daily totals available; |
+|                             |                                |             | tasks differ                   |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §3.2        | Generation models applied      |
+|                             |                                |             | directly; no target power      |
+|                             |                                |             | time-series used               |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_days            | NR                             | §4.1        | No target power time-series;   |
+|                             |                                |             | daily totals not quantified in |
+|                             |                                |             | days                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| target_data_fraction        | NR                             | —           | No target time-series budget   |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_varied               | no (CORRECTED)                 | §4.4        | Swept axis is                  |
+|                             |                                |             | monitored-station proportion   |
+|                             |                                |             | (source coverage), not target  |
+|                             |                                |             | data                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| budget_range_tested         | NA (CORRECTED)                 | —           | —                              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| baseline_type               | zero-shot | source-only        | §4.3        | Approach R = proportional      |
+|                             |                                |             | scaling (source-only           |
+|                             |                                |             | zero-shot)                     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_min_budget          | NR                             | §4.4        | Not tabulated numerically      |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| perf_at_saturation          | NR (CORRECTED)                 | —           | Tied to source-coverage sweep, |
+|                             |                                |             | not target budget              |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| enough_threshold_reported   | none-reported (CORRECTED)      | §4.4        | 30% inflection is source       |
+|                             |                                |             | coverage, not target-data days |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| source_selection_method     | similarity-metric              | §3.1        | Weights minimize daily error;  |
+|                             |                                |             | correlated stations weighted   |
+|                             |                                |             | higher                         |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| similarity_metric           | statistical-correlation        | §3.1        | Correlation of met             |
+|                             |                                |             | features/errors (Fig.4)        |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| multi_source / source_count | yes / 3                        | Table 1     | 3 monitored stations (Region 1 |
+|                             |                                |             | base case)                     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| transfer_direction          | cross-site                     | §3.2        | Monitored → unmonitored within |
+|                             |                                |             | county                         |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| crossover_analyzed          | no (CORRECTED)                 | §4.4        | Inflection over source         |
+|                             |                                |             | coverage, not target-data      |
+|                             |                                |             | break-even                     |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| validation_scheme           | holdout                        | §4.1        | 80/10/10; 31 random test days  |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| statistical_test            | no                             | —           | None                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| code_available              | no                             | —           | None                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| data_available              | on-request                     | Data Avail. | "Data will be made available   |
+|                             |                                |             | on request"                    |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| reporting_completeness      | moderate                       | §4.1-4.5    | Splits/metrics; final          |
+|                             |                                |             | hyperparams not tabulated, no  |
+|                             |                                |             | seed                           |
++-----------------------------+--------------------------------+-------------+--------------------------------+
+| Obvious                     | pv-power, PV-power, 2024,      | §2.1,§4.1   | —                              |
+|                             | hybrid (MLP+XGBoost+SSA),      |             |                                |
+|                             | intra-hour                     |             |                                |
++-----------------------------+--------------------------------+-------------+--------------------------------+

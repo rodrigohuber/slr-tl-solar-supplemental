@@ -1,0 +1,178 @@
+NCV9EIBN - TORTORA ET AL. 2026
+==============================
+
++---------------------------+--------------------------------+----------------------------------------+
+| Field                     | Value                          | Verbatim evidence (page)               |
++===========================+================================+========================================+
+| zotero_key                | U114                           | packet key                             |
++---------------------------+--------------------------------+----------------------------------------+
+| ref                       | Tortora et al.                 | p. 1                                   |
++---------------------------+--------------------------------+----------------------------------------+
+| year                      | 2026                           | "PUBLISHED 14 July 2026" (p. 1)        |
++---------------------------+--------------------------------+----------------------------------------+
+| domain_type               | pv-power                       | p. 1 title                             |
++---------------------------+--------------------------------+----------------------------------------+
+| forecast_target           | PV-power                       | "Each window serves as an input        |
+|                           |                                | sample, paired with target values      |
+|                           |                                | corresponding to the aggregated PV     |
+|                           |                                | energy production for the subsequent   |
+|                           |                                | 24-hour period." (p. 5). Qualifier:    |
+|                           |                                | hourly energy normalised by kWp        |
+|                           |                                | (specific yield).                      |
++---------------------------+--------------------------------+----------------------------------------+
+| horizon                   | day-ahead (~24h)               | p. 10 quote; wahead = 24 hourly steps  |
++---------------------------+--------------------------------+----------------------------------------+
+| backbone_model            | Transformer                    | "The model is fed with historical PV   |
+|                           |                                | data and historical and future weather |
+|                           |                                | covariates through a multi-level joint |
+|                           |                                | fusion approach" (p. 1);               |
+|                           |                                | self-attention encoder, L = 3, h = 8   |
+|                           |                                | (p. 10)                                |
++---------------------------+--------------------------------+----------------------------------------+
+| tl_class_primary          | feature-repr                   | Zero-shot reuse of the Ausgrid-trained |
+|                           |                                | model with no weight update (p. 15     |
+|                           |                                | quote)                                 |
++---------------------------+--------------------------------+----------------------------------------+
+| tl_class_secondary        | none                           |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| tl_setting                | NR                             | not stated                             |
++---------------------------+--------------------------------+----------------------------------------+
+| feature_space             | NR                             | The paper does not describe the input  |
+|                           |                                | features available at the external     |
+|                           |                                | sites                                  |
++---------------------------+--------------------------------+----------------------------------------+
+| source_domain             | Ausgrid, 26 households summed, | "we selected only 26 out of 300        |
+|                           | Newcastle NSW (Cfa), Jul       | households with PV units spread over a |
+|                           | 2010-Jun 2012                  | 75-square-kilometer area and located   |
+|                           |                                | in 8 different zip codes within the    |
+|                           |                                | Newcastle region" (p. 4); "which falls |
+|                           |                                | within the Cfa (humid subtropical)     |
+|                           |                                | climate zone according to the          |
+|                           |                                | Köppen-Geiger classification" (p. 4)   |
++---------------------------+--------------------------------+----------------------------------------+
+| target_domain             | Hebei, Lisbon, Hong Kong,      | Table 4 (p. 15); "testing the model on |
+|                           | Stanford, Austin               | five publicly available PV generation  |
+|                           |                                | datasets, whose characteristics are    |
+|                           |                                | summarized in Table 4" (p. 15)         |
++---------------------------+--------------------------------+----------------------------------------+
+| headline_result           | best in 65% of cells vs own    | "MATNet exhibits strong zero-shot      |
+|                           | variants                       | generalization, consistently achieving |
+|                           |                                | the lowest errors on the majority of   |
+|                           |                                | external sites, attaining the best     |
+|                           |                                | performance in 65% of cases." (p. 15); |
+|                           |                                | Table 5 "AvgWins 65% 15% 0% 0% 0% 0%   |
+|                           |                                | 20%" (p. 16)                           |
++---------------------------+--------------------------------+----------------------------------------+
+| adaptation_regime         | zero-shot                      | "The model consistently achieved high  |
+|                           |                                | forecasting accuracy under substantial |
+|                           |                                | domain shifts without requiring        |
+|                           |                                | site-specific adaptation." (p. 17)     |
++---------------------------+--------------------------------+----------------------------------------+
+| target_data_days          | 0                              | same                                   |
++---------------------------+--------------------------------+----------------------------------------+
+| target_data_fraction      | 0                              | same                                   |
++---------------------------+--------------------------------+----------------------------------------+
+| target_data_unit_raw      | NR                             | no target budget reported              |
++---------------------------+--------------------------------+----------------------------------------+
+| budget_varied             | no                             |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| budget_range_tested       | NA                             |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| baseline_type             | source-only                    | The zero-shot comparators in Table 5   |
+|                           |                                | are only MATNet's own backbone         |
+|                           |                                | variants, all trained on Ausgrid and   |
+|                           |                                | applied zero-shot. No local-only or    |
+|                           |                                | in-domain model at the targets.        |
++---------------------------+--------------------------------+----------------------------------------+
+| metric                    | RMSE                           | Table 5                                |
++---------------------------+--------------------------------+----------------------------------------+
+| perf_at_min_budget        | normalised RMSE: Hebei 0.0763, | Table 5 (p. 16): "Hebei 0.0763 0.0438  |
+|                           | Lisbon 0.1768, Hong Kong       | 0.0853 0.0495", "Lisbon 0.1768         |
+|                           | 0.1089, Stanford 0.0668,       | 0.1099", "Stanford 0.0668 0.0398       |
+|                           | Austin 0.0832                  | 0.0710 0.0426". At Stanford the        |
+|                           |                                | w/o-DIL variant is better ("0.0613     |
+|                           |                                | 0.0360").                              |
++---------------------------+--------------------------------+----------------------------------------+
+| perf_at_saturation        | NR                             |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| enough_threshold_reported | none-reported                  |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| budget_evidence_quote     | see CSV                        | p. 15, p. 16                           |
++---------------------------+--------------------------------+----------------------------------------+
+| source_selection_method   | none/all-available             | single source dataset, no selection    |
++---------------------------+--------------------------------+----------------------------------------+
+| similarity_metric         | none                           |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| multi_source              | no                             | one aggregated Ausgrid series          |
++---------------------------+--------------------------------+----------------------------------------+
+| source_count              | 1                              |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| transfer_direction        | cross-site | cross-region |    | "the datasets are geographically       |
+|                           | cross-climate                  | diverse, covering four continents and  |
+|                           |                                | spanning different hemispheres" (p.    |
+|                           |                                | 15); climate quote above (p. 15). Also |
+|                           |                                | differs in capacity scale (6.3 to 6600 |
+|                           |                                | kWp), which has no vocabulary token.   |
++---------------------------+--------------------------------+----------------------------------------+
+| crossover_analyzed        | no                             |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| baselines_compared        | non-TL ML | other              | "The first pool of competitors         |
+|                           |                                | includes four well-established         |
+|                           |                                | statistical time series forecasting    |
+|                           |                                | models" (p. 10) = AutoARIMA, AutoCES,  |
+|                           |                                | NPTS, Theta (other); 4                 |
+|                           |                                | Ausgrid-specific ML/DL models plus     |
+|                           |                                | MATNet variants (non-TL ML). No        |
+|                           |                                | persistence model. MASE scales by      |
+|                           |                                | naive error but no naive forecast is a |
+|                           |                                | compared model.                        |
++---------------------------+--------------------------------+----------------------------------------+
+| validation_scheme         | holdout                        | "The test set contains timestamps      |
+|                           |                                | ranging from 1 July 2012 to 30 June    |
+|                           |                                | 2013." (p. 10). The 80-20 train/val    |
+|                           |                                | split method (random or chronological) |
+|                           |                                | is not stated.                         |
++---------------------------+--------------------------------+----------------------------------------+
+| metrics                   | RMSE | MAE | other             | RMSE, MAE, wMAPE, MASE (Sec. 5.2, p.   |
+|                           |                                | 10). wMAPE and MASE coded as other.    |
+|                           |                                | Zero-shot test reports RMSE and MAE    |
+|                           |                                | only.                                  |
++---------------------------+--------------------------------+----------------------------------------+
+| statistical_test          | yes (named)                    | "all observed differences are          |
+|                           |                                | statistically significant with a       |
+|                           |                                | p-value < 0.001, according to the      |
+|                           |                                | Diebold-Mariano test" (p. 11).         |
+|                           |                                | In-domain only; no test on the         |
+|                           |                                | zero-shot table.                       |
++---------------------------+--------------------------------+----------------------------------------+
+| code_available            | yes (link)                     | "The code is available at              |
+|                           |                                | https://github.com/arco-group/MATNet." |
+|                           |                                | (p. 1); "The code is publicly          |
+|                           |                                | available on GitHub." (p. 10). The     |
+|                           |                                | paper states the code IS available,    |
+|                           |                                | not merely promised.                   |
++---------------------------+--------------------------------+----------------------------------------+
+| data_available            | yes (public)                   | Ausgrid public dataset; "five publicly |
+|                           |                                | available PV generation datasets" (p.  |
+|                           |                                | 15); "The original contributions       |
+|                           |                                | presented in the study are included in |
+|                           |                                | the article/Supplementary material"    |
+|                           |                                | (p. 17). Weather comes from            |
+|                           |                                | OpenWeatherMap/Solcast services.       |
++---------------------------+--------------------------------+----------------------------------------+
+| reporting_completeness    | moderate                       | Hyperparameters ("no hyperparameter    |
+|                           |                                | tuning was performed for MATNet",      |
+|                           |                                | defaults listed p. 10), splits and     |
+|                           |                                | code are reported. Missing: seeds; how |
+|                           |                                | external-site inputs, normalisation    |
+|                           |                                | and test windows were built for the    |
+|                           |                                | zero-shot test.                        |
++---------------------------+--------------------------------+----------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| extraction_date           | 2026-10-27                     |                                        |
++---------------------------+--------------------------------+----------------------------------------+
+| qc_status                 | RULED by the first author      |                                        |
+|                           | 2026-10-27; opus-blind +       |                                        |
+|                           | quotes verified                |                                        |
++---------------------------+--------------------------------+----------------------------------------+

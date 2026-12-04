@@ -1,0 +1,81 @@
+33T445UF — ILIAS ET AL. (2023)
+==============================
+
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| Field                       | Value                          | Section        | Evidence                                 |
++=============================+================================+================+==========================================+
+| tl_class_primary            | domain-adapt                   | §1, §2.2, §3.3 | "we exploit two unsupervised domain      |
+|                             |                                |                | adaptation methods, namely               |
+|                             |                                |                | Domain-Adversarial Neural Network (DANN) |
+|                             |                                |                | and Margin Disparity Discrepancy (MDD)"  |
+|                             |                                |                | — explicit source/target distribution    |
+|                             |                                |                | alignment                                |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| tl_class_secondary          | none                           | §3.3           | No second mechanism                      |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| tl_setting                  | unsupervised                   | §2.2, §3.1     | "there are labeled data only in the      |
+|                             |                                |                | source domain, while the                 |
+|                             |                                |                | labels/predictions are unknown in the    |
+|                             |                                |                | target domain during training"           |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §3.1           | "The second domain constitutes the       |
+|                             |                                |                | target domain, where we do not have      |
+|                             |                                |                | access to the output variable during     |
+|                             |                                |                | training." — no target labels            |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| target_data_days            | NR                             | §4.1           | "one year of data (8760 h) for training" |
+|                             |                                |                | = unlabeled target features (not a       |
+|                             |                                |                | labelled budget) → NR in the SLR sense   |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| target_data_fraction        | NR                             | §4.1           | Not reported as fraction                 |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| budget_varied               | no                             | §4.1           | Single setup; no sweep                   |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| budget_range_tested         | NA                             | —              | —                                        |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| baseline_type               | zero-shot | source-only        | §3.4, §4.2     | Smart persistence reference; DANN/MDD    |
+|                             |                                |                | operate zero-label                       |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| perf_at_min_budget          | FSI up to 45.35% (PV5, MDD)    | Abstract, §5.1 | "a forecast skill index reaching up to   |
+|                             |                                |                | 45.35%"; "reductions ranging from 0.43   |
+|                             |                                |                | kWh to as much as 4.5 kWh"               |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| perf_at_saturation          | NR                             | —              | No budget sweep                          |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| enough_threshold_reported   | none-reported                  | §4–5           | No sufficiency discussion                |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| source_selection_method     | none/all-available             | §3.1, §4.1     | Single source PV chosen by authors, no   |
+|                             |                                |                | stated criterion                         |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| similarity_metric           | none                           | §3.1           | No similarity metric                     |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| multi_source / source_count | no / 1                         | §3.1           | "We use as source domain a PV system,    |
+|                             |                                |                | which is denoted by PV1"                 |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| transfer_direction          | cross-site                     | §3.1–3.2       | Different PV installations across        |
+|                             |                                |                | Lisbon/Setubal/Faro/Braga                |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| crossover_analyzed          | no                             | §4.2–4.3       | No break-even analysis                   |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| validation_scheme           | holdout                        | §4.1           | "one year of data (8760 h) for training, |
+|                             |                                |                | while the rest of the data is used for   |
+|                             |                                |                | testing"                                 |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| statistical_test            | no                             | §4.2–4.3       | Averaged over 20 runs but no formal test |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| code_available              | yes (link)                     | Code box       | "Permanent link to reproducible Capsule: |
+|                             |                                |                | https://doi.org/10.24433/CO.8301917.v1." |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| data_available              | on-request                     | Data avail.    | "Data will be made available on          |
+|                             |                                |                | request."                                |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| reporting_completeness      | moderate                       | §4.1–4.2       | Hyperparams/epochs/runs stated; no       |
+|                             |                                |                | CIs/significance                         |
++-----------------------------+--------------------------------+----------------+------------------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | §3.1–3.3, §4.1 | —                                        |
+|                             | forecast_target=PV-power,      |                |                                          |
+|                             | year=2023,                     |                |                                          |
+|                             | backbone_model=hybrid          |                |                                          |
+|                             | (LSTM+Transformer encoder),    |                |                                          |
+|                             | horizon=hourly                 |                |                                          |
++-----------------------------+--------------------------------+----------------+------------------------------------------+

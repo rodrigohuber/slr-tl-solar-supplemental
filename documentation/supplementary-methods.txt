@@ -1,0 +1,174 @@
+SUPPLEMENTARY METHODS — AI-ASSISTED EXTRACTION AND ITS VERIFICATION LAYERS
+==========================================================================
+
+Companion to the article's Method section: the main text summarizes, and this supplement gives the
+detail. Files named in parentheses are in this repository.
+
+S1. Pipeline overview
+---------------------
+
+The review searched two databases, Scopus and Web of Science, which returned 921 and 530 records
+(1,451 in all). After 491 duplicates were removed, the first author screened the remaining 960
+records at title and abstract, by hand and before any machine involvement, and excluded 715. Of the
+245 reports sought at full text, 242 were retrieved and 241 were assessed after one further
+duplicate was removed. The database search contributed 133 included studies and the citation search
+8, for a corpus of 141. The search dates, the queries and the flow diagram are in Sections 3.3 and
+3.4, Appendix A and Figure 1 of the article. Full-text screening of the resulting reports,
+extraction, and synthesis were then AI-assisted (Claude, Anthropic) under the protocol: the
+eligibility rules are in protocol.txt §3, and the extraction schema (39 data fields and 3
+operational fields) was frozen at version 1.1 before extraction began (protocol.txt §5). The model
+proposed screening decisions, extracted values and venue labels; the authors decided every change to
+the corpus, every eligibility decision and every venue label. The first author made those decisions
+as each was proposed, and the resulting screening decisions and extracted data were subsequently
+reviewed and ratified by all three authors. The records were not, however, coded independently by
+two reviewers from the outset, so no inter-coder agreement rate between independent human coders
+exists or is claimed; the rates reported in §S3 below are an author against the recorded decisions.
+Each extraction run saw only its assigned paper, and every exclusion the model proposed was re-read
+against the eligibility criteria in a second, independent model pass before it went to the authors.
+
+S2. Provenance ledger
+---------------------
+
+Each of the 141 included studies has a per-paper ledger (notes/<key>.txt) in which every extracted
+field value is backed by a verbatim quote and its source section. A quality-control pass re-checked
+all data-history values against these quotes. The ledger is the unit of auditability: any value in
+any table or figure of the review traces to a quote in ≤2 steps (cell → ledger line → source text).
+
+S3. Two independent verification layers
+---------------------------------------
+
+  1. Screening validation. A simple random sample of 18 full-text screening decisions (seed 42) was
+     re-screened by the first author. Twelve agreed directly and six were resolved by discussion; no
+     decision was overturned.
+  2. Value-level source verification. The 33 studies that varied the data history when this check
+     was run (July 2026) were re-checked value by value against their source text: 27 rows were
+     confirmed exactly and 6 were corrected, all conservatively. Two data-history ranges had
+     overstated coverage, one saturation value was off by one table column, one crossover threshold
+     was 21 and not 30 days, and two threshold codings were upgraded; the corrections were applied
+     by script. The studies that entered the corpus or were recoded afterwards had each extracted
+     value's quote checked against the source text at extraction or at quality control, as recorded
+     in their ledgers (§S2). The six corrections:
+
++----------+------------------------------------------------------+--------------------------------+
+| Study    | What was wrong                                       | Correction                     |
++==========+======================================================+================================+
+| 46ZNC77E | The upper end of the range (720 days) was the size   | Range set to 1–7 days          |
+|          | of the source dataset, not target data; the target   |                                |
+|          | range tested is 1 to 7 days                          |                                |
++----------+------------------------------------------------------+--------------------------------+
+| 5H6V6ZJS | The range 181 → 365 → 1,096 days was plotted as a    | Plotted as the range 181–1,096 |
+|          | single point at 1,096 days                           | days                           |
++----------+------------------------------------------------------+--------------------------------+
+| 8LJ5G5AI | The full-year run is a reference experiment, not one | Range set to 7–90 days; value  |
+|          | of the amounts compared (7, 14, 30, 60, 90 days);    | corrected                      |
+|          | the value at 90 days is 0.077, not 0.076             |                                |
++----------+------------------------------------------------------+--------------------------------+
+| JHGQSKP2 | The study places the break-even below 21 days, not   | Threshold set to about 21      |
+|          | at 30                                                | days, coded as a numeric       |
+|          |                                                      | threshold                      |
++----------+------------------------------------------------------+--------------------------------+
+| L95VBFS9 | The study states a numeric threshold ("at least one  | Recoded as a numeric threshold |
+|          | month of target data"), coded as qualitative         |                                |
++----------+------------------------------------------------------+--------------------------------+
+| XFHCAHWE | A 71.90 % improvement was attributed to one case; it | Wording corrected              |
+|          | is the average over all seasons and sizes            |                                |
++----------+------------------------------------------------------+--------------------------------+
+
+Additionally, the application venue of the article was ratified label-by-label by the author for all
+141 studies, the first 98 against pre-located evidence briefs and each later one with its precedent
+stated, and the reference list was cross-checked against the Scopus/Zotero bibliographic export,
+which also served as an independent audit of publication venues (5 corrections).
+
+S4. Post-extraction exclusions
+------------------------------
+
+Ten papers were excluded after extraction, with documented rationales and author ratification. Nine
+fail the intervention criterion because the target's own data took part in source training (target-
+in-source); one violates metric integrity (classification metrics reported for a regression task,
+plus a wrong-dataset citation). Each rationale is recorded in screening.csv.
+
+S5. Reproducibility
+-------------------
+
+All tables and figures regenerate end-to-end by script from extraction.csv and screening.csv; the
+code is available from the corresponding author on request. Corrections were made by scripts that
+check each old value before replacing it, never by hand edits, and human ratifications are kept in
+dedicated audit-trail columns that regeneration preserves.
+
+S6. Models and instruments
+--------------------------
+
+The model assistance named in the Declarations used Claude models from Anthropic: Claude Sonnet for
+the blind full-text screeners and extraction workers, Claude Opus for second-pass re-reading
+(checking every machine-proposed exclusion), and Claude Opus and Fable for the verification and
+audit passes. Title-and-abstract screening of the 960 records was done by the first author by hand,
+as the article states; an earlier model-assisted title/abstract pass over 44 Web of Science records
+of a previous search export (July 2026) was superseded by that screen. The exact model version
+string of each run was not recorded at the time, so it cannot be reported here; the decisions
+themselves are all in the record (screening.csv, notes/), each with its reason or quote.
+
+Each blind full-text screener received the eligibility criteria and interpretation rules of
+protocol.txt §3, together with one record and nothing else.
+
+S7. The ten markers of the full-text term screen
+------------------------------------------------
+
+The article groups the included studies by how they engage the physics of solar generation, using a
+term-matching screen of every included full text (reference list removed) for the ten markers below.
+A marker fires for a study when its pattern matches at least once. A marker records that a study
+engages a mechanism, not that it used one well. The screening script is available on request.
+
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| #  | Marker                         | What it detects                | Pattern (Python regular expression, case-insensitive)                       |
++====+================================+================================+=============================================================================+
+| 1  | Clear-sky normalization        | clear-sky index or             | clear.?sky (index|model|normali|ratio)|\bcsi\b|clearness index|\bkt\b index |
+|    |                                | normalization                  |                                                                             |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 2  | Sun geometry                   | solar position, zenith or hour | solar (zenith|elevation|azimuth|position)|zenith angle|hour                 |
+|    |                                | angle, air mass                | angle|extraterrestrial (irradiance|radiation)|air mass                      |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 3  | Signal decomposition           | signal decomposition (EMD,     | \b(vmd|emd|eemd|ceemdan|ewt)\b|variational mode|empirical mode|wavelet      |
+|    |                                | VMD, wavelets, STL)            | (decompos|transform)|seasonal.?trend decompos|\bstl\b decompos              |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 4  | Stationarity                   | stationarity tests,            | non.?stationar|\bstationarity\b|augmented dickey|\badf test\b|unit          |
+|    |                                | differencing, detrending       | root|differencing|detrend                                                   |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 5  | Autocorrelation                | autocorrelation and lag        | autocorrelation|\bacf\b|\bpacf\b|partial autocorrelation|lag                |
+|    |                                | selection                      | selection|autoregressive structure                                          |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 6  | Diurnal and seasonal cycle     | daily and seasonal cycles,     | diurnal (cycle|pattern|variation)|seasonal                                  |
+|    |                                | time-of-day encoding           | (cycle|pattern|variation|component)|day.?night                              |
+|    |                                |                                | (cycle|pattern)|time.?of.?day (encoding|feature)|sine.?cosine               |
+|    |                                |                                | (encoding|transform)|cyclical encoding                                      |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 7  | Weather-regime classification  | weather-type or sky-condition  | weather (type|class|cluster|regime|condition) (classif|cluster|identif)|sky |
+|    |                                | classification                 | condition classif|sunny.{0,20}cloudy.{0,20}(overcast|rainy)|cloud cover     |
+|    |                                |                                | classif                                                                     |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 8  | Physics-informed modeling      | physics-informed or            | physic(s|ally).?(informed|based|guided|constrained)|\bpinn\b|process.?based |
+|    |                                | physics-based models           | model|radiative transfer model                                              |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 9  | Distribution shift             | concept drift, distribution    | concept drift|distribution (shift|drift)|non.?stationar|covariate           |
+|    |                                | shift                          | shift|temporal (drift|shift)                                                |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+| 10 | Probabilistic forecasting and  | probabilistic forecasts,       | probabilistic forecast|prediction interval|quantile                         |
+|    | uncertainty                    | intervals, quantiles           | (regression|forecast)|uncertainty (quantif|estimat)|conformal               |
++----+--------------------------------+--------------------------------+-----------------------------------------------------------------------------+
+
+One match was set aside after the passage was read in full: study 8AQ7J7RB, clear-sky normalization
+(a clear-sky model used as a baseline, not as a normalization).
+
+S8. What the shipped extraction table and ledger hold
+-----------------------------------------------------
+
+The extraction table ships with 39 data fields and 3 operational fields (extracted_by,
+extraction_date, qc_status). Item C of the six reporting items in the article (splits,
+hyperparameters, seeds and metrics all reported) was coded study by study against that four-item
+definition: the random seeds count as reported when the study states that they were fixed or how
+many seeded runs it averaged, and the hyperparameters when the study's own model has them stated.
+Nine studies meet all four; the value for each study is the Full column of Supplementary Table S3.
+The extraction field reporting_completeness is an overall rating of how much of the set-up is
+missing (low, moderate, high) and is not the source of item C.
+
+The provenance ledger ships, for each study, the table of coded value, section and supporting
+passage.

@@ -1,0 +1,111 @@
+BI9N8LZR — HE ET AL. (2023)
+===========================
+
++-----------------------------+-----------------------+---------------+--------------------------------+
+| Field                       | Value                 | Section       | Evidence                       |
++=============================+=======================+===============+================================+
+| domain_type                 | pv-power              | §2.1          | RATIFIED by the first author   |
+|                             |                       |               | 2026-08-03; GHI arm recorded   |
+|                             |                       |               | above                          |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| forecast_target             | PV-power              | §2.1          | follows the domain_type ruling |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| horizon                     | NR                    | —             | no lead time stated in the     |
+|                             |                       |               | extractable text               |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| backbone_model              | other                 | §2.2          | ARIMA — classical/statistical, |
+|                             |                       |               | no neural backbone. MVMD+ARIMA |
+|                             |                       |               | is the paper's own "hybrid     |
+|                             |                       |               | framework" framing but         |
+|                             |                       |               | contains nothing learned.      |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| tl_class_primary            | fine-tuning           | §2.4          | warm-start: source-fitted      |
+|                             |                       |               | parameters initialize the      |
+|                             |                       |               | target model, which then       |
+|                             |                       |               | continues fitting              |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| tl_class_secondary          | none                  | —             | —                              |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| tl_setting                  | inductive             | §3.1          | same task across owners        |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| adaptation_regime           | full                  | §2.1, Table 1 | each target fits on            |
+|                             |                       |               | essentially its full local     |
+|                             |                       |               | series                         |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| target_data_days            | full                  | Table 1       | e.g. Solar power: Data 9032 /  |
+|                             |                       |               | Train 9022 / Test 10;          |
+|                             |                       |               | GHI-Lahore: Data 3842 / Train  |
+|                             |                       |               | 3760 / Test 82                 |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| target_data_fraction        | NR                    | —             | not framed as a fraction       |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| target_data_unit_raw        | samples               | Table 1       | row counts, not time units     |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| budget_varied               | no                    | §2.4, §3      | the study never varies how     |
+|                             |                       |               | much target data a local model |
+|                             |                       |               | uses                           |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| budget_range_tested         | NA                    | —             | —                              |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| baseline_type               | local-only, full-data | §2.3          | Hannan-Rissanen, Innovations   |
+|                             |                       |               | MLE, Kalman/state-space, and a |
+|                             |                       |               | zero-init "Default"            |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| metric                      | nRMSE                 | §2.5          | normalized RMSE                |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| perf_at_min_budget          | NR                    | Figs 2–8      | ⚠ unverifiable — see Flags.    |
+|                             |                       |               | All comparative values live    |
+|                             |                       |               | only in figures.               |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| perf_at_saturation          | NR                    | —             | budget never varied            |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| enough_threshold_reported   | none-reported         | —             | no sufficiency claim           |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| source_selection_method     | none/all-available    | §3.1          | exhaustive traversal of all    |
+|                             |                       |               | other owners; no selection     |
+|                             |                       |               | filter                         |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| similarity_metric           | other                 | §3.2–3.3      | MVMD common-frequency          |
+|                             |                       |               | alignment offered post hoc to  |
+|                             |                       |               | explain why some pairs         |
+|                             |                       |               | transfer better — an           |
+|                             |                       |               | explanation, not a             |
+|                             |                       |               | pre-selection filter           |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| multi_source / source_count | yes / NR              | Table 1       | pool size = owner_count − 1    |
+|                             |                       |               | per dataset (Abilene 10 nodes, |
+|                             |                       |               | GHI 9 stations, PV 8 owners);  |
+|                             |                       |               | no single fixed value          |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| transfer_direction          | cross-site            | §3.1          | ✅ QC correction by Opus        |
+|                             |                       |               | (worker had cross-site,        |
+|                             |                       |               | cross-region,                  |
+|                             |                       |               | cross-technology). Transfer is |
+|                             |                       |               | traversed within each dataset, |
+|                             |                       |               | so no region boundary is       |
+|                             |                       |               | crossed; cross-technology has  |
+|                             |                       |               | one corpus precedent           |
+|                             |                       |               | (KH8F8AEJ, PV cell             |
+|                             |                       |               | generations) that does not     |
+|                             |                       |               | apply here.                    |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| crossover_analyzed          | no                    | —             | no TL-vs-local break-even as   |
+|                             |                       |               | target data grows              |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| baselines_compared          | local-only, non-TL ML | §2.3          | the four initialization        |
+|                             |                       |               | strategies                     |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| validation_scheme           | holdout               | Table 1       | fixed train/test split, test = |
+|                             |                       |               | last day                       |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| statistical_test            | no                    | —             | none                           |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| code_available              | no                    | —             | none stated                    |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| data_available              | yes (public)          | §2.1          | all 5 datasets are public      |
+|                             |                       |               | subsets                        |
++-----------------------------+-----------------------+---------------+--------------------------------+
+| reporting_completeness      | moderate              | §3            | protocol and datasets          |
+|                             |                       |               | described, but all headline    |
+|                             |                       |               | numbers are figure-only        |
++-----------------------------+-----------------------+---------------+--------------------------------+

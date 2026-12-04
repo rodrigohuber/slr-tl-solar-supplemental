@@ -1,0 +1,328 @@
+R03 — YANG & WANG 2023
+======================
+
+    ⚠ Risk-of-bias flag, ruled 2026-10-13; verified 2026-10-14 (P-8 B5). Verified unattributed
+    duplicate of Shi, Zhang, Han & Xie 2022, Power System Technology 46(4) 1363-1372 (DOI
+    10.13335/j.1000-3673.pst.2021.0738): earlier, Chinese-language (full text verified), disjoint
+    authors, not cited by R03, and sharing the method, the three sites, the two data sources and two
+    near-identical abstract sentences. Body to body, 120 of the 128 distinct decimal figures in
+    R03's PDF text layer also appear in Shi's (among them 0.6344 and 0.5925 and the training-time
+    reductions 42.44% and 26.74%); the 8 that do not are the DOI prefix 10.1088, the section numbers
+    2.1, 2.2, 3.0 and 4.0, and 1.256, 103.167 and 45.165 (scripts/count_r03_shi_decimals.py). Shi is
+    treated as a companion report of the same study, excluded on language, never counted twice. See
+    pass2-rejudge/R03-DUPLICATE-FINDING.txt.
+
++---------------------------+----------------------------------------------------------------------+
+| Field                     | Value                                                                |
++===========================+======================================================================+
+| zotero_key                | R03                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| ref                       | Yang & Wang                                                          |
++---------------------------+----------------------------------------------------------------------+
+| year                      | 2023                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| domain_type               | pv-power                                                             |
++---------------------------+----------------------------------------------------------------------+
+| forecast_target           | PV-power                                                             |
++---------------------------+----------------------------------------------------------------------+
+| horizon                   | intra-hour (<1h)                                                     |
++---------------------------+----------------------------------------------------------------------+
+| backbone_model            | RNN/LSTM/GRU                                                         |
++---------------------------+----------------------------------------------------------------------+
+| tl_class_primary          | fine-tuning                                                          |
++---------------------------+----------------------------------------------------------------------+
+| tl_class_secondary        | none                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| tl_setting                | inductive                                                            |
++---------------------------+----------------------------------------------------------------------+
+| feature_space             | homogeneous                                                          |
++---------------------------+----------------------------------------------------------------------+
+| source_domain             | University of Queensland 'UQ Centre and the ST Lucia site'           |
+|                           | (Brisbane, Australia), 2012.01-2017.12 (6 years), 1-min              |
++---------------------------+----------------------------------------------------------------------+
+| target_domain             | Three plants: QBP site 2016.02-2018.02, AB site 2017.01-2018.02 (UQ  |
+|                           | open data, locations not stated), Yingxian Jinghui PV station,       |
+|                           | Shanxi, China 2018.06-2019.12; mapping to 'target domain 1/2/3' not  |
+|                           | stated                                                               |
++---------------------------+----------------------------------------------------------------------+
+| headline_result           | Source-pretrained 3-layer LSTM with first layer frozen and remaining |
+|                           | layers retrained on target data (TL-fixed-1) had lower RMSE and MAE  |
+|                           | than a target-only LSTM (NO-TL) on all 4 reported test days in each  |
+|                           | target, and cut training time 42.44% (TD1) / 26.74% (TD3); stated    |
+|                           | %-reductions only partly reproduce from the tables                   |
++---------------------------+----------------------------------------------------------------------+
+| adaptation_regime         | full                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| target_data_days          | ~277-531 (70% train split of each target span: AB ~277-297, Yingxian |
+|                           | ~384-405, QBP ~512-531; month-boundary convention unstated)          |
++---------------------------+----------------------------------------------------------------------+
+| target_data_fraction      | 0.7                                                                  |
++---------------------------+----------------------------------------------------------------------+
+| target_data_unit_raw      | months                                                               |
++---------------------------+----------------------------------------------------------------------+
+| budget_varied             | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| budget_range_tested       | NA                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| baseline_type             | local-only                                                           |
++---------------------------+----------------------------------------------------------------------+
+| metric                    | RMSE                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| perf_at_min_budget        | RMSE (TL-fixed-1, per test day, no aggregate reported): TD1          |
+|                           | 0.226/0.348/1.399/0.649 (Table 2); TD2 0.823/1.597/2.450/0.414       |
+|                           | (Table 3); TD3 0.562/0.664/0.828/0.423 (Table 5, captioned 'target   |
+|                           | domain 2')                                                           |
++---------------------------+----------------------------------------------------------------------+
+| perf_at_saturation        | NR                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| enough_threshold_reported | none-reported                                                        |
++---------------------------+----------------------------------------------------------------------+
+| budget_evidence_quote     | "the datasets for QBP site 2016.02-2018.02, AB site 2017.01-2018.02, |
+|                           | and Yingxian Jinghui Photovoltaic Power Station 2018.06-2019.12 were |
+|                           | chosen ... the time resolution of the data is 1 minute; the first    |
+|                           | 70% of the data are used as the training set, and the last 30% of    |
+|                           | the data are used as the" (Sec. 4, PDF p.12 / printed p.11; sentence |
+|                           | truncated in the paper, repeated complete on the same page: "of      |
+|                           | which the first 70% is used as the training set, and the last 30% is |
+|                           | used as the test set")                                               |
++---------------------------+----------------------------------------------------------------------+
+| source_selection_method   | NR                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| similarity_metric         | none                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| multi_source              | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| source_count              | 1                                                                    |
++---------------------------+----------------------------------------------------------------------+
+| transfer_direction        | cross-site / cross-region                                            |
++---------------------------+----------------------------------------------------------------------+
+| crossover_analyzed        | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| baselines_compared        | local-only                                                           |
++---------------------------+----------------------------------------------------------------------+
+| validation_scheme         | holdout                                                              |
++---------------------------+----------------------------------------------------------------------+
+| metrics                   | RMSE / MAE / other                                                   |
++---------------------------+----------------------------------------------------------------------+
+| statistical_test          | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| code_available            | no                                                                   |
++---------------------------+----------------------------------------------------------------------+
+| data_available            | yes (public)                                                         |
++---------------------------+----------------------------------------------------------------------+
+| reporting_completeness    | high                                                                 |
++---------------------------+----------------------------------------------------------------------+
+| extracted_by              | opus-blind-2026-10-13                                                |
++---------------------------+----------------------------------------------------------------------+
+| extraction_date           | 2026-10-13                                                           |
++---------------------------+----------------------------------------------------------------------+
+| qc_status                 | RATIFIED by the first author 2026-10-13                              |
++---------------------------+----------------------------------------------------------------------+
+
++--------------------------------+--------------------------------+--------------------------------+
+| field                          | value                          | verbatim evidence + page       |
++================================+================================+================================+
+| zotero_key                     | R03                            | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| ref                            | Yang & Wang                    | "Heng Yang 1,3* and Weisong    |
+|                                |                                | Wang2" (PDF p.2)               |
++--------------------------------+--------------------------------+--------------------------------+
+| year                           | 2023                           | "2467 (2023) 012015"           |
++--------------------------------+--------------------------------+--------------------------------+
+| domain_type                    | pv-power                       | Title                          |
++--------------------------------+--------------------------------+--------------------------------+
+| forecast_target                | PV-power                       | "The current power value will  |
+|                                |                                | be predicted using past        |
+|                                |                                | weather and PV power data"     |
+|                                |                                | (PDF p.12)                     |
++--------------------------------+--------------------------------+--------------------------------+
+| horizon                        | intra-hour (<1h)               | "the number of output steps is |
+|                                |                                | 1" (PDF p.12) + "the time      |
+|                                |                                | resolution of the data is 1    |
+|                                |                                | minute" (PDF p.12). One step   |
+|                                |                                | ahead = 1 min.                 |
++--------------------------------+--------------------------------+--------------------------------+
+| backbone_model                 | RNN/LSTM/GRU                   | "The number of hidden units    |
+|                                |                                | for each of the 3 levels of    |
+|                                |                                | LSTM layers in this article is |
+|                                |                                | set to (200, 100, 50), with 3  |
+|                                |                                | LSTM layers and 1 Dense layer  |
+|                                |                                | being used." (Sec. 4.1, PDF    |
+|                                |                                | p.13 / 12)                     |
++--------------------------------+--------------------------------+--------------------------------+
+| tl_class_primary               | fine-tuning                    | "The target domain model's     |
+|                                |                                | initial parameter values in    |
+|                                |                                | this study are determined by   |
+|                                |                                | the parameters learned by the  |
+|                                |                                | source domain model … the      |
+|                                |                                | parameters of the first layer  |
+|                                |                                | are fixed, and only the        |
+|                                |                                | parameters of the latter       |
+|                                |                                | layers are trained using the   |
+|                                |                                | target domain data" (Sec. 3,   |
+|                                |                                | PDF p.10 / 9)                  |
++--------------------------------+--------------------------------+--------------------------------+
+| tl_class_secondary             | none                           | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| tl_setting                     | inductive                      | Labelled target data used to   |
+|                                |                                | retrain layers 2+              |
++--------------------------------+--------------------------------+--------------------------------+
+| feature_space                  | homogeneous                    | Same input variables at every  |
+|                                |                                | site: "solar irradiance,       |
+|                                |                                | temperature, relative          |
+|                                |                                | humidity, wind speed, wind     |
+|                                |                                | direction, and photovoltaic    |
+|                                |                                | output power" (PDF p.12)       |
++--------------------------------+--------------------------------+--------------------------------+
+| source_domain                  | UQ "UQ Centre and the ST Lucia | "The source domain PV-DT model |
+|                                | site", 2012.01–2017.12, 1-min  | that was discussed earlier was |
+|                                |                                | used to train the 6-year data  |
+|                                |                                | of the UQ Centre and the ST    |
+|                                |                                | Lucia site from 2012.01 to     |
+|                                |                                | 2017.12" (Sec. 4.1, PDF p.13)  |
++--------------------------------+--------------------------------+--------------------------------+
+| target_domain                  | QBP 2016.02–2018.02; AB        | "the datasets for QBP site     |
+|                                | 2017.01–2018.02; Yingxian      | 2016.02-2018.02, AB site       |
+|                                | Jinghui (Shanxi, China)        | 2017.01-2018.02, and Yingxian  |
+|                                | 2018.06–2019.12                | Jinghui Photovoltaic Power     |
+|                                |                                | Station 2018.06-2019.12 were   |
+|                                |                                | chosen" (Sec. 4, PDF p.12).    |
+|                                |                                | The paper never maps these to  |
+|                                |                                | "target domain 1/2/3".         |
++--------------------------------+--------------------------------+--------------------------------+
+| headline_result                | TL-fixed-1 beats NO-TL on RMSE | Tables 2, 3, 5, 4 (PDF         |
+|                                | and MAE on all 4 reported days | p.14–15)                       |
+|                                | in each target; training time  |                                |
+|                                | −42.44% (TD1), −26.74% (TD3)   |                                |
++--------------------------------+--------------------------------+--------------------------------+
+| adaptation_regime              | full                           | Training sets are 70% of       |
+|                                |                                | 13–25-month target records     |
+|                                |                                | (see below)                    |
++--------------------------------+--------------------------------+--------------------------------+
+| target_data_days               | ~277–531 (AB ~277–297,         | My conversion: 70% × the       |
+|                                | Yingxian ~384–405, QBP         | stated month spans. Lower      |
+|                                | ~512–531)                      | bound counts first-of-month to |
+|                                |                                | first-of-month, upper bound    |
+|                                |                                | counts to month end. Quote:    |
+|                                |                                | "the first 70% of the data are |
+|                                |                                | used as the training set, and  |
+|                                |                                | the last 30% of the data are   |
+|                                |                                | used as the" (sentence         |
+|                                |                                | truncated in the paper, PDF    |
+|                                |                                | p.12), repeated complete on    |
+|                                |                                | the same page: "of which the   |
+|                                |                                | first 70% is used as the       |
+|                                |                                | training set, and the last 30% |
+|                                |                                | is used as the test set". The  |
+|                                |                                | paper does not say whether the |
+|                                |                                | 70/30 split applies per target |
+|                                |                                | or to the pooled set; I read   |
+|                                |                                | it as per target.              |
++--------------------------------+--------------------------------+--------------------------------+
+| target_data_fraction           | 0.7                            | Same quote.                    |
++--------------------------------+--------------------------------+--------------------------------+
+| target_data_unit_raw           | months                         | Spans given as                 |
+|                                |                                | YYYY.MM–YYYY.MM, plus a 70%    |
+|                                |                                | fraction.                      |
++--------------------------------+--------------------------------+--------------------------------+
+| budget_varied                  | no                             | Table 4 varies the number of   |
+|                                |                                | frozen layers                  |
+|                                |                                | (TL-fixed-1/2/3), not the      |
+|                                |                                | target data. Errors are        |
+|                                |                                | reported for TL-fixed-1 only.  |
++--------------------------------+--------------------------------+--------------------------------+
+| budget_range_tested            | NA                             | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| baseline_type                  | local-only                     | "When compared to training the |
+|                                |                                | model directly using the data  |
+|                                |                                | from the target domain,        |
+|                                |                                | applying transfer learning …   |
+|                                |                                | results in improved prediction |
+|                                |                                | performance" (Sec. 4.2, PDF    |
+|                                |                                | p.14 / 13)                     |
++--------------------------------+--------------------------------+--------------------------------+
+| metric                         | RMSE (units not stated)        | Eq. (19), PDF p.12             |
++--------------------------------+--------------------------------+--------------------------------+
+| perf_at_min_budget             | RMSE per test day              | Tables 2, 3, 5 (PDF p.14–15).  |
+|                                | (TL-fixed-1): TD1              | The paper reports no aggregate |
+|                                | 0.226/0.348/1.399/0.649; TD2   | over the test set, only "the   |
+|                                | 0.823/1.597/2.450/0.414; TD3   | last 4 days".                  |
+|                                | 0.562/0.664/0.828/0.423        |                                |
++--------------------------------+--------------------------------+--------------------------------+
+| perf_at_saturation             | NR                             | No sweep.                      |
++--------------------------------+--------------------------------+--------------------------------+
+| enough_threshold_reported      | none-reported                  | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| budget_evidence_quote          | see CSV                        | Sec. 4 span + 70% sentence     |
++--------------------------------+--------------------------------+--------------------------------+
+| source_selection_method        | NR                             | "Decide on the optimal source  |
+|                                |                                | domain prediction model,       |
+|                                |                                | prepare the source domain      |
+|                                |                                | data" (PDF p.11) is about the  |
+|                                |                                | model, not site choice. The    |
+|                                |                                | sentence "Choose the source    |
+|                                |                                | domain with this in mind: the  |
+|                                |                                | information that is retrieved  |
+|                                |                                | by the lower layer of the      |
+|                                |                                | neural network is more broad"  |
+|                                |                                | (Conclusion, PDF p.15–16) is   |
+|                                |                                | about which layers to freeze.  |
++--------------------------------+--------------------------------+--------------------------------+
+| similarity_metric              | none                           | Only the unquantified "the     |
+|                                |                                | target domain data and the     |
+|                                |                                | source domain data are located |
+|                                |                                | in distinct domains, but they  |
+|                                |                                | are related to or are very     |
+|                                |                                | similar to one another" (PDF   |
+|                                |                                | p.12)                          |
++--------------------------------+--------------------------------+--------------------------------+
+| multi_source                   | no                             | See judgement call 4           |
++--------------------------------+--------------------------------+--------------------------------+
+| source_count                   | 1                              | See judgement call 4           |
++--------------------------------+--------------------------------+--------------------------------+
+| transfer_direction             | cross-site; cross-region       | Brisbane (UQ) to Shanxi, China |
+|                                |                                | for the Yingxian target.       |
+|                                |                                | QBP/AB locations unstated.     |
++--------------------------------+--------------------------------+--------------------------------+
+| crossover_analyzed             | no                             | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| baselines_compared             | local-only                     | NO-TL. MLP/RF/ELM are compared |
+|                                |                                | in the source domain only      |
+|                                |                                | (Table 1).                     |
++--------------------------------+--------------------------------+--------------------------------+
+| validation_scheme              | holdout                        | Chronological 70/30: "the      |
+|                                |                                | first 70% is used as the       |
+|                                |                                | training set, and the last 30% |
+|                                |                                | is used as the test set" (PDF  |
+|                                |                                | p.12)                          |
++--------------------------------+--------------------------------+--------------------------------+
+| metrics                        | RMSE; MAE; other               | "The root mean square error    |
+|                                |                                | (RMSE), mean absolute error    |
+|                                |                                | (MAE), and total training      |
+|                                |                                | time" (PDF p.12)               |
++--------------------------------+--------------------------------+--------------------------------+
+| statistical_test               | no                             | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| code_available                 | no                             | —                              |
++--------------------------------+--------------------------------+--------------------------------+
+| data_available                 | yes (public)                   | "the PV historical data of     |
+|                                |                                | three distinct sites from the  |
+|                                |                                | open source websites of        |
+|                                |                                | Queensland University and      |
+|                                |                                | Shanxi Jinneng Clean Energy    |
+|                                |                                | Company" (Abstract, PDF p.2).  |
+|                                |                                | No links are given.            |
++--------------------------------+--------------------------------+--------------------------------+
+| reporting_completeness         | high                           | See inconsistencies. Also      |
+|                                |                                | missing: learning rate,        |
+|                                |                                | epochs, batch size, seeds,     |
+|                                |                                | RMSE units, target-to-site     |
+|                                |                                | mapping, and any aggregate     |
+|                                |                                | test-set score (only 4 days    |
+|                                |                                | shown out of a 30% test        |
+|                                |                                | split).                        |
++--------------------------------+--------------------------------+--------------------------------+
+| extracted_by / extraction_date | opus-blind-2026-10-13 /        | —                              |
+| / qc_status                    | 2026-10-13 / RATIFIED by the   |                                |
+|                                | first author 2026-10-13        |                                |
++--------------------------------+--------------------------------+--------------------------------+

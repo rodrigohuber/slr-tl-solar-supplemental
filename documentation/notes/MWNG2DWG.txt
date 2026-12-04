@@ -1,0 +1,192 @@
+MWNG2DWG - KOU ET AL. 2026
+==========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U047                           | packet key                          |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Kou et al.                     | "Menggang Kou" (p.1)                |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Applied Soft Computing Journal 195 |
+|                           |                                | (2026) 115007" (p.1)                |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "long-term photovoltaic power       |
+|                           |                                | prediction" (title, p.1)            |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h) | multi-day   | "support long-sequence PV           |
+|                           | (>24h)                         | prediction for 1–4 days ahead"      |
+|                           |                                | (p.1); "this section evaluates      |
+|                           |                                | longer horizons of 192, 288, and    |
+|                           |                                | 384 steps, representing 2-day,      |
+|                           |                                | 3-day, and 4-day-ahead forecasts"   |
+|                           |                                | (p.17)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | "Two separate BiLSTM networks serve |
+|                           |                                | as the trend encoder and            |
+|                           |                                | fluctuation encoder" (p.5), plus    |
+|                           |                                | MLP/CNN feature extractors,         |
+|                           |                                | Bahdanau attention and DLinear for  |
+|                           |                                | sunny days (p.4–8)                  |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | "the pre-trained model is           |
+|                           |                                | fine-tuned with small samples from  |
+|                           |                                | the target site; otherwise, the     |
+|                           |                                | model is directly transferred       |
+|                           |                                | without fine-tuning" (p.5)          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | No frozen-layer, alignment or       |
+|                           |                                | generative mechanism.               |
+|                           |                                | Weather-pattern-matched transfer is |
+|                           |                                | routing, not a TL class             |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Labelled target samples are used    |
+|                           |                                | for fine-tuning (p.12)              |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Same input features at all stations |
+|                           |                                | (p.11)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | One large-sample PV station    | Table 3 (p.9), Table 4 (p.10)       |
+|                           | per pair, Hebei, China (PVOD,  |                                     |
+|                           | 15-min): Site 8 (20 MW), Site  |                                     |
+|                           | 4 (20 MW), Site 3 (17 MW);     |                                     |
+|                           | 14,304–30,912 samples          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Paired small-sample PV         | Table 3 (p.9), Table 4 (p.10)       |
+|                           | station: Site 7 (24 km from    |                                     |
+|                           | Site 8), Site 1 (269 km from   |                                     |
+|                           | Site 4; 6 m vs 1191 m          |                                     |
+|                           | elevation), Site 2 (9 km from  |                                     |
+|                           | Site 3; 20 vs 17 MW); 960      |                                     |
+|                           | samples per weather type       |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | The weather-clustered          | Table 7 (p.14), Table 8 (p.15);     |
+|                           | dual-encoder, pretrained on a  | "installed capacity differences     |
+|                           | source station and fine-tuned  | exert a stronger influence on       |
+|                           | only when needed (or           | knowledge transfer compared to      |
+|                           | transferred directly), with 10 | geographical factors" (p.13)        |
+|                           | days of target data per        |                                     |
+|                           | weather type, beat training on |                                     |
+|                           | those 10 days alone in all 12  |                                     |
+|                           | pair × weather cells (e.g. 8→7 |                                     |
+|                           | sunny nRMSE 3.011 vs 35.657 %  |                                     |
+|                           | of capacity). Capacity         |                                     |
+|                           | mismatch hurt transfer more    |                                     |
+|                           | than distance or elevation     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | few-shot                       | "Ten days of data are used as the   |
+|                           |                                | small sample (960 data points)"     |
+|                           |                                | (p.12). Some cells are transferred  |
+|                           |                                | without fine-tuning (zero-shot      |
+|                           |                                | training)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 9                              | 10 days per weather type, split     |
+|                           |                                | 8:1:1, and "The training and        |
+|                           |                                | validation sets are used for model  |
+|                           |                                | fine-tuning" (p.12), so 8 train + 1 |
+|                           |                                | val = 9 days per weather-specific   |
+|                           |                                | model. See judgement call 1         |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | NR                             | Not stated. See judgement call 2    |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | days                           | "Ten days of data ... (960 data     |
+|                           |                                | points)" (p.12)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | A single small-sample budget        |
+|                           |                                | throughout                          |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | "direct modeling (training models   |
+|                           |                                | solely on 960 data points from      |
+|                           |                                | target sites)" (p.13)               |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | nRMSE                          | Normalised by installed capacity,   |
+|                           |                                | Eq. (9) (p.10); nMAE (→ other) is   |
+|                           |                                | reported alongside                  |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | nRMSE 2.757–9.573 % of         | Table 7 "Small sample to TL" nRMSE  |
+|                           | capacity across 12 pair ×      | column (p.14)                       |
+|                           | weather cells (Table 7)        |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | No sweep                            |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "Ten days of data are used as  | same                                |
+|                           | the small sample (960 data     |                                     |
+|                           | points), with the training,    |                                     |
+|                           | validation, and test sets      |                                     |
+|                           | divided in an 8:1:1 ratio. The |                                     |
+|                           | training and validation sets   |                                     |
+|                           | are used for model             |                                     |
+|                           | fine-tuning." (Sec. 4.4, p.12) |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | "we intentionally structured three  |
+|                           |                                | groups of source-target station     |
+|                           |                                | pairs based on distinct geospatial  |
+|                           |                                | attributes" (p.8)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | DTW                            | "we employ DTW (Eq. (7)) to         |
+|                           |                                | quantify the temporal similarity of |
+|                           |                                | the power generation sequences"     |
+|                           |                                | (p.8). Geographic distance,         |
+|                           |                                | elevation and capacity also define  |
+|                           |                                | the pairs (judgement call 4)        |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | one source per pair (Table 3, p.9)  |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | per pair. Three independent pairs   |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | Table 3 (p.9)                       |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only | other             | Local-only: Table 8. "other": LSTM  |
+|                           |                                | (En-De), LSTM+Atten (En-De),        |
+|                           |                                | Informer, DLinear, iTransformer,    |
+|                           |                                | TimeXer, each run under the same TL |
+|                           |                                | (Table 9; p.10–11, p.15). No        |
+|                           |                                | persistence                         |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | "the data are divided into          |
+|                           |                                | training, validation, and test sets |
+|                           |                                | with an 8:1:1 ratio" (p.10).        |
+|                           |                                | Chronological order is not stated   |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | nRMSE | other                  | nMAE, nME and Pearson R (Eqs. 8–11, |
+|                           |                                | p.10); PICP/CRPS for extended       |
+|                           |                                | horizons (p.17)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (paired t-test; Wilcoxon   | "Statistical significance is        |
+|                           | named in Table 14 caption)     | evaluated using paired t-tests"     |
+|                           |                                | (p.17)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | "The dataset can be accessed via    |
+|                           |                                | the following repository: https:    |
+|                           |                                | ... //github.com/yaotc/PVODataset." |
+|                           |                                | (p.9; the URL breaks across a       |
+|                           |                                | line). The paper's own statement    |
+|                           |                                | reads "Data will be made available  |
+|                           |                                | on request." (p.21)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | Hyperparameters (Table 5), seeds    |
+|                           |                                | (p.17), split ratio and sample      |
+|                           |                                | counts are reported. Split          |
+|                           |                                | ordering, normalisation,            |
+|                           |                                | fine-tuning epochs/learning rate    |
+|                           |                                | and which set drives the fine-tune  |
+|                           |                                | decision are not                    |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

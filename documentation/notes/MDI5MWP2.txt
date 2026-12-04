@@ -1,0 +1,195 @@
+MDI5MWP2 - JING ET AL. 2026
+===========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence (page)            |
++===========================+================================+=====================================+
+| zotero_key                | U100                           | packet key                          |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Jing et al.                    | p. 1 author line                    |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Energy and AI 26 (2026) 100887"    |
+|                           |                                | (p. 1)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | irradiance                     | "Accurate day-ahead solar           |
+|                           |                                | irradiance forecasting" (p. 1,      |
+|                           |                                | abstract)                           |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | GHI                            | "the GHI predictions corresponding  |
+|                           |                                | to lead times of 1 to 24 h are      |
+|                           |                                | extracted" (p. 3)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h)               | "the GHI predictions corresponding  |
+|                           |                                | to lead times of 1 to 24 h are      |
+|                           |                                | extracted to represent the          |
+|                           |                                | day-ahead solar resource profile"   |
+|                           |                                | (p. 3). Qualifier: 15-min           |
+|                           |                                | resolution output, 96 steps, lead   |
+|                           |                                | 1-24 h from 00Z                     |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | "SPFlow first employs a             |
+|                           |                                | deterministic SPTransformer to      |
+|                           |                                | construct a physically informed     |
+|                           |                                | high-resolution shape prior" (p.    |
+|                           |                                | 1); "The Conditional Flow Matching  |
+|                           |                                | (CFM) framework [31] is adopted"    |
+|                           |                                | (p. 7); the vector field uses "the  |
+|                           |                                | structured state-space backbone of  |
+|                           |                                | [55]" (p. 8)                        |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | multi-task                     | "data from all five stations are    |
+|                           |                                | jointly utilized to train a single  |
+|                           |                                | unified model" (p. 8); transfer =   |
+|                           |                                | zero-shot reuse of that pooled      |
+|                           |                                | model                               |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | No GAN/VAE data synthesis. The      |
+|                           |                                | flow-matching model is the          |
+|                           |                                | forecaster, not augmentation.       |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | NR                             | Not stated. No target data,         |
+|                           |                                | labelled or unlabelled, is used in  |
+|                           |                                | training.                           |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Same inputs (NSRDB variables, HRRR  |
+|                           |                                | GHI, clear-sky, lat/lon/alt) at     |
+|                           |                                | every station (p. 4, Sec. 3)        |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | 5 SURFRAD stations (BON, FPK,  | p. 3, p. 8 quotes above             |
+|                           | GWN, PSU, SXF), 2019-2021,     |                                     |
+|                           | pooled                         |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | DRA and TBL, held out entirely | p. 3 quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Zero-shot DRA RMSE 81.04 / MAE | "In comparison, CSDI obtains an     |
+|                           | 45.80 / R² 0.926 vs CSDI RMSE  | RMSE of 92.15 W∕m2, an MAE of 59.47 |
+|                           | 92.15; TBL R² 0.796            | W∕m2" (p. 15); "The TBL site        |
+|                           |                                | exhibited a similar trend, with     |
+|                           |                                | SPFlow consistently maintaining the |
+|                           |                                | highest accuracy (𝑅2 = 0.796)." (p. |
+|                           |                                | 15)                                 |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | zero-shot                      | "These results indicate that SPFlow |
+|                           |                                | transfers effectively to DRA        |
+|                           |                                | despite the absence of              |
+|                           |                                | station-specific training." (p. 15) |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 0                              | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0                              | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | No target budget is reported        |
+|                           |                                | (zero-shot)                         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | Only one regime (zero-shot)         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | source-only | local-only       | Zero-shot comparators: "evaluating  |
+|                           |                                | the zero-shot performance of SPFlow |
+|                           |                                | against three benchmark models      |
+|                           |                                | (CSDI, iTransformer, and ARIMA) at  |
+|                           |                                | the TBL and DRA stations" (p. 15).  |
+|                           |                                | CSDI and iTransformer are           |
+|                           |                                | source-trained and applied          |
+|                           |                                | zero-shot (source-only). ARIMA "is  |
+|                           |                                | fitted exclusively to historical    |
+|                           |                                | 15-min GHI values available before  |
+|                           |                                | the forecast origin and recursively |
+|                           |                                | generates the complete 96-step      |
+|                           |                                | day-ahead trajectory" (p. 17), so   |
+|                           |                                | at the target it is fitted on       |
+|                           |                                | target-only history (local-only).   |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | RMSE                           | p. 15                               |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | RMSE 81.04 W/m2 at DRA (MAE    | p. 15 quotes. TBL RMSE/MAE appear   |
+|                           | 45.80, R² 0.926); TBL RMSE not | only as figure annotations (Fig.    |
+|                           | in text (R² 0.796)             | 14) and were NOT read off the plot. |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | no budget sweep                     |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | see CSV                        | p. 3, p. 15                         |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | All remaining stations are used.    |
+|                           |                                | Selection concerns the targets:     |
+|                           |                                | "DRA and TBL represent two          |
+|                           |                                | contrasting zero-shot environments" |
+|                           |                                | (p. 3)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | Climate is described (Köppen map,   |
+|                           |                                | Fig. 1) but not used to guide       |
+|                           |                                | transfer                            |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | yes                            | "data from all five stations are    |
+|                           |                                | jointly utilized" (p. 8)            |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 5                              | same                                |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site | cross-climate     | "The spatial distribution covers    |
+|                           |                                | five diverse climatological zones"  |
+|                           |                                | (p. 3); "differences in climate     |
+|                           |                                | type" (p. 3)                        |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | persistence | local-only |     | "the compared baselines include     |
+|                           | non-TL ML | other              | Smart Persistence (SP), ARIMA,      |
+|                           |                                | Gaussian Processes (GP), LSTM,      |
+|                           |                                | iTransformer [57], CSDI [29], and   |
+|                           |                                | two internal variants, namely       |
+|                           |                                | SPFlow-G and SPFlow-C" (p. 9); plus |
+|                           |                                | CSI-NWP interpolation reference (p. |
+|                           |                                | 9). Other = CSI-NWP and ablation    |
+|                           |                                | variants. Local-only = ARIMA fitted |
+|                           |                                | per instance on the station's own   |
+|                           |                                | history.                            |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | "data spanning 2019–2021 serves as  |
+|                           |                                | the training set, and data from     |
+|                           |                                | 2022 is reserved for final testing" |
+|                           |                                | (p. 8), plus held-out stations      |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | RMSE | MAE | MBE | R² | nRMSE  | "In addition to evaluating          |
+|                           | | other                        | probabilistic predictions, the root |
+|                           |                                | mean square error (RMSE), mean      |
+|                           |                                | absolute error (MAE), mean bias     |
+|                           |                                | error (MBE), coefficient of         |
+|                           |                                | determination" (p. 9). Other =      |
+|                           |                                | CRPS, PICP, MPIW, nMBE              |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (named)                    | "Statistical significance of the    |
+|                           |                                | CRPS differences is assessed using  |
+|                           |                                | a paired day-level bootstrap with   |
+|                           |                                | 10,000 resamples." (p. 9). Applied  |
+|                           |                                | to the 5 in-domain stations only    |
+|                           |                                | (Fig. 4), not to the zero-shot      |
+|                           |                                | test.                               |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement anywhere in the   |
+|                           |                                | paper                               |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | "The data used in this work are     |
+|                           |                                | publicly available." (p. 19). URLs  |
+|                           |                                | for SURFRAD, NSRDB and HRRR are     |
+|                           |                                | given.                              |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | Hyperparameters are reported        |
+|                           |                                | ("Detailed hyperparameter           |
+|                           |                                | configurations are provided in      |
+|                           |                                | Table 1.", p. 9) and the splits are |
+|                           |                                | stated. Missing: seeds, the         |
+|                           |                                | zero-shot evaluation period, and    |
+|                           |                                | TBL RMSE/MAE in text or table       |
+|                           |                                | (figure only). No code.             |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      |                                     |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

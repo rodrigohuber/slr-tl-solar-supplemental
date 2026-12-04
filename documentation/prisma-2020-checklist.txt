@@ -1,0 +1,254 @@
+PRISMA 2020 CHECKLIST — ITEM-BY-ITEM MAPPING FOR THIS REVIEW
+============================================================
+
+Mapped against the assembled manuscript (article/v3/manuscript/main.tex, 65 pp) and its corpus of
+141 included studies. Each row names where the article reports the item. Flow numbers are not
+restated here; item 16 points at Figure 1.
+
+Status key: Reported · Reported (within the journal's format): the row says where each item the
+format cannot hold is reported.
+
+    Section numbers below are the assembled article's. Article sections, read from
+    article/v3/manuscript/main.aux and not typed: 1 Introduction · 2 Background and Related Reviews
+    · 3 Method · 4 Results · 5 Discussion · 6 Limitations of the review · 7 Implications for future
+    research · 8 Conclusion, then Declarations, Acknowledgements and Appendix A.  The results
+    material sits under §4: 4.1 Study selection · 4.2 Technique taxonomy and its evolution (RQ1) ·
+    4.3 The corpus as families (RQ1) · 4.4 Five mechanisms reported as zero-shot'' (C2) · 4.5 The
+    data history (RQ2) · 4.6 Source selection and transferability (RQ3a, RQ3b) · 4.7 Evaluation
+    practice and its reporting (RQ4) · 4.8 Application-venue stratification (C3) · 4.9 The
+    foundation-model turn.
+
++-----+--------------------------------+--------------------------------+--------------------------------+
+| #   | Item                           | Status                         | Where                          |
++=====+================================+================================+================================+
+| 1   | Title identifies the report as | Reported                       | "Transfer Learning for Solar   |
+|     | a systematic review            |                                | Irradiance and PV Power        |
+|     |                                |                                | Forecasting: A Systematic      |
+|     |                                |                                | Review of Techniques,          |
+|     |                                |                                | Target-Data Histories and      |
+|     |                                |                                | Evaluation Practice"           |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 2   | Abstract: structured summary   | Reported (within the journal's | Abstract, unstructured as the  |
+|     |                                | format)                        | journal requires (250-word     |
+|     |                                |                                | limit). Reports objective,     |
+|     |                                |                                | eligibility, information       |
+|     |                                |                                | sources (Scopus and Web of     |
+|     |                                |                                | Science) and the date of the   |
+|     |                                |                                | search, included studies, main |
+|     |                                |                                | result, certainty and          |
+|     |                                |                                | interpretation. Risk of bias:  |
+|     |                                |                                | no rating is made (see item    |
+|     |                                |                                | 11). Funding and registration: |
+|     |                                |                                | in the Declarations.           |
+|     |                                |                                | Limitations: §6.               |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 3   | Rationale                      | Reported                       | §1 and §2: target-data         |
+|     |                                |                                | scarcity as the motivation,    |
+|     |                                |                                | and the finding that no prior  |
+|     |                                |                                | review treats the target-data  |
+|     |                                |                                | history as its organizing      |
+|     |                                |                                | variable (§2.4 and Table 1,    |
+|     |                                |                                | all 17 background reviews)     |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 4   | Objectives                     | Reported                       | §1, RQ1 to RQ4                 |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 5   | Eligibility criteria           | Reported                       | §3.2: population,              |
+|     |                                |                                | intervention, comparator,      |
+|     |                                |                                | outcome, study type and        |
+|     |                                |                                | language, with the five        |
+|     |                                |                                | interpretation rules fixed     |
+|     |                                |                                | during screening               |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 6   | Information sources            | Reported                       | §3.3: Scopus and Web of        |
+|     |                                |                                | Science, reported as one       |
+|     |                                |                                | search with the date each was  |
+|     |                                |                                | last searched, and a single    |
+|     |                                |                                | citation search over the       |
+|     |                                |                                | included studies, backward and |
+|     |                                |                                | forward, with its instrument   |
+|     |                                |                                | and coverage date              |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 7   | Search strategy (full,         | Reported                       | Appendix A: both queries       |
+|     | reproducible)                  |                                | verbatim, with dates and the   |
+|     |                                |                                | statement that no year,        |
+|     |                                |                                | language or document-type      |
+|     |                                |                                | filter was applied             |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 8   | Selection process              | Reported                       | §3.4: deduplication;           |
+|     |                                |                                | title-and-abstract screening   |
+|     |                                |                                | by the first author, by hand,  |
+|     |                                |                                | for every record; full-text    |
+|     |                                |                                | screening with                 |
+|     |                                |                                | large-language-model           |
+|     |                                |                                | assistance in batched rounds   |
+|     |                                |                                | (two instances, about ten      |
+|     |                                |                                | reports each), every proposed  |
+|     |                                |                                | decision checked by the        |
+|     |                                |                                | authors; every decision        |
+|     |                                |                                | reviewed and ratified by all   |
+|     |                                |                                | three authors; a re-screen of  |
+|     |                                |                                | a random sample of 18          |
+|     |                                |                                | full-text records (seed 42),   |
+|     |                                |                                | none overturned. The role of   |
+|     |                                |                                | the language models is also    |
+|     |                                |                                | declared under Use of AI       |
+|     |                                |                                | assistance                     |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 9   | Data collection process        | Reported                       | §3.5: extraction into a frozen |
+|     |                                |                                | schema, with the coding rules; |
+|     |                                |                                | the Declarations (Use of AI    |
+|     |                                |                                | assistance, Data availability) |
+|     |                                |                                | state that extraction was      |
+|     |                                |                                | assisted by large language     |
+|     |                                |                                | models, that every extracted   |
+|     |                                |                                | value was ratified by all      |
+|     |                                |                                | three authors, and that a      |
+|     |                                |                                | per-study provenance ledger    |
+|     |                                |                                | traces each value to a         |
+|     |                                |                                | verbatim quotation and its     |
+|     |                                |                                | source section                 |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 10  | Data items                     | Reported                       | §3.5 and protocol.txt §5:      |
+|     |                                |                                | frozen schema of 39 data       |
+|     |                                |                                | fields and 3 operational       |
+|     |                                |                                | fields; the extraction table   |
+|     |                                |                                | is supplementary               |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 11  | Study risk of bias assessment  | Reported                       | §3.6, Reporting appraisal:     |
+|     |                                |                                | whether a study's reported     |
+|     |                                |                                | error is biased cannot be      |
+|     |                                |                                | verified from its published    |
+|     |                                |                                | text, so the appraisal records |
+|     |                                |                                | six reported items per study   |
+|     |                                |                                | (A split or validation scheme; |
+|     |                                |                                | B comparison with a            |
+|     |                                |                                | no-transfer model on the same  |
+|     |                                |                                | target data; C splits,         |
+|     |                                |                                | hyperparameters, seeds and     |
+|     |                                |                                | metrics all reported; D        |
+|     |                                |                                | statistical test; E code; F    |
+|     |                                |                                | public data) and assigns no    |
+|     |                                |                                | overall rating. Study-level;   |
+|     |                                |                                | no study was excluded on it    |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 12  | Effect measures                | Reported                       | §3.7 and §4.5: why no pooled   |
+|     |                                |                                | effect size is computed, and   |
+|     |                                |                                | the within-study relative      |
+|     |                                |                                | error reduction used as the    |
+|     |                                |                                | unit-free measure (Figure 5)   |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 13  | Synthesis methods              | Reported                       | §3.7: structured, tabular and  |
+|     |                                |                                | narrative, not meta-analytic,  |
+|     |                                |                                | with the reason stated; tables |
+|     |                                |                                | stratified by domain type; the |
+|     |                                |                                | rules for the data-history     |
+|     |                                |                                | analysis (the                  |
+|     |                                |                                | data-history-varying flag, the |
+|     |                                |                                | 90-day boundary and the regime |
+|     |                                |                                | map, the day axis and the      |
+|     |                                |                                | within-study ratio)            |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 14  | Reporting bias assessment      | Reported                       | §3.6, Missing results and      |
+|     |                                |                                | Likelihood of publication      |
+|     |                                |                                | bias: why formal small-study   |
+|     |                                |                                | methods do not apply without a |
+|     |                                |                                | pooled estimate, and the two   |
+|     |                                |                                | narrative routes used instead  |
+|     |                                |                                | (within study, item C of the   |
+|     |                                |                                | appraisal; across studies,     |
+|     |                                |                                | whether null and negative      |
+|     |                                |                                | transfer results appear at     |
+|     |                                |                                | all)                           |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 15  | Certainty assessment           | Reported                       | §5, paragraph "Certainty of    |
+|     |                                |                                | the main findings": certainty  |
+|     |                                |                                | of the evidence the included   |
+|     |                                |                                | studies provide for each       |
+|     |                                |                                | finding, stated in words, by   |
+|     |                                |                                | kind of finding. No formal     |
+|     |                                |                                | grading instrument is used,    |
+|     |                                |                                | and the paragraph says why     |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 16a | Study selection results and    | Reported                       | §4.1 and Figure 1: one PRISMA  |
+|     | flow diagram                   |                                | 2020 flow with two columns,    |
+|     |                                |                                | databases and citation         |
+|     |                                |                                | searching, merging into one    |
+|     |                                |                                | included box                   |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 16b | Studies that might appear to   | Reported                       | The records excluded on the    |
+|     | meet the criteria but were     |                                | language criterion are listed  |
+|     | excluded                       |                                | in the supplementary file      |
+|     |                                |                                | LANGUAGE-EXCLUDED.csv; every   |
+|     |                                |                                | other exclusion carries its    |
+|     |                                |                                | reason in the supplementary    |
+|     |                                |                                | screening.csv                  |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 17  | Study characteristics          | Reported                       | Supplementary Table S1         |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 18  | Risk of bias in studies        | Reported                       | Supplementary Table S3 (one    |
+|     |                                |                                | row per study, the six         |
+|     |                                |                                | reported items) and §4.7       |
+|     |                                |                                | (corpus counts per item)       |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 19  | Results of individual studies  | Reported                       | Tables 6–8 (Appendix B) and    |
+|     |                                |                                | Supplementary Tables S1–S2,    |
+|     |                                |                                | one row per study              |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 20  | Results of syntheses           | Reported                       | §4.5: the coverage plot        |
+|     |                                |                                | (Figure 3), the regime map     |
+|     |                                |                                | (Figure 4) and the             |
+|     |                                |                                | within-study error reduction   |
+|     |                                |                                | (Figure 5)                     |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 21  | Reporting biases               | Reported                       | §4.7, Missing results:         |
+|     |                                |                                | explicit null or negative      |
+|     |                                |                                | transfer results are rare,     |
+|     |                                |                                | with the structural cause and  |
+|     |                                |                                | the direction of the resulting |
+|     |                                |                                | bias on the thresholds this    |
+|     |                                |                                | review reports                 |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 22  | Certainty of evidence          | Reported                       | §5, "Certainty of the main     |
+|     |                                |                                | findings": high for the        |
+|     |                                |                                | descriptive findings           |
+|     |                                |                                | (reporting gap, zero-shot      |
+|     |                                |                                | typology, evaluation counts),  |
+|     |                                |                                | low for the findings assembled |
+|     |                                |                                | across studies (data-history   |
+|     |                                |                                | map, cost of data scarcity,    |
+|     |                                |                                | venue comparison)              |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 23  | Discussion                     | Reported                       | §5 (interpretation), §6        |
+|     |                                |                                | (limitations of the evidence   |
+|     |                                |                                | and of the review, including   |
+|     |                                |                                | the reports not retrieved) and |
+|     |                                |                                | §7 (implications, closing with |
+|     |                                |                                | the reporting checklist, §7.3) |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 24a | Registration                   | Reported                       | Declarations, Protocol and     |
+|     |                                |                                | registration: the review was   |
+|     |                                |                                | not registered                 |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 24b | Protocol access                | Reported                       | protocol.txt in the            |
+|     |                                |                                | supplementary repository       |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 24c | Protocol amendments            | Reported                       | Declarations, Protocol and     |
+|     |                                |                                | registration: the five         |
+|     |                                |                                | interpretation rules added     |
+|     |                                |                                | during screening, each dated   |
+|     |                                |                                | in the protocol                |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 25  | Support                        | Reported                       | Acknowledgements: CAPES, CNPq  |
+|     |                                |                                | and FAPERJ                     |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 26  | Competing interests            | Reported                       | Declarations: none             |
++-----+--------------------------------+--------------------------------+--------------------------------+
+| 27  | Availability of data, code and | Reported                       | Declarations, Data             |
+|     | other materials                |                                | availability: the extraction   |
+|     |                                |                                | table, the screening decisions |
+|     |                                |                                | and the provenance ledger are  |
+|     |                                |                                | available at the repository    |
+|     |                                |                                | URL; the repository's README   |
+|     |                                |                                | states that the code is        |
+|     |                                |                                | available on request           |
++-----+--------------------------------+--------------------------------+--------------------------------+

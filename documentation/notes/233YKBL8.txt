@@ -1,0 +1,78 @@
+233YKBL8 — PARK ET AL. (2023)
+=============================
+
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| Field                       | Value                          | Section     | Evidence                               |
++=============================+================================+=============+========================================+
+| tl_class_primary            | feature-repr                   | §1, §3      | "without any fine-tuning" —            |
+|                             |                                |             | source-trained models applied frozen   |
+|                             |                                |             | to target; weights not updated on      |
+|                             |                                |             | target data                            |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| tl_class_secondary          | none                           | §3          | No secondary mechanism                 |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| tl_setting                  | inductive                      | §1          | Source/target different sites; source  |
+|                             |                                |             | model infers on target                 |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §1          | "data collected from a newly built PV  |
+|                             |                                |             | power generation system" with "without |
+|                             |                                |             | any fine-tuning"; target contributes   |
+|                             |                                |             | only weather inputs, not PV labels     |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| target_data_days            | 0                              | §1          | "makes predictions on target data      |
+|                             |                                |             | without any fine-tuning"               |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| target_data_fraction        | 0                              | §1          | —                                      |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| budget_varied               | no                             | §5          | Only zero-shot tested; no budget sweep |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| budget_range_tested         | NA                             | §5          | —                                      |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| baseline_type               | zero-shot | source-only        | §5          | "compared its performance with         |
+|                             |                                |             | RNN-based SZFs trained using data from |
+|                             |                                |             | other areas" — single-site zero-shot   |
+|                             |                                |             | baselines                              |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| perf_at_min_budget          | MAE 0.038 / RMSE 0.072 (avg)   | §6          | "average MAE of 0.038 and an average   |
+|                             |                                |             | RMSE of 0.072"                         |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| perf_at_saturation          | NR                             | —           | No saturation curve                    |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| enough_threshold_reported   | none-reported                  | §5–6        | No sufficiency criterion               |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| source_selection_method     | similarity-metric              | §3          | Weights from correlation between       |
+|                             |                                |             | source/target input variables × source |
+|                             |                                |             | input/output correlation               |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| similarity_metric           | statistical-correlation        | §3          | PCC / distance correlation between     |
+|                             |                                |             | source and target inputs               |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| multi_source / source_count | yes / 8                        | §4–5        | 9 sites, one held out as target → 8    |
+|                             |                                |             | sources (LOO)                          |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| transfer_direction          | cross-site                     | §1, §4      | 9 Korean cities (Busan, Gangneung, ... |
+|                             |                                |             | Sejong)                                |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| crossover_analyzed          | no                             | §5          | No break-even analysis                 |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| validation_scheme           | holdout                        | §4–5        | 2017–2019 data, leave-one-site-out;    |
+|                             |                                |             | temporal split dates not explicitly    |
+|                             |                                |             | stated                                 |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| statistical_test            | no                             | §5          | No significance test                   |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| code_available              | no                             | —           | No repository                          |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| data_available              | yes (public)                   | Data avail. | "available from                        |
+|                             |                                |             | 'https://www.data.go.kr/index.do' and  |
+|                             |                                |             | 'https://data.kma.go.kr/cmmn/main.do'" |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| reporting_completeness      | moderate                       | §4–5        | Hyperparams in Table 4; split dates    |
+|                             |                                |             | and seeds not stated                   |
++-----------------------------+--------------------------------+-------------+----------------------------------------+
+| Obvious (section only)      | domain_type=pv-power,          | §1, §4      | —                                      |
+|                             | forecast_target=PV-power,      |             |                                        |
+|                             | year=2023,                     |             |                                        |
+|                             | backbone_model=RNN/LSTM/GRU,   |             |                                        |
+|                             | horizon=hourly (~1h)           |             |                                        |
++-----------------------------+--------------------------------+-------------+----------------------------------------+

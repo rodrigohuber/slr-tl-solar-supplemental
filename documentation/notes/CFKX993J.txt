@@ -1,0 +1,169 @@
+CFKX993J - WU ET AL. 2026
+=========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U124                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Wu et al.                      | p.1                                 |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Energies 2026, 19, 3539" p.1       |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | p.1 abstract                        |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | "the model predicts normalized PV   |
+|                           |                                | power at t" p.5                     |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | intra-hour (<1h)               | "The forecasting task is a strict   |
+|                           |                                | one-step-ahead prediction at a 15   |
+|                           |                                | min horizon." p.5                   |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | tree-ensemble                  | core model is a five-learner        |
+|                           |                                | ensemble dominated by Random Forest |
+|                           |                                | (weight 0.827 S1 / 0.728 S2, Table  |
+|                           |                                | 4 p.11). Chronos-Bolt's             |
+|                           |                                | architecture is not described in    |
+|                           |                                | the paper                           |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | feature-repr                   | pretrained model reused with no     |
+|                           |                                | weight update:                      |
+|                           |                                | "amazon/chronos-bolt-small;         |
+|                           |                                | zero-shot; no fine-tuning; context  |
+|                           |                                | 512;" Table 2 p.6                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | NR                             | not stated                          |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | NR                             | Chronos pretraining data not        |
+|                           |                                | described                           |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Generic time-series            | "a zero-shot Chronos-Bolt-Small     |
+|                           | pretraining of the             | time-series foundation model" p.1   |
+|                           | Chronos-Bolt-Small foundation  |                                     |
+|                           | model (corpus not described in |                                     |
+|                           | the paper)                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Two operating PV plants (Site  | "The experimental data were         |
+|                           | 1 50 MW, Site 2 110 MW),       | collected from two PV plants in     |
+|                           | 15-min data, test year 2020    | actual operation, denoted Site 1    |
+|                           | (35,136 records per site)      | and Site 2, with installed          |
+|                           |                                | capacities of 50 MW and 110 MW,     |
+|                           |                                | respectively." p.3                  |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Zero-shot Chronos-Bolt-Small   | Table 3 rows, p.10                  |
+|                           | nRMSE 0.03814 / 0.03888 (Sites |                                     |
+|                           | 1/2) beat 15-min persistence   |                                     |
+|                           | (0.04332 / 0.04312) and came   |                                     |
+|                           | close to site-trained Random   |                                     |
+|                           | Forest (0.03511 / 0.03763) and |                                     |
+|                           | the selected ensemble (0.03497 |                                     |
+|                           | / 0.03758)                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | zero-shot (0 target data)      | "Chronos-Bolt-Small was evaluated   |
+|                           |                                | in zero-shot mode without           |
+|                           |                                | plant-specific fine-tuning." p.5    |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 0                              | no adaptation; inference context of |
+|                           |                                | 512 steps (= 5.33 days at 15 min)   |
+|                           |                                | is conditioning input, not training |
+|                           |                                | data                                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0                              | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | NR                             | no target training budget reported  |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | site-trained supervised regressors  |
+|                           |                                | (fitted on 2019 of the same plant)  |
+|                           |                                | and persistence: Table 3 p.10       |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | nRMSE                          | RMSE on capacity-normalised power:  |
+|                           |                                | "power was normalized by installed  |
+|                           |                                | capacity C." p.4; "all three are    |
+|                           |                                | computed on the normalized-power    |
+|                           |                                | scale" p.7                          |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | nRMSE 0.03814 (Site 1),        | "Chronos-Bolt-Small 0.0167 0.03814  |
+|                           | 0.03888 (Site 2); zero-shot,   | 0.9804 0.0179 0.03888 0.9756" Table |
+|                           | 2020 test                      | 3 p.10                              |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "Chronos-Bolt-Small was        | verified                            |
+|                           | evaluated in zero-shot mode    |                                     |
+|                           | without plant-specific         |                                     |
+|                           | fine-tuning." (Sec. 2.5, p.5)  |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | a single off-the-shelf model, no    |
+|                           |                                | selection                           |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | one pretrained model; its corpus is |
+|                           |                                | not described                       |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | NR                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-variable                 | generic time-series pretraining →   |
+|                           |                                | PV power; no site/time axis         |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | persistence | local-only |     | p.7 list (15 min persistence; 24 h  |
+|                           | non-TL ML | naive              | seasonal persistence = naive;       |
+|                           |                                | seasonal Ridge, GRU = non-TL ML);   |
+|                           |                                | site-trained                        |
+|                           |                                | LightGBM/XGBoost/RF/SVR/MLP =       |
+|                           |                                | local-only                          |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | temporal holdout: "The complete     |
+|                           |                                | 2020 period (35,136 records) did    |
+|                           |                                | not participate in fitting,         |
+|                           |                                | hyperparameter setting, or scheme   |
+|                           |                                | selection, and was used only for    |
+|                           |                                | final evaluation." p.5              |
+|                           |                                | (expanding-window TimeSeriesSplit   |
+|                           |                                | inside 2019 for meta-features)      |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | nRMSE | MAE | R²               | "The root-mean-square error (RMSE), |
+|                           |                                | mean absolute error (MAE), and      |
+|                           |                                | coefficient of determination (R2)"  |
+|                           |                                | p.7, on normalised power            |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | yes (named)                    | "by a paired day-cluster bootstrap  |
+|                           |                                | with 5000 resamples, a              |
+|                           |                                | Diebold–Mariano test on             |
+|                           |                                | squared-error loss" p.7 (plus       |
+|                           |                                | Wilcoxon, Holm) — applied to        |
+|                           |                                | ensemble vs Random Forest, not to   |
+|                           |                                | Chronos                             |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | no code statement                   |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | on-request                     | "The data supporting the            |
+|                           |                                | conclusions of this study are       |
+|                           |                                | available from the corresponding    |
+|                           |                                | author upon reasonable request."    |
+|                           |                                | p.19                                |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | splits and hyperparameters fully    |
+|                           |                                | reported (Table 2 p.6, Sec. 2.4     |
+|                           |                                | p.5); random seeds not reported;    |
+|                           |                                | Chronos pretraining corpus not      |
+|                           |                                | described                           |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

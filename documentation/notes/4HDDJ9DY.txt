@@ -1,0 +1,211 @@
+4HDDJ9DY - RUAN ET AL. 2026
+===========================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Verbatim evidence + page            |
++===========================+================================+=====================================+
+| zotero_key                | U156                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Ruan et al.                    | "Guoping Ruan a, b, Yiheng Li a, b, |
+|                           |                                | Xiaoyang Chen" (p.1)                |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2026                           | "Solar Energy 317 (2026) 114996"    |
+|                           |                                | (p.1)                               |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | The transfer result is PV power:    |
+|                           |                                | "the forecasting target changes     |
+|                           |                                | from GHI in Folsom to PV power      |
+|                           |                                | output in Stanford." (p.12). See    |
+|                           |                                | judgement call 1.                   |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | "Probabilistic PV power forecasting |
+|                           |                                | performance on the Stanford dataset |
+|                           |                                | under Folsom-to-Stanford transfer   |
+|                           |                                | without fine-tuning." (p.13, Table  |
+|                           |                                | 7)                                  |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | intra-hour (<1h) | hourly      | "H ∈{10, 20, 30, 40, 50, 60} min"   |
+|                           | (~1h)                          | (p.13)                              |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | hybrid                         | ConvLSTM-VAE generator + ResNet18 + |
+|                           |                                | LSTM + MLP: "each generated         |
+|                           |                                | trajectory is combined with         |
+|                           |                                | historical solar measurements       |
+|                           |                                | through a ResNet18-based visual     |
+|                           |                                | encoder, an LSTM-based temporal     |
+|                           |                                | encoder, and a compact multilayer   |
+|                           |                                | decoder." (p.2)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | fine-tuning                    | Parameter transfer: the             |
+|                           |                                | source-trained parameters are       |
+|                           |                                | reused unchanged (zero-shot), and   |
+|                           |                                | the encoder is initialised from     |
+|                           |                                | ImageNet: "The original             |
+|                           |                                | ImageNet-pretrained ResNet18 first  |
+|                           |                                | convolution is therefore replaced   |
+|                           |                                | by an 18-channel convolution. Its   |
+|                           |                                | weights are initialized by          |
+|                           |                                | repeating the pretrained            |
+|                           |                                | three-channel kernels" (p.6). See   |
+|                           |                                | judgement call 2.                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | none                           | The generative module produces      |
+|                           |                                | future sky scenarios for            |
+|                           |                                | forecasting. It does not synthesise |
+|                           |                                | target data to overcome scarcity.   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | transductive                   | No target labels are used:          |
+|                           |                                | "directly evaluated on the Stanford |
+|                           |                                | dataset without fine-tuning, or     |
+|                           |                                | parameter updating." (p.13)         |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | The same input structure (sky       |
+|                           |                                | images + recent scalar              |
+|                           |                                | measurements) is used in both       |
+|                           |                                | domains: "The forecasting           |
+|                           |                                | configuration is kept consistent    |
+|                           |                                | with the Folsom experiment wherever |
+|                           |                                | applicable." (p.13)                 |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | Folsom, California: sky images | "data collected from January 2014   |
+|                           | + GHI, 1-min data 2014-2016;   | to July 2015 are allocated for      |
+|                           | training Jan 2014-Jul 2015,    | training, those from August to      |
+|                           | validation Aug-Dec 2015        | December 2015 for validation, and   |
+|                           |                                | the entire 2016 dataset for         |
+|                           |                                | testing." (p.8)                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | Stanford (SKIPP'd dataset      | "resulting in a total of 8423 valid |
+|                           | [28]): sky images + PV power,  | samples." (p.13)                    |
+|                           | Sept-Oct 2019, 8423 samples,   |                                     |
+|                           | evaluation only                |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | Zero-shot Folsom→Stanford      | "SkyEvo obtains the lowest CRPS at  |
+|                           | (GHI→PV power): SkyEvo gets    | all six forecasting horizons, with  |
+|                           | the lowest CRPS at all 6       | an average value of 2.89, compared  |
+|                           | horizons (mean 2.89 vs SkyGPT  | with 3.13 for SUNSETe and 3.82 for  |
+|                           | 3.82, SUNSETe 3.13) and the    | SkyGPT." (p.13) ; "the PICP values  |
+|                           | highest PICP at 5 of 6         | of all models remain below the      |
+|                           | horizons (mean 69.24%). All    | nominal coverage level" (p.14)      |
+|                           | models stay well below the     |                                     |
+|                           | nominal 90% coverage.          |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | zero-shot (0 target data)      | "No Stanford sample is used for     |
+|                           |                                | model training, validation,         |
+|                           |                                | checkpoint selection,               |
+|                           |                                | hyperparameter optimization, or     |
+|                           |                                | fine-tuning." (p.13)                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 0                              | same quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0                              | same quote                          |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | samples                        | The paper states the zero budget in |
+|                           |                                | samples ("No Stanford sample is     |
+|                           |                                | used"). See judgement call 4.       |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | Only the zero-shot arm exists.      |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | source-only                    | All comparators are also trained    |
+|                           |                                | only on the source: "trained and    |
+|                           |                                | selected exclusively on the Folsom  |
+|                           |                                | dataset and subsequently evaluated  |
+|                           |                                | on the Stanford samples with their  |
+|                           |                                | parameters fixed." (p.13)           |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | other                          | CRPS (and PICP/PINAW) for the       |
+|                           |                                | transfer result: "SkyEvo obtains    |
+|                           |                                | the lowest CRPS at all six          |
+|                           |                                | forecasting horizons" (p.13)        |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | CRPS 2.89 (6-horizon mean;     | "with an average value of 2.89"     |
+|                           | 2.74 at 10 min); PICP mean     | (p.13); "Averaged across the six    |
+|                           | 69.24%                         | horizons, SkyEvo achieves a PICP of |
+|                           |                                | 69.24%" (p.13); Table 7 CRPS row    |
+|                           |                                | SkyEvo: 2.74, 3.02, 2.73, 3.07,     |
+|                           |                                | 2.83, 2.93 (p.13). CRPS units are   |
+|                           |                                | not stated (PV power in original    |
+|                           |                                | scale).                             |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | Only one budget (zero).             |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | "No Stanford sample is used    | verified                            |
+|                           | for model training,            |                                     |
+|                           | validation, checkpoint         |                                     |
+|                           | selection, hyperparameter      |                                     |
+|                           | optimization, or fine-tuning." |                                     |
+|                           | (p.13, §3.4)                   |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | none/all-available             | Folsom is the paper's single        |
+|                           |                                | primary dataset. No selection       |
+|                           |                                | procedure.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | none                           | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | Single source (Folsom).             |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site | cross-variable    | "The Stanford experiment therefore  |
+|                           |                                | represents both a" [page break]     |
+|                           |                                | "cross-dataset and cross-target     |
+|                           |                                | transfer setting" (p.12-13)         |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | non-TL ML                      | SkyGPT, SUNSETe, SUNSETq, CNNLSTMq, |
+|                           |                                | ViTq, all applied zero-shot.        |
+|                           |                                | Clear-sky persistence is used only  |
+|                           |                                | as the FS reference on Folsom: "In  |
+|                           |                                | this study, the clear-sky           |
+|                           |                                | persistence model serves as the     |
+|                           |                                | reference." (p.7)                   |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | Temporal holdout on Folsom, plus a  |
+|                           |                                | fully held-out target site: "This   |
+|                           |                                | temporal partitioning ensures a     |
+|                           |                                | clear chronological separation      |
+|                           |                                | between model training and          |
+|                           |                                | evaluation phases." (p.8)           |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | nRMSE | skill-score | other    | "three complementary metrics are    |
+|                           |                                | utilized: the prediction interval   |
+|                           |                                | coverage probability (PICP), the    |
+|                           |                                | prediction interval normalized      |
+|                           |                                | average width (PINAW), and the      |
+|                           |                                | continuous ranked probability score |
+|                           |                                | (CRPS)" (p.6); "the normalized      |
+|                           |                                | root-mean-square error (nRMSE), the |
+|                           |                                | forecasting skill (FS), and the     |
+|                           |                                | ramp score (RS)" (p.7). nRMSE and   |
+|                           |                                | FS are reported only on Folsom.     |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | None reported.                      |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement or link anywhere  |
+|                           |                                | in the paper.                       |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | proprietary                    | "The data that has been used is     |
+|                           |                                | confidential." (p.15). See          |
+|                           |                                | judgement call 6: both datasets are |
+|                           |                                | cited public benchmarks.            |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | moderate                       | Splits, epochs, optimiser, learning |
+|                           |                                | rate and scheduler are reported:    |
+|                           |                                | "The model is trained over 60       |
+|                           |                                | epochs" ; "The initial learning     |
+|                           |                                | rate is set to 0.01" (p.8). Seeds,  |
+|                           |                                | batch size and repeat runs are not  |
+|                           |                                | reported, and no code is released.  |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-blind-2026-10-27          | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     | —                                   |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | RULED by the first author      | —                                   |
+|                           | 2026-10-27; opus-blind +       |                                     |
+|                           | quotes verified                |                                     |
++---------------------------+--------------------------------+-------------------------------------+

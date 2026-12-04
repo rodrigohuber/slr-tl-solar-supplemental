@@ -1,0 +1,342 @@
+REVIEW PROTOCOL
+===============
+
+Systematic review: Transfer learning for solar irradiance and PV power forecasting.
+
+The research questions, eligibility criteria, table shells and extraction schema below were fixed
+before extraction began; the schema was frozen as version 1.1 on 14 June 2026. Changes made after
+that date are not written into the sections; they are listed, dated, in Section 6. Field names keep
+the word budget; the article calls the same quantity the target-data history.
+
+1. Objective
+------------
+
+To establish how much target-site data the published transfer-learning methods for solar forecasting
+use, how systematically that amount is treated as a variable, and where the evidence is missing.
+
+2. Research questions
+---------------------
+
+  - RQ1 (techniques). Which transfer-learning techniques are used for solar forecasting, and how do
+    they map onto a technique taxonomy (fine-tuning, feature transfer, instance transfer, domain
+    adaptation, multi-task, meta-learning)?
+  - RQ2 (target data). How much target-domain data do the methods use, and how systematically is
+    that amount treated as a variable (fixed or varied; reported sufficiency thresholds; performance
+    as the amount grows)?
+  - RQ3 (sources). How are source domains chosen, which notions of source–target similarity are
+    used, and is a break-even between transfer and local-only training analyzed?
+  - RQ4 (evaluation). Which baselines, validation schemes, metrics and statistical tests are used,
+    and are code and data available?
+
+RQ3 is stated in the article in two parts (RQ3a, RQ3b); see Section 6.
+
+3. Eligibility
+--------------
+
++--------------------------------+--------------------------------+--------------------------------+
+| Axis                           | Include                        | Exclude                        |
++================================+================================+================================+
+| Population                     | Forecasting of solar           | Non-solar forecasting; solar   |
+|                                | irradiance (GHI, DNI, DHI) or  | parameter extraction, fault    |
+|                                | PV power output                | diagnosis or siting only       |
++--------------------------------+--------------------------------+--------------------------------+
+| Intervention                   | Transfer learning in a         | "Fine-tuning" that is only     |
+|                                | substantive sense: knowledge   | hyperparameter tuning;         |
+|                                | reused across a domain         | training and testing within    |
+|                                | boundary (site, region,        | one domain with no boundary    |
+|                                | climate, time, resolution,     | crossed; online adaptation     |
+|                                | variable or technology),       | within one domain              |
+|                                | including zero-shot            |                                |
+|                                | application of a               |                                |
+|                                | source-trained model,          |                                |
+|                                | pretrain-then-fine-tune,       |                                |
+|                                | domain adaptation, and         |                                |
+|                                | feature, instance, multi-task  |                                |
+|                                | and meta-learning transfer     |                                |
++--------------------------------+--------------------------------+--------------------------------+
+| Comparator                     | Any (including zero-shot       | —                              |
+|                                | against fine-tuned, and        |                                |
+|                                | local-only baselines)          |                                |
++--------------------------------+--------------------------------+--------------------------------+
+| Outcome                        | A quantitative forecast-skill  | No quantitative forecast       |
+|                                | result at a horizon (RMSE,     | evaluation; estimation or      |
+|                                | MAE, MAPE, skill score or      | nowcast mapping with no future |
+|                                | equivalent)                    | horizon                        |
++--------------------------------+--------------------------------+--------------------------------+
+| Study type                     | Peer-reviewed empirical        | Reviews and surveys (a review  |
+|                                | studies                        | of transfer learning for solar |
+|                                |                                | forecasting is kept as         |
+|                                |                                | background and contributes no  |
+|                                |                                | data)                          |
++--------------------------------+--------------------------------+--------------------------------+
+| Language (added 16 Sep 2026,   | Reports written in English     | Reports in any other language  |
+| Section 6)                     |                                |                                |
++--------------------------------+--------------------------------+--------------------------------+
+
+The amount of target data a study uses is never a screening criterion; it is extracted. A zero-shot
+study, which uses no target data, is in scope.
+
+Interpretation rules, fixed during screening (dates in Section 6):
+
+  1. Distinct or unseen target. The test is transfer toward a distinct domain, or generalization to
+     an unseen one. Adapting a model to its own single-site drift over time (continual learning,
+     sample reweighting, drift alignment) does not qualify.
+  2. Domains within one dataset. A dataset can hold more than one domain. Transfer between groups
+     that differ systematically and exist side by side, such as customer segments or levels of a
+     spatial hierarchy, crosses a genuine boundary.
+  3. Target absent from training. A model that predicts a target site from neighbouring sites
+     qualifies only if the target is absent from training entirely. Leaving out only the target's
+     input features while training on its own labels is spatial regression, not transfer.
+  4. Forecasts inside an application. A forecast embedded in a downstream application (IoT, energy
+     management, grid operation) is judged on its forecasting contribution.
+  5. Pretrained backbones. Transfer from a pretrained vision model, language model or time-series
+     foundation model is in scope, zero-shot included, provided the solar-forecast result is
+     quantitative and trustworthy. Results compromised on integrity grounds (for example,
+     classification metrics reported for a regression task) are excluded. These studies are
+     stratified at synthesis, not excluded.
+
+Irradiance and PV-power forecasting are both included and reported separately where it matters; all
+forecast horizons are included, with horizon as a stratifier and not a filter.
+
+4. Table shells
+---------------
+
++-----------------------+----------+---------------------------------------------------------------+
+| Table                 | Question | Columns                                                       |
++=======================+==========+===============================================================+
+| Study characteristics | all      | domain type, forecast target, horizon, backbone, technique    |
+|                       |          | class, source and target domain, headline result              |
++-----------------------+----------+---------------------------------------------------------------+
+| Technique taxonomy    | RQ1      | class, definition, number of studies, representative studies  |
++-----------------------+----------+---------------------------------------------------------------+
+| Target-data evidence  | RQ2      | target data used, varied or not, range tested, baseline type, |
+|                       |          | metric, performance at the smallest and largest amount,       |
+|                       |          | reported threshold                                            |
++-----------------------+----------+---------------------------------------------------------------+
+| Source selection      | RQ3      | selection method, similarity metric, multi-source, break-even |
+|                       |          | analyzed                                                      |
++-----------------------+----------+---------------------------------------------------------------+
+| Evaluation            | RQ4      | baselines, validation scheme, metrics, statistical test, code |
+|                       |          | and data availability, reporting completeness                 |
++-----------------------+----------+---------------------------------------------------------------+
+
+Planned figures: the PRISMA flow diagram; forecast performance against the amount of target data,
+across studies, for the studies that vary it; publications per year by technique class.
+
+Technique taxonomy (RQ1). One primary class per study, the mechanism its contribution rests on; a
+secondary tag for genuine hybrids.
+
++--------------------------+-----------------------------------------------------------------------+
+| Class                    | Definition                                                            |
++==========================+=======================================================================+
+| Fine-tuning              | Pretrain on the source, then continue training some or all layers on  |
+|                          | target data                                                           |
++--------------------------+-----------------------------------------------------------------------+
+| Feature transfer         | Reuse learned features with the base weights frozen; only a head is   |
+|                          | retrained                                                             |
++--------------------------+-----------------------------------------------------------------------+
+| Domain adaptation        | Align source and target feature distributions, usually without target |
+|                          | labels (discrepancy, adversarial or reconstruction based)             |
++--------------------------+-----------------------------------------------------------------------+
+| Instance transfer        | Select or reweight source samples to train the target model           |
++--------------------------+-----------------------------------------------------------------------+
+| Multi-task               | One model trained jointly across sites or tasks through shared        |
+|                          | parameters                                                            |
++--------------------------+-----------------------------------------------------------------------+
+| Meta-learning / few-shot | Learning to adapt across tasks for fast target adaptation             |
++--------------------------+-----------------------------------------------------------------------+
+
+Generative augmentation (GAN or VAE producing training data) is a secondary tag, not a primary
+class.
+
+5. Extraction schema (version 1.1)
+----------------------------------
+
+The released extraction table has 39 data fields and 3 operational fields (extracted_by,
+extraction_date, qc_status). A value not stated in the study is coded NR.
+
++------------------------------+----------------------------------+--------------------------------+
+| Field                        | Definition                       | Values                         |
++==============================+==================================+================================+
+| zotero_key, ref, year        | Study key, first author, year    | text                           |
++------------------------------+----------------------------------+--------------------------------+
+| domain_type                  | Stratification key               | irradiance, pv-power           |
++------------------------------+----------------------------------+--------------------------------+
+| forecast_target              | Quantity forecast                | GHI, DNI, DHI, POA, PV-power,  |
+|                              |                                  | other                          |
++------------------------------+----------------------------------+--------------------------------+
+| horizon                      | Lead-time bands (several         | intra-hour, hourly, intra-day, |
+|                              | allowed)                         | day-ahead, multi-day           |
++------------------------------+----------------------------------+--------------------------------+
+| backbone_model               | Core architecture                | MLP, CNN, RNN/LSTM/GRU,        |
+|                              |                                  | Transformer, hybrid,           |
+|                              |                                  | tree-ensemble, GAN, VAE, other |
++------------------------------+----------------------------------+--------------------------------+
+| tl_class_primary             | Primary taxonomy class           | fine-tuning, feature-repr,     |
+|                              |                                  | domain-adapt, instance,        |
+|                              |                                  | multi-task, meta-fewshot       |
++------------------------------+----------------------------------+--------------------------------+
+| tl_class_secondary           | Hybrid tag                       | the same classes, generative,  |
+|                              |                                  | or none                        |
++------------------------------+----------------------------------+--------------------------------+
+| tl_setting                   | Transfer setting                 | inductive, transductive,       |
+|                              |                                  | unsupervised                   |
++------------------------------+----------------------------------+--------------------------------+
+| adaptation_regime            | How much target data the method  | zero-shot (no target data),    |
+|                              | uses, as a category              | few-shot (limited target       |
+|                              |                                  | data), full (large target      |
+|                              |                                  | set), varied (the study varies |
+|                              |                                  | the amount)                    |
++------------------------------+----------------------------------+--------------------------------+
+| feature_space                | Source and target features alike | homogeneous, heterogeneous     |
+|                              | or not                           |                                |
++------------------------------+----------------------------------+--------------------------------+
+| source_domain, target_domain | Domains transferred between      | text                           |
++------------------------------+----------------------------------+--------------------------------+
+| headline_result              | Key finding in one line          | text                           |
++------------------------------+----------------------------------+--------------------------------+
+| target_data_days             | Target data used for adaptation, | number, or full                |
+|                              | in days, converted from samples  |                                |
+|                              | or hours at the stated           |                                |
+|                              | resolution                       |                                |
++------------------------------+----------------------------------+--------------------------------+
+| target_data_fraction         | The same amount as a fraction of | 0 to 1                         |
+|                              | the available target history     |                                |
++------------------------------+----------------------------------+--------------------------------+
+| target_data_unit_raw         | The unit as the study reported   | days, weeks, months, years,    |
+|                              | it                               | samples, hours, fraction       |
++------------------------------+----------------------------------+--------------------------------+
+| budget_varied                | Does the study compare two or    | yes, no                        |
+|                              | more amounts of target data?     |                                |
++------------------------------+----------------------------------+--------------------------------+
+| budget_range_tested          | If varied: smallest to largest   | text, or NA                    |
+|                              | amount, in days                  |                                |
++------------------------------+----------------------------------+--------------------------------+
+| baseline_type                | What the transfer result is      | zero-shot, local-only,         |
+|                              | compared against (several        | full-data, source-only, none   |
+|                              | allowed)                         |                                |
++------------------------------+----------------------------------+--------------------------------+
+| metric                       | Primary error metric of that     | RMSE, MAE, MAPE, nRMSE, MBE,   |
+|                              | comparison                       | R², skill-score, other         |
++------------------------------+----------------------------------+--------------------------------+
+| perf_at_min_budget           | Metric at the smallest amount    | number                         |
+|                              | tested                           |                                |
++------------------------------+----------------------------------+--------------------------------+
+| perf_at_saturation           | Metric where more data stops     | number                         |
+|                              | helping, or at the largest       |                                |
+|                              | amount tested                    |                                |
++------------------------------+----------------------------------+--------------------------------+
+| enough_threshold_reported    | Does the study state how much    | numeric-days, qualitative,     |
+|                              | target data is enough?           | none-reported                  |
++------------------------------+----------------------------------+--------------------------------+
+| budget_evidence_quote        | Verbatim passage, with section   | text                           |
+|                              | or page, backing the values      |                                |
+|                              | above                            |                                |
++------------------------------+----------------------------------+--------------------------------+
+| source_selection_method      | How the sources were chosen      | none/all-available,            |
+|                              |                                  | expert/manual,                 |
+|                              |                                  | similarity-metric,             |
+|                              |                                  | data-driven/learned            |
++------------------------------+----------------------------------+--------------------------------+
+| similarity_metric            | Notion of source–target          | none, geographic-distance,     |
+|                              | similarity used                  | climate-zone,                  |
+|                              |                                  | statistical-correlation, DTW,  |
+|                              |                                  | distribution-distance,         |
+|                              |                                  | learned-embedding, other       |
++------------------------------+----------------------------------+--------------------------------+
+| multi_source, source_count   | Several sources pooled; how many | yes, no; number                |
++------------------------------+----------------------------------+--------------------------------+
+| transfer_direction           | Axis of the domain shift         | cross-site, cross-region,      |
+|                              | (several allowed)                | cross-climate, cross-time,     |
+|                              |                                  | cross-resolution,              |
+|                              |                                  | cross-variable,                |
+|                              |                                  | cross-technology               |
++------------------------------+----------------------------------+--------------------------------+
+| crossover_analyzed           | Is a break-even between transfer | yes, no                        |
+|                              | and local-only training          |                                |
+|                              | analyzed?                        |                                |
++------------------------------+----------------------------------+--------------------------------+
+| baselines_compared           | Reference models (several        | persistence, climatology,      |
+|                              | allowed)                         | local-only, non-TL ML,         |
+|                              |                                  | full-data, naive, other        |
++------------------------------+----------------------------------+--------------------------------+
+| validation_scheme            | Train/test partitioning          | holdout, k-fold CV,            |
+|                              |                                  | temporal/blocked CV, LOOCV,    |
+|                              |                                  | walk-forward                   |
++------------------------------+----------------------------------+--------------------------------+
+| metrics                      | Error metrics reported (several  | RMSE, MAE, MAPE, nRMSE, MBE,   |
+|                              | allowed)                         | R², skill-score, other         |
++------------------------------+----------------------------------+--------------------------------+
+| statistical_test             | Significance test used           | yes (named), no                |
++------------------------------+----------------------------------+--------------------------------+
+| code_available               | Code release                     | yes (link), on-request, no     |
++------------------------------+----------------------------------+--------------------------------+
+| data_available               | Data release                     | yes (public), on-request,      |
+|                              |                                  | proprietary, no                |
++------------------------------+----------------------------------+--------------------------------+
+| reporting_completeness       | How much of the evaluation       | low, moderate, high, unclear   |
+|                              | set-up is missing from the       |                                |
+|                              | report: low = splits,            |                                |
+|                              | hyperparameters, seeds and       |                                |
+|                              | metrics all reported; high = key |                                |
+|                              | items missing; moderate =        |                                |
+|                              | between                          |                                |
++------------------------------+----------------------------------+--------------------------------+
+
+6. Amendments after the freeze
+------------------------------
+
+Each change is dated. Unless stated, none changed a count.
+
++-------------+------------------------------------------------------------------------------------+
+| Date        | Change                                                                             |
++=============+====================================================================================+
+| 14 Jun 2026 | adaptation_regime added before extraction began (schema version 1.1).              |
+|             | Interpretation rules 1 and 2 fixed during screening.                               |
++-------------+------------------------------------------------------------------------------------+
+| 15 Jun 2026 | Interpretation rules 3 and 4 fixed during screening.                               |
++-------------+------------------------------------------------------------------------------------+
+| 23 Jun 2026 | cross-technology accepted as a value of transfer_direction; the eligibility        |
+|             | criteria already named technology as a domain boundary.                            |
++-------------+------------------------------------------------------------------------------------+
+| 24 Jun 2026 | Interpretation rule 5 fixed, replacing a narrower draft that excluded              |
+|             | pretrained-backbone transfer.                                                      |
++-------------+------------------------------------------------------------------------------------+
+| 10 Aug 2026 | The clause admitting high-quality preprints was never used; the corpus is          |
+|             | restricted to peer-reviewed material indexed by Scopus or Web of Science, as the   |
+|             | article states. Commitment added to re-run both searches before final publication  |
+|             | and report any change.                                                             |
++-------------+------------------------------------------------------------------------------------+
+| 25 Aug 2026 | Citation search added: run once over the included studies and not repeated on the  |
+|             | studies it adds; its candidates screened at title and abstract only; its filter at |
+|             | least as broad as the database query.                                              |
++-------------+------------------------------------------------------------------------------------+
+| 16 Sep 2026 | Language criterion stated: reports written in English. The searches carry no       |
+|             | language filter; the restriction acts at screening. For the 8 records excluded on  |
+|             | language, the language was inferred from the venue (the database records carry no  |
+|             | language field). No included study came from such a venue.                         |
++-------------+------------------------------------------------------------------------------------+
+| 13 Oct 2026 | RQ3 stated in two parts in the article: RQ3a, how sources are chosen for a target; |
+|             | RQ3b, whether source–target similarity predicts the transfer outcome. Same scope,  |
+|             | no new field.                                                                      |
++-------------+------------------------------------------------------------------------------------+
+| 14 Oct 2026 | Background rule worded as applied: a review is background if it discusses transfer |
+|             | learning for forecasting, and excluded if not.                                     |
++-------------+------------------------------------------------------------------------------------+
+| 27 Oct 2026 | Rule 3 extended to every training stage: the target's own labelled data must not   |
+|             | take part in the source stage (pretraining, pooled or joint training, multi-task   |
+|             | co-training, federated training). Fine-tuning on the target after the source stage |
+|             | is unaffected, as is domain adaptation that uses only the target's unlabelled      |
+|             | inputs. Applied to every study then included: 9 excluded.                          |
++-------------+------------------------------------------------------------------------------------+
+| 28 Oct 2026 | The article calls the target-data budget the target-data history; field names are  |
+|             | unchanged.                                                                         |
++-------------+------------------------------------------------------------------------------------+
+| 2 Dec 2026  | Item C of the article's reporting appraisal (splits, hyperparameters, seeds and    |
+|             | metrics, all four) coded study by study against that definition (Supplementary     |
+|             | Table S3, column Full), and no longer read from the overall rating                 |
+|             | reporting_completeness. The count is 9.                                            |
++-------------+------------------------------------------------------------------------------------+
+| Release     | The adaptation_regime value for studies that vary the amount of target data is     |
+|             | released as varied, the article's term; it was recorded as swept.                  |
++-------------+------------------------------------------------------------------------------------+

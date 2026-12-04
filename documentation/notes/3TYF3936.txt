@@ -1,0 +1,91 @@
+3TYF3936 — WENLONG ET AL. (2025)
+================================
+
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| Field                       | Value                               | Section          | Evidence                       |
++=============================+=====================================+==================+================================+
+| tl_class_primary            | feature-repr                        | §II.A–B          | "LLMs can be directly applied  |
+|                             |                                     |                  | to other datasets ... without  |
+|                             |                                     |                  | the need for further           |
+|                             |                                     |                  | fine-tuning" — frozen backbone |
+|                             |                                     |                  | applied to new target          |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| tl_class_secondary          | none                                | —                | None                           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| tl_setting                  | inductive                           | §II.B            | "the pre-trained Chronos is    |
+|                             |                                     |                  | used to perform zero-shot      |
+|                             |                                     |                  | solar power forecasting" —     |
+|                             |                                     |                  | labelled test data exist,      |
+|                             |                                     |                  | unused for adaptation          |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)           | §II.B            | "without the need for          |
+|                             |                                     |                  | fine-tuning on a solar power   |
+|                             |                                     |                  | dataset ... does not require   |
+|                             |                                     |                  | historical data for            |
+|                             |                                     |                  | fine-tuning"                   |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| target_data_days            | 0                                   | §II.B            | "without the need for          |
+|                             |                                     |                  | fine-tuning on a solar power   |
+|                             |                                     |                  | dataset"                       |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| target_data_fraction        | 0                                   | §II.B            | Same                           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| budget_varied               | no                                  | §III             | Only zero-shot regime tested   |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| budget_range_tested         | NA                                  | —                | —                              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| baseline_type               | zero-shot | local-only              | §III.A           | Chronos zero-shot vs locally   |
+|                             |                                     |                  | trained statistical + neural   |
+|                             |                                     |                  | baselines                      |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| perf_at_min_budget          | RMSE 3.119 MW, MAE 1.360 MW (DS1,   | §III.B, Table I  | Table I                        |
+|                             | 30-min)                             |                  |                                |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| perf_at_saturation          | NR                                  | —                | Single regime                  |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                       | —                | —                              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| source_selection_method     | none/all-available                  | §II.A            | "large and diverse set of time |
+|                             |                                     |                  | series data" — no selection    |
+|                             |                                     |                  | criterion                      |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| similarity_metric           | none                                | §II              | —                              |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| multi_source / source_count | yes / NR                            | §II.A            | "Kaggle, the M-competition,    |
+|                             |                                     |                  | and the Monash Repository,     |
+|                             |                                     |                  | including approximately 890000 |
+|                             |                                     |                  | univariate time series" —      |
+|                             |                                     |                  | count of datasets not          |
+|                             |                                     |                  | disaggregated                  |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| transfer_direction          | cross-site | cross-variable         | §II.A, §III.A    | General TS → solar PV          |
+|                             |                                     |                  | (cross-variable); 4 distinct   |
+|                             |                                     |                  | plants (cross-site)            |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| crossover_analyzed          | no                                  | §III             | No break-even vs local-only    |
+|                             |                                     |                  | across budget                  |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| validation_scheme           | holdout                             | §III.A           | "data from January to March is |
+|                             |                                     |                  | used as the training set,      |
+|                             |                                     |                  | while data in April serves as  |
+|                             |                                     |                  | the validation set. Data from  |
+|                             |                                     |                  | May and June is used as the    |
+|                             |                                     |                  | test set."                     |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| statistical_test            | no                                  | §III             | None                           |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| code_available              | no                                  | —                | No link                        |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| data_available              | yes (public)                        | §III.A, Ref [26] | Chinese State Grid competition |
+|                             |                                     |                  | data on figshare               |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| reporting_completeness      | moderate                            | §II–III          | Hyperparams reported, test     |
+|                             |                                     |                  | repeated 30×; seeds not stated |
++-----------------------------+-------------------------------------+------------------+--------------------------------+
+| Obvious (section only)      | domain_type=pv-power,               | §I–III           | —                              |
+|                             | forecast_target=PV-power,           |                  |                                |
+|                             | year=2025,                          |                  |                                |
+|                             | backbone_model=Transformer          |                  |                                |
+|                             | (T5/Chronos),                       |                  |                                |
+|                             | horizon=intra-hour|hourly|intra-day |                  |                                |
++-----------------------------+-------------------------------------+------------------+--------------------------------+

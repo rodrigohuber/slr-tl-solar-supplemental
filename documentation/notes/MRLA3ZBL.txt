@@ -1,0 +1,191 @@
+MRLA3ZBL - GUARINO ET AL. 2026
+==============================
+
++--------------------------------+--------------------------------+-----------------------------------------+
+| Field                          | Value                          | Verbatim evidence + page                |
++================================+================================+=========================================+
+| zotero_key                     | U134                           | packet                                  |
++--------------------------------+--------------------------------+-----------------------------------------+
+| ref                            | Guarino et al.                 | p. 1                                    |
++--------------------------------+--------------------------------+-----------------------------------------+
+| year                           | 2026                           | "Energy Conversion and Management 369   |
+|                                |                                | (2026) 122078" (p. 1)                   |
++--------------------------------+--------------------------------+-----------------------------------------+
+| domain_type                    | pv-power                       | "seven years of real 15-minute PV       |
+|                                |                                | production data from a grid-connected   |
+|                                |                                | plant with two synchronised inverters"  |
+|                                |                                | (p. 1)                                  |
++--------------------------------+--------------------------------+-----------------------------------------+
+| forecast_target                | PV-power                       | inverter active power (Table 1, p. 4)   |
++--------------------------------+--------------------------------+-----------------------------------------+
+| horizon                        | NR                             | Only SARIMA (non-TL, hourly) states its |
+|                                |                                | step: "at each hour, the model          |
+|                                |                                | incorporates the newly observed value   |
+|                                |                                | and produces a prediction for the next  |
+|                                |                                | hour." (p. 7). For Chronos-2 and BiLSTM |
+|                                |                                | the lead time is never stated. A        |
+|                                |                                | one-step 15-min forecast is implied,    |
+|                                |                                | but not stated (JC2).                   |
++--------------------------------+--------------------------------+-----------------------------------------+
+| backbone_model                 | Transformer                    | "The variant used in this study has     |
+|                                |                                | approximately 220 million parameters    |
+|                                |                                | and it is applied in zero-shot          |
+|                                |                                | forecasting mode, without any           |
+|                                |                                | fine-tuning on plant-specific data."    |
+|                                |                                | (p. 8); the model is built on T5 (p.    |
+|                                |                                | 8). The T2 arm is Prophet, which would  |
+|                                |                                | be "other".                             |
++--------------------------------+--------------------------------+-----------------------------------------+
+| tl_class_primary               | feature-repr                   | The pretrained weights are reused with  |
+|                                |                                | no update: "This study evaluates        |
+|                                |                                | Chronos-2 exclusively without           |
+|                                |                                | fine-tuning." (p. 17)                   |
++--------------------------------+--------------------------------+-----------------------------------------+
+| tl_class_secondary             | none                           | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| tl_setting                     | transductive                   | Same task (forecasting); no target      |
+|                                |                                | labels used for training                |
++--------------------------------+--------------------------------+-----------------------------------------+
+| adaptation_regime              | zero-shot (0 target data)      | "Chronos-2, a zero-shot foundation      |
+|                                |                                | model requiring no fine-tuning on       |
+|                                |                                | plant-specific data" (p. 1); T2 is also |
+|                                |                                | zero-shot                               |
++--------------------------------+--------------------------------+-----------------------------------------+
+| feature_space                  | homogeneous                    | univariate power series in Phase 1      |
++--------------------------------+--------------------------------+-----------------------------------------+
+| source_domain                  | (a) Chronos-2 generic corpus;  | "Chronos-2 was not trained on data from |
+|                                | (b) Inverter 1, Years 1-5      | the target plant or indeed on any       |
+|                                |                                | energy data specifically." (p. 8)       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| target_domain                  | (a) Inverter 1, private ~200   | "Spatial generalisation performance on  |
+|                                | kWp Italian plant, test Year   | Test Year 7, Inverter 2 (Prophet Phase  |
+|                                | 7; (b) Inverter 2              | 2 model)." (p. 13)                      |
++--------------------------------+--------------------------------+-----------------------------------------+
+| headline_result                | Chronos-2 zero-shot R² 0.957 / | p. 9 quote above; "Zero-shot transfer   |
+|                                | NRMSE 5.40% vs BiLSTM (5 yr    | achieves R2 = 0.966 and NRMSE = 4.86%,  |
+|                                | local) 0.964 / 4.97%; Prophet  | outperforming the fine-tuned model (R2  |
+|                                | zero-shot inverter transfer    | = 0.936, NRMSE = 6.65%)" (p. 12)        |
+|                                | (nowcast) R² 0.966 vs          |                                         |
+|                                | retrained 0.936                |                                         |
++--------------------------------+--------------------------------+-----------------------------------------+
+| target_data_days               | 0                              | zero-shot. The 30-day context window is |
+|                                |                                | inference input, not adaptation data    |
+|                                |                                | (JC4).                                  |
++--------------------------------+--------------------------------+-----------------------------------------+
+| target_data_fraction           | 0                              | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| target_data_unit_raw           | NR                             | no target budget used                   |
++--------------------------------+--------------------------------+-----------------------------------------+
+| budget_varied                  | no                             | The TL arms are zero-shot only. The     |
+|                                |                                | "fine-tuned" Prophet arm is a full      |
+|                                |                                | refit on Inverter 2, so it is a         |
+|                                |                                | local-only model rather than adaptation |
+|                                |                                | of the transferred model (JC5).         |
++--------------------------------+--------------------------------+-----------------------------------------+
+| budget_range_tested            | NA                             | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| baseline_type                  | local-only                     | "This near-parity between a model that  |
+|                                |                                | required five years of plant-specific   |
+|                                |                                | training data and one that required     |
+|                                |                                | none is a central finding of this       |
+|                                |                                | benchmark." (p. 9)                      |
++--------------------------------+--------------------------------+-----------------------------------------+
+| metric                         | nRMSE                          | range-normalised: "The Normalized Root  |
+|                                |                                | Mean Square Error (NRMSE) scales RMSE   |
+|                                |                                | by the observed range" (p. 9). R² is    |
+|                                |                                | co-headline.                            |
++--------------------------------+--------------------------------+-----------------------------------------+
+| perf_at_min_budget             | nRMSE 5.40% (RMSE 4.68 kW, R²  | Table 4 (p. 9). For T2: Table 8         |
+|                                | 0.9572), Chronos-2 zero-shot   | zero-shot NRMSE 4.86, RMSE 4.27 kW, R²  |
+|                                | Phase 1, test Year 7           | 0.9659 (p. 13).                         |
++--------------------------------+--------------------------------+-----------------------------------------+
+| perf_at_saturation             | NR                             | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| enough_threshold_reported      | none-reported                  | The only sufficiency-type remark        |
+|                                |                                | concerns anomaly recall, not transfer   |
+|                                |                                | budget, and is not tested: "a           |
+|                                |                                | supervised model calibrated on at least |
+|                                |                                | one year of validation data is          |
+|                                |                                | preferable when such data is            |
+|                                |                                | available." (p. 14)                     |
++--------------------------------+--------------------------------+-----------------------------------------+
+| budget_evidence_quote          | see CSV                        | p. 9                                    |
++--------------------------------+--------------------------------+-----------------------------------------+
+| source_selection_method        | none/all-available             | T1 uses an off-the-shelf model. In T2,  |
+|                                |                                | Inverter 1 is simply the source, with   |
+|                                |                                | no selection procedure.                 |
++--------------------------------+--------------------------------+-----------------------------------------+
+| similarity_metric              | statistical-correlation        | For T2 only: "This near-unit            |
+|                                |                                | correlation justifies the spatial       |
+|                                |                                | generalisation experiments described in |
+|                                |                                | Section 3" (p. 4). There is no          |
+|                                |                                | similarity notion for T1.               |
++--------------------------------+--------------------------------+-----------------------------------------+
+| multi_source                   | no                             | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| source_count                   | 1                              | One source model per arm. The Chronos-2 |
+|                                |                                | corpus is multi-domain internally       |
+|                                |                                | (JC6).                                  |
++--------------------------------+--------------------------------+-----------------------------------------+
+| transfer_direction             | cross-site | cross-variable    | cross-variable = generic non-energy     |
+|                                |                                | series to PV power (T1); cross-site =   |
+|                                |                                | cross-inverter (T2): "Cross-inverter    |
+|                                |                                | spatial generalisation, applying a      |
+|                                |                                | model trained on one inverter to a      |
+|                                |                                | synchronised second unit of the same    |
+|                                |                                | plant, is a practically relevant        |
+|                                |                                | deployment scenario" (p. 3)             |
++--------------------------------+--------------------------------+-----------------------------------------+
+| crossover_analyzed             | no                             | —                                       |
++--------------------------------+--------------------------------+-----------------------------------------+
+| baselines_compared             | local-only | non-TL ML         | BiLSTM, SARIMA(X) and Prophet, all      |
+|                                |                                | fitted on the plant's Years 1-5. No     |
+|                                |                                | persistence or climatology baseline.    |
++--------------------------------+--------------------------------+-----------------------------------------+
+| validation_scheme              | holdout                        | "The dataset is divided into three      |
+|                                |                                | non-overlapping, strictly chronological |
+|                                |                                | segments, as described in Table 2. No   |
+|                                |                                | shuffling is applied at any stage" (p.  |
+|                                |                                | 6); train Years 1-5, validation Year 6, |
+|                                |                                | test Year 7                             |
++--------------------------------+--------------------------------+-----------------------------------------+
+| metrics                        | RMSE | MAE | R² | nRMSE        | Tables 4, 5, 8                          |
++--------------------------------+--------------------------------+-----------------------------------------+
+| statistical_test               | no                             | The ADF test is a stationarity check,   |
+|                                |                                | not a significance test.                |
++--------------------------------+--------------------------------+-----------------------------------------+
+| code_available                 | yes (link)                     | "The analysis code supporting the       |
+|                                |                                | findings of this paper is available on  |
+|                                |                                | Zenodo at https://doi.org/              |
+|                                |                                | 10.5281/zenodo.20288098 under MIT       |
+|                                |                                | license." (p. 19). The paper states the |
+|                                |                                | code IS available. URL:                 |
+|                                |                                | https://doi.org/10.5281/zenodo.20288098 |
++--------------------------------+--------------------------------+-----------------------------------------+
+| data_available                 | proprietary                    | "The dataset used in this study         |
+|                                |                                | originates from a privately operated    |
+|                                |                                | photovoltaic plant and is not publicly  |
+|                                |                                | available due to confidentiality        |
+|                                |                                | agreements with the plant operator."    |
+|                                |                                | (p. 19)                                 |
++--------------------------------+--------------------------------+-----------------------------------------+
+| reporting_completeness         | moderate                       | Splits and most hyperparameters are     |
+|                                |                                | reported. Seeds and the forecast        |
+|                                |                                | horizon are not. The Chronos-2          |
+|                                |                                | checkpoint is named only by size. The   |
+|                                |                                | T2 retrain data are inconsistent: "full |
+|                                |                                | retraining on Inverter 2 training and   |
+|                                |                                | validation data" (p. 12) vs "When       |
+|                                |                                | retraining is performed on a single     |
+|                                |                                | year of Inverter 2 data, the model      |
+|                                |                                | adapts to the specific meteorological   |
+|                                |                                | and operational patterns of that year"  |
+|                                |                                | (p. 14). Which irradiance sensor (irr1  |
+|                                |                                | or irr2) feeds the Inverter 2 transfer  |
+|                                |                                | is not stated.                          |
++--------------------------------+--------------------------------+-----------------------------------------+
+| extracted_by / extraction_date | opus-blind-2026-10-27 /        | —                                       |
+| / qc_status                    | 2026-10-27 / RULED by the      |                                         |
+|                                | first author 2026-10-27;       |                                         |
+|                                | opus-blind + quotes verified   |                                         |
++--------------------------------+--------------------------------+-----------------------------------------+

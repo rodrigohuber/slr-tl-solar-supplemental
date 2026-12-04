@@ -1,0 +1,126 @@
+CBUZT39I — SIEVERS ET AL. (2024)
+================================
+
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| Field                       | Value                          | Section                | Evidence                       |
++=============================+================================+========================+================================+
+| domain_type                 | pv-power                       | §3.1                   | Ausgrid 'PV' measurement       |
+|                             |                                |                        | stream                         |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| forecast_target             | PV-power                       | §4.3                   | RMSE for PV forecasting        |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| horizon                     | hourly (~1h)                   | §3                     | "past 24 hours as input to     |
+|                             |                                |                        | predict the next hour's value" |
+|                             |                                |                        | (data are half-hourly)         |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| backbone_model              | hybrid                         | §3                     | Mixture-of-Experts gating over |
+|                             |                                |                        | bidirectional-LSTM / dense     |
+|                             |                                |                        | experts (soft-gated and top-k  |
+|                             |                                |                        | variants)                      |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| tl_class_primary            | multi-task                     | §3, Table 2            | coding decision — clustered    |
+|                             |                                |                        | federated training shares one  |
+|                             |                                |                        | global model per DTW cluster   |
+|                             |                                |                        | across clients; transfer is    |
+|                             |                                |                        | implicit through shared        |
+|                             |                                |                        | parameters = class 5. This is  |
+|                             |                                |                        | the mechanism the paper's      |
+|                             |                                |                        | contribution rests on.         |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| tl_class_secondary          | feature-repr                   | §4.5                   | the zero-shot arm reuses       |
+|                             |                                |                        | user-1's trained weights on    |
+|                             |                                |                        | unseen users with no fitting   |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| tl_setting                  | inductive                      | §4.5                   | same task, no target labels    |
+|                             |                                |                        | used at transfer time          |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| feature_space               | homogeneous                    | §3.1                   | identical half-hourly          |
+|                             |                                |                        | meter-reading features across  |
+|                             |                                |                        | all users                      |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| adaptation_regime           | zero-shot (0 target data)      | §4.5                   | "without an initial fitting"   |
+|                             |                                |                        | on the 30 unseen users         |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| target_data_days            | 0                              | §4.5                   | zero-shot arm uses no target   |
+|                             |                                |                        | data                           |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| target_data_fraction        | 0                              | §4.5                   | —                              |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| budget_varied               | no                             | —                      | no target-budget sweep         |
+|                             |                                |                        | anywhere; budgets are          |
+|                             |                                |                        | all-or-nothing (full local /   |
+|                             |                                |                        | federated / zero-shot)         |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| budget_range_tested         | NA                             | —                      | —                              |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| baseline_type               | zero-shot | local-only         | Tables 6, 8            | locally trained                |
+|                             |                                |                        | LSTM/CNN/Transformer           |
+|                             |                                |                        | benchmarks; zero-shot          |
+|                             |                                |                        | comparison in Table 8          |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| metric                      | RMSE                           | §3                     | RMSE, mean +/- std across      |
+|                             |                                |                        | users                          |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| perf_at_min_budget          | RMSE 0.1126 +/- 0.027          | Table 8, §4.5          | zero-shot = the 0-target-data  |
+|                             | (soft-gated LSTM MoE,          |                        | point. The paper's stated      |
+|                             | zero-shot PV); 12.58% vs best  |                        | 14.39% does not reconcile —    |
+|                             | benchmark (CNN 0.1288)         |                        | see Flag 5.                    |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| perf_at_saturation          | RMSE 0.1009 +/- 0.0056         | Table 6                | best full-data PV result       |
+|                             | (federated soft-gated LSTM,    |                        |                                |
+|                             | in-cluster full-data PV)       |                        |                                |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| enough_threshold_reported   | none-reported                  | —                      | no sufficiency statement about |
+|                             |                                |                        | target data volume             |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| source_selection_method     | similarity-metric              | §3, Table 3            | K-Means clustering with        |
+|                             |                                |                        | Dynamic Time Warping; 10       |
+|                             |                                |                        | clusters, mean DTW distance    |
+|                             |                                |                        | 1.2                            |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| similarity_metric           | DTW                            | §3, Table 3            | "K-Means clustering with       |
+|                             |                                |                        | Dynamic Time Warping (DTW) is  |
+|                             |                                |                        | usually applied"; a federated  |
+|                             |                                |                        | variant of K-Means is proposed |
+|                             |                                |                        | for streams. Order-aware —     |
+|                             |                                |                        | relevant to the RQ3            |
+|                             |                                |                        | similarity-rigor tally.        |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| multi_source / source_count | yes / 30 (10 DTW clusters)     | §3.1, Table 3          | 30 randomly chosen Ausgrid     |
+|                             |                                |                        | households, clustered          |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| transfer_direction          | cross-site                     | §4.5                   | household -> household         |
+|                             |                                |                        | (cross-prosumer), all within   |
+|                             |                                |                        | Sydney/Ausgrid                 |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| crossover_analyzed          | no                             | —                      | no TL-vs-local break-even by   |
+|                             |                                |                        | data volume                    |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| baselines_compared          | local-only | non-TL ML         | Tables 6, 8            | locally trained LSTM, CNN,     |
+|                             |                                |                        | Transformer; no persistence    |
+|                             |                                |                        | baseline                       |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| validation_scheme           | holdout                        | §3.1                   | "using 70% for training, 20%   |
+|                             |                                |                        | for validation, and 10%" for   |
+|                             |                                |                        | test                           |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| metrics                     | RMSE                           | §3                     | single metric throughout       |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| statistical_test            | no                             | §4.4                   | a Kolmogorov-Smirnov test is   |
+|                             |                                |                        | used for concept-drift         |
+|                             |                                |                        | detection, not for             |
+|                             |                                |                        | significance testing of model  |
+|                             |                                |                        | differences — coded no         |
+|                             |                                |                        | deliberately                   |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| code_available              | no                             | —                      | no repository stated           |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| data_available              | yes (public)                   | §3.1, ref [57]         | Ausgrid "Solar home            |
+|                             |                                |                        | electricity data", public      |
++-----------------------------+--------------------------------+------------------------+--------------------------------+
+| reporting_completeness      | moderate                       | Tables 4-9, appendices | mean +/- std across users,     |
+|                             |                                |                        | hyperparameter search and      |
+|                             |                                |                        | training times reported;       |
+|                             |                                |                        | cluster assignments in Table   |
+|                             |                                |                        | 3; no seeds stated             |
++-----------------------------+--------------------------------+------------------------+--------------------------------+

@@ -1,0 +1,310 @@
+C06 - YAN ET AL. 2025
+=====================
+
++---------------------------+--------------------------------+-------------------------------------+
+| Field                     | Value                          | Evidence (verbatim, page) /         |
+|                           |                                | reasoning                           |
++===========================+================================+=====================================+
+| zotero_key                | C06                            | Citation-arm ledger id, as given in |
+|                           |                                | the task.                           |
++---------------------------+--------------------------------+-------------------------------------+
+| ref                       | Yan et al. 2025                | Authors Xingyou Yan, Nuodong Li,    |
+|                           |                                | Qiang Miao (p. 7 [1], author        |
+|                           |                                | block). Style follows the other     |
+|                           |                                | citation-arm rows ("Sarmas et al.   |
+|                           |                                | 2022").                             |
++---------------------------+--------------------------------+-------------------------------------+
+| year                      | 2025                           | "2025 4th Asian Conference on       |
+|                           |                                | Frontiers of Power and Energy       |
+|                           |                                | (ACFPE) |                           |
+|                           |                                | 979-8-3315-9533-3/25/$31.00 ©2025   |
+|                           |                                | IEEE" (p. 7 [1], footer).           |
++---------------------------+--------------------------------+-------------------------------------+
+| domain_type               | pv-power                       | "Among these, power is the          |
+|                           |                                | prediction target" (p. 9 [3],       |
+|                           |                                | §III.A).                            |
++---------------------------+--------------------------------+-------------------------------------+
+| forecast_target           | PV-power                       | Same quote; power in MW: "relative  |
+|                           |                                | humidity (%, excluding S1 and S2),  |
+|                           |                                | and power (MW) [14]" (p. 9 [3]).    |
++---------------------------+--------------------------------+-------------------------------------+
+| horizon                   | day-ahead (~24h) | multi-day   | "the past 672 data points (7 days)  |
+|                           | (>24h)                         | are used to predict the future 96   |
+|                           |                                | points (1 day), 192 points (2       |
+|                           |                                | days), and 288 points (3 days) of   |
+|                           |                                | power" (p. 9 [3], §III.A).          |
+|                           |                                | Multi-step output; each trajectory  |
+|                           |                                | starts 15 min ahead, but the paper  |
+|                           |                                | names and evaluates the horizon as  |
+|                           |                                | the 1-, 2-, 3-day window, so coded  |
+|                           |                                | on the paper's own framing          |
+|                           |                                | (precedent MWNG2DWG, also 15-min    |
+|                           |                                | Chinese plants, coded the same      |
+|                           |                                | pair).                              |
++---------------------------+--------------------------------+-------------------------------------+
+| backbone_model            | CNN                            | "Thus, TCN is used as the feature   |
+|                           |                                | extractor in the proposed method."  |
+|                           |                                | (p. 8 [2], §II.A); TCN = "causal    |
+|                           |                                | dilated one-dimensional             |
+|                           |                                | convolutional layers" (p. 8 [2]);   |
+|                           |                                | regressor fc1-fc3 (Fig. 2, p. 9     |
+|                           |                                | [3]). TCN + dense head coded CNN. ⚠ |
+|                           |                                | Precedents are not uniform for TCNs |
+|                           |                                | (8LJ5G5AI CNN | hybrid; RBXZ4Y6P,   |
+|                           |                                | SWRJ9RYF hybrid).                   |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_primary          | domain-adapt                   | "In the first training stage,       |
+|                           |                                | unsupervised domain adaptation is   |
+|                           |                                | performed using source domain data  |
+|                           |                                | with label and target domain data   |
+|                           |                                | without label." (p. 8 [2], §II.C);  |
+|                           |                                | "The Maximum Mean Discrepancy (MMD) |
+|                           |                                | is employed to quantify the feature |
+|                           |                                | differences between source and      |
+|                           |                                | target domains, facilitating the    |
+|                           |                                | efficient transfer of knowledge."   |
+|                           |                                | (p. 7 [1], Abstract). The           |
+|                           |                                | contribution rests on the MMD       |
+|                           |                                | alignment.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_class_secondary        | feature-repr                   | "In the second stage, only target   |
+|                           |                                | domain data with label are utilized |
+|                           |                                | for training. The model structure   |
+|                           |                                | consists of a TCN that inherits the |
+|                           |                                | source knowledge from the first     |
+|                           |                                | stage, along with a new regressor   |
+|                           |                                | for the target domain. During this  |
+|                           |                                | stage, the parameters of the target |
+|                           |                                | domain TCN are frozen to prevent    |
+|                           |                                | forgetting the inherited            |
+|                           |                                | knowledge." (p. 9 [3], §II.C).      |
+|                           |                                | Frozen extractor + retrained head = |
+|                           |                                | protocol class 2. ⚠ Fig. 2 labels   |
+|                           |                                | the stage "Fine tuning" (p. 9 [3]); |
+|                           |                                | the text says frozen, and the text  |
+|                           |                                | is followed.                        |
++---------------------------+--------------------------------+-------------------------------------+
+| tl_setting                | inductive                      | Target labels are used in stage 2   |
+|                           |                                | (quote above). Stage 1 alone is     |
+|                           |                                | unsupervised/transductive, but the  |
+|                           |                                | final model is trained on labelled  |
+|                           |                                | target data; precedent 46ZNC77E     |
+|                           |                                | (MMD + labelled local days) =       |
+|                           |                                | inductive.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| feature_space             | homogeneous                    | Same variables per plant: "The data |
+|                           |                                | entries include the date, total     |
+|                           |                                | solar irradiance ..., direct normal |
+|                           |                                | irradiance ..., global horizontal   |
+|                           |                                | irradiance ..., air temperature     |
+|                           |                                | (°C), atmosphere (hPa), relative    |
+|                           |                                | humidity (%, excluding S1 and S2),  |
+|                           |                                | and power (MW) [14]. Among these,   |
+|                           |                                | power is the prediction target,     |
+|                           |                                | while the remaining variables,      |
+|                           |                                | excluding atmosphere, serve as      |
+|                           |                                | covariates." (p. 9 [3]). ⚠ S1 has   |
+|                           |                                | no humidity, so the S6-S1 and S1-S6 |
+|                           |                                | pairs have one covariate more on    |
+|                           |                                | one side; the paper does not say    |
+|                           |                                | how this is handled ("separate TCNs |
+|                           |                                | are utilized to process the target  |
+|                           |                                | and source domain inputs", p. 8     |
+|                           |                                | [2], would allow it). Coded         |
+|                           |                                | homogeneous on the precedent        |
+|                           |                                | 22Q9L3GK (same State Grid dataset,  |
+|                           |                                | same S1/S2 asymmetry, coded         |
+|                           |                                | homogeneous).                       |
++---------------------------+--------------------------------+-------------------------------------+
+| source_domain             | (text)                         | "the data S1, S6, S7, and S8 are    |
+|                           |                                | selected to create four transfer    |
+|                           |                                | experiment groups: S6-S1, S1-S6,    |
+|                           |                                | S8-S7, and S7-S8." (p. 9 [3]);      |
+|                           |                                | dataset "provided by the State Grid |
+|                           |                                | Corporation of China" (p. 9 [3]),   |
+|                           |                                | ref [14] Chen & Xu, Sci Data 2022   |
+|                           |                                | (p. 11 [5]). Pair notation read as  |
+|                           |                                | source-target: the baseline for     |
+|                           |                                | S6-S1 is S1 alone (Table I and      |
+|                           |                                | §III.C), so S1 is the target.       |
++---------------------------+--------------------------------+-------------------------------------+
+| target_domain             | (text)                         | As above. No location, capacity or  |
+|                           |                                | climate is given for any plant.     |
++---------------------------+--------------------------------+-------------------------------------+
+| headline_result           | (text)                         | Table I (p. 10 [4]). TL beats       |
+|                           |                                | local-only in every one of 36 cells |
+|                           |                                | (4 pairs x 3 horizons x 3 metrics); |
+|                           |                                | computed by me: mean MAE over the 4 |
+|                           |                                | pairs 1.959 vs 2.031 at h96 (3.5%), |
+|                           |                                | 2.102 vs 2.170 at h192, 2.230 vs    |
+|                           |                                | 2.351 at h288 (5.2%). Paper's own   |
+|                           |                                | claim: "Results confirm that        |
+|                           |                                | incorporating data from similar PV  |
+|                           |                                | stations through feature distance   |
+|                           |                                | measurement significantly improves  |
+|                           |                                | forecasting accuracy, particularly  |
+|                           |                                | for long-term predictions." (p. 7   |
+|                           |                                | [1]).                               |
++---------------------------+--------------------------------+-------------------------------------+
+| adaptation_regime         | full                           | Target labelled data = the whole    |
+|                           |                                | training window (quote in           |
+|                           |                                | budget_evidence_quote). Short       |
+|                           |                                | spelling full used (25 rows use it  |
+|                           |                                | vs 1 long form; both are folded by  |
+|                           |                                | the synthesis).                     |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_days          | 578                            | "Data from January 1, 2019, to July |
+|                           |                                | 31, 2020, are used for training the |
+|                           |                                | optimal model, while data from      |
+|                           |                                | August 1, 2020, to December 31,     |
+|                           |                                | 2020, are utilized for evaluation." |
+|                           |                                | (p. 9 [3]). 1 Jan 2019 - 31 Jul     |
+|                           |                                | 2020 inclusive = 365 + 213 = 578 d. |
+|                           |                                | ⚠ Applied to all plants; not stated |
+|                           |                                | separately for the target. The      |
+|                           |                                | 80/20 random split inside the       |
+|                           |                                | window means ~462 d of windows fit  |
+|                           |                                | the weights and ~116 d serve        |
+|                           |                                | validation; coded the training      |
+|                           |                                | window, as N07 (365 d) codes its    |
+|                           |                                | training portion.                   |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_fraction      | 0.79                           | 578 / 731 days of the record (1 Jan |
+|                           |                                | 2019 - 31 Dec 2020).                |
++---------------------------+--------------------------------+-------------------------------------+
+| target_data_unit_raw      | days                           | ⚠ The paper reports calendar DATES, |
+|                           |                                | not a count in any unit. days is    |
+|                           |                                | the closest frozen value (the       |
+|                           |                                | number is a day count derived from  |
+|                           |                                | the dates); NR would also be        |
+|                           |                                | defensible.                         |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_varied             | no                             | One training window for all         |
+|                           |                                | experiments; no comparison of       |
+|                           |                                | target-data amounts anywhere in the |
+|                           |                                | paper.                              |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_range_tested       | NA                             | budget_varied = no.                 |
++---------------------------+--------------------------------+-------------------------------------+
+| baseline_type             | local-only                     | "The non-transfer model, with the   |
+|                           |                                | same structure as the target domain |
+|                           |                                | TCN and regressor, is used to model |
+|                           |                                | S1, S6, S7," (p. 9 [3]) "and S8 as  |
+|                           |                                | the baseline." (p. 10 [4]).         |
++---------------------------+--------------------------------+-------------------------------------+
+| metric                    | MAE                            | Table I reports MSE, MAE, R² (p. 10 |
+|                           |                                | [4]); MAE chosen as the             |
+|                           |                                | in-vocabulary error metric (MSE is  |
+|                           |                                | not in the vocabulary). MSE is the  |
+|                           |                                | metric the paper uses for λ         |
+|                           |                                | selection.                          |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_min_budget        | (per pair, h96)                | Table I (p. 10 [4]): MAE TL /       |
+|                           |                                | local, h96: S6-S1 2.607 / 2.642 ·   |
+|                           |                                | S1-S6 1.942 / 1.997 · S8-S7 1.895 / |
+|                           |                                | 2.044 · S7-S8 1.393 / 1.443. Mean   |
+|                           |                                | of four 1.959 / 2.031 (my           |
+|                           |                                | arithmetic). Single-budget value    |
+|                           |                                | per the protocol rule. Unit not     |
+|                           |                                | printed in Table I; power is in MW  |
+|                           |                                | (p. 9 [3]). Reported at the         |
+|                           |                                | shortest horizon (h96) following    |
+|                           |                                | the multi-horizon precedents (N07   |
+|                           |                                | reports 1-h ahead).                 |
++---------------------------+--------------------------------+-------------------------------------+
+| perf_at_saturation        | NR                             | No budget sweep.                    |
++---------------------------+--------------------------------+-------------------------------------+
+| enough_threshold_reported | none-reported                  | No sufficiency statement on target  |
+|                           |                                | data.                               |
++---------------------------+--------------------------------+-------------------------------------+
+| budget_evidence_quote     | (quote)                        | The split quote above + "In the     |
+|                           |                                | training set, 80% of the instances  |
+|                           |                                | are randomly selected for model     |
+|                           |                                | training, while the remaining 20%   |
+|                           |                                | of nonrepeat instances are used for |
+|                           |                                | model evaluation." (p. 9 [3]).      |
++---------------------------+--------------------------------+-------------------------------------+
+| source_selection_method   | expert/manual                  | "the remaining data were not used   |
+|                           |                                | because they could not support the  |
+|                           |                                | validation of the proposed transfer |
+|                           |                                | framework." (p. 9 [3]); "This study |
+|                           |                                | focuses on data from highly         |
+|                           |                                | correlated similar stations" (p. 10 |
+|                           |                                | [4], §IV). Pairs are fixed by the   |
+|                           |                                | authors; no selection procedure, no |
+|                           |                                | correlation value and no metric is  |
+|                           |                                | reported. ⚠ Could be argued NR;     |
+|                           |                                | similarity-metric is NOT supported, |
+|                           |                                | because no metric chose the pairs.  |
+|                           |                                | Precedent L95VBFS9 (MMD alignment,  |
+|                           |                                | author-fixed source) =              |
+|                           |                                | expert/manual.                      |
++---------------------------+--------------------------------+-------------------------------------+
+| similarity_metric         | distribution-distance (MMD/KL) | "The Maximum Mean Discrepancy (MMD) |
+|                           |                                | is employed to quantify the feature |
+|                           |                                | differences between source and      |
+|                           |                                | target domains" (p. 7 [1]). MMD     |
+|                           |                                | guides the transfer (alignment      |
+|                           |                                | loss); it does not select sources.  |
+|                           |                                | Precedents 46ZNC77E and L95VBFS9    |
+|                           |                                | code MMD alignment the same way.    |
++---------------------------+--------------------------------+-------------------------------------+
+| multi_source              | no                             | Each group has one source plant     |
+|                           |                                | (pairs list above).                 |
++---------------------------+--------------------------------+-------------------------------------+
+| source_count              | 1                              | Per pair. Four experiments, each 1  |
+|                           |                                | -> 1.                               |
++---------------------------+--------------------------------+-------------------------------------+
+| transfer_direction        | cross-site                     | Plant to plant within one dataset.  |
+|                           |                                | "geographically dispersed yet       |
+|                           |                                | similar PV stations" (p. 7 [1], §I) |
+|                           |                                | is generic Introduction prose; no   |
+|                           |                                | plant location is given, so         |
+|                           |                                | cross-region is not coded.          |
++---------------------------+--------------------------------+-------------------------------------+
+| crossover_analyzed        | no                             | No varying target budget, hence no  |
+|                           |                                | break-even.                         |
++---------------------------+--------------------------------+-------------------------------------+
+| baselines_compared        | local-only                     | Only the same-structure             |
+|                           |                                | non-transfer model (quote above).   |
+|                           |                                | No persistence, no other TL method, |
+|                           |                                | no other ML model.                  |
++---------------------------+--------------------------------+-------------------------------------+
+| validation_scheme         | holdout                        | Temporal holdout test (Aug-Dec      |
+|                           |                                | 2020) + random 80/20                |
+|                           |                                | train/validation inside the         |
+|                           |                                | training window (quote above).      |
++---------------------------+--------------------------------+-------------------------------------+
+| metrics                   | MAE | R² | other               | "Three metrics are used to evaluate |
+|                           |                                | the prediction results." (p. 9      |
+|                           |                                | [3]): MSE (= other), MAE, R².       |
++---------------------------+--------------------------------+-------------------------------------+
+| statistical_test          | no                             | None reported; single values, no    |
+|                           |                                | seeds, no repeats, no dispersion.   |
++---------------------------+--------------------------------+-------------------------------------+
+| code_available            | no                             | No code statement.                  |
++---------------------------+--------------------------------+-------------------------------------+
+| data_available            | yes (public)                   | Dataset [14] = Chen & Xu, "Solar    |
+|                           |                                | and wind power data from the        |
+|                           |                                | Chinese State Grid Renewable Energy |
+|                           |                                | Generation Forecasting              |
+|                           |                                | Competition," Sci Data 9, 577, 2022 |
+|                           |                                | (p. 11 [5]); precedent 22Q9L3GK     |
+|                           |                                | (same dataset) = yes (public).      |
++---------------------------+--------------------------------+-------------------------------------+
+| reporting_completeness    | high                           | splits and metrics are reported,    |
+|                           |                                | but no TCN                          |
+|                           |                                | depth/channels/kernel/dilations, no |
+|                           |                                | regressor sizes, no learning rate,  |
+|                           |                                | epochs, batch size, optimiser,      |
+|                           |                                | scaling or seeds; λ given only as   |
+|                           |                                | 0.5 / 0.6. Plant capacities and     |
+|                           |                                | locations missing, so MSE/MAE       |
+|                           |                                | cannot be normalised or compared.   |
++---------------------------+--------------------------------+-------------------------------------+
+| extracted_by              | opus-worker                    |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| extraction_date           | 2026-10-27                     |                                     |
++---------------------------+--------------------------------+-------------------------------------+
+| qc_status                 | pending-verification           |                                     |
++---------------------------+--------------------------------+-------------------------------------+
